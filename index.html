@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Fantasiegeschichten – Lernen & Üben (v1.00)</title>
+<style>
+  :root {
+    --bg: #f8f6fc;
+    --surface: #ffffff;
+    --surface-soft: #f3effa;
+    --primary: #7c3aed;
+    --primary-dark: #5b21b6;
+    --primary-light: #ede9fe;
+    --secondary: #0d9488;
+    --secondary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+    --border: #ddd6fe;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --warn: #eab308;
+    --warn-light: #fefce8;
+    --success: #16a34a;
+    --success-light: #f0fdf4;
+    --shadow: 0 2px 10px rgba(91, 33, 182, 0.07);
+    --radius: 14px;
+    --header-h: 58px;
+    --footer-h: 68px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-top: calc(var(--header-h) + 6px);
+    padding-bottom: calc(var(--footer-h) + 20px);
+  }
+
+  /* Sticky Top Header */
+  .app-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    z-index: 900;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .menu-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .menu-btn span {
+    width: 20px;
+    height: 2.5px;
+    background: var(--text);
+    border-radius: 2px;
+  }
+
+  .header-title-wrap {
+    min-width: 0;
+  }
+  .header-title {
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text);
+  }
+  .header-subtitle {
+    font-size: 0.75rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+
+  .progress-pill {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #c4b5fd;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Slim Progress Bar under Header */
+  .progress-track {
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0;
+    height: 4px;
+    background: #e9d5ff;
+    z-index: 899;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.25s ease;
+  }
+
+  /* Side Drawer & Backdrop */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .side-drawer {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: min(82vw, 310px);
+    background: var(--surface);
+    z-index: 1001;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.16);
+  }
+  .side-drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    padding: 16px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .drawer-brand {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drawer-body {
+    padding: 14px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .drawer-section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  .drawer-nav-item {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .drawer-nav-item.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .drawer-nav-item:active {
+    transform: scale(0.99);
+  }
+
+  .badge-ext {
+    font-size: 0.68rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: calc(var(--footer-h) + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1f2937;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    z-index: 1200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px 14px 24px;
+  }
+
+  .view-section {
+    display: none;
+  }
+  .view-section.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .ext-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .ext-inline-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    border-radius: 11px;
+    font-size: 0.91rem;
+    color: #0c4a6e;
+  }
+  .ext-inline-tag {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* Learn Mode Components */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (min-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .box-magic {
+    background: var(--primary-light);
+    border: 1px solid #c4b5fd;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .box-teal {
+    background: var(--secondary-light);
+    border: 1px solid #99f6e4;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .box-amber {
+    background: var(--accent-light);
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .four-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .step-item {
+    background: var(--surface-soft);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .step-item strong {
+    display: block;
+    color: var(--primary-dark);
+    margin-bottom: 3px;
+  }
+
+  /* Story Arc Banner */
+  .arc-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .arc-stage {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 8px;
+    text-align: center;
+    font-size: 0.84rem;
+  }
+  .arc-stage.peak {
+    background: var(--accent-light);
+    border-color: #f59e0b;
+  }
+  .arc-stage strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 0.9rem;
+  }
+  .arc-stage.peak strong {
+    color: #b45309;
+  }
+
+  /* Word Bank Chips */
+  .idea-group-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 12px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .needs-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .chip {
+    background: var(--surface-soft);
+    color: var(--primary-dark);
+    border: 1px solid #c4b5fd;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  .chip.teal {
+    background: var(--secondary-light);
+    color: #0f766e;
+    border-color: #99f6e4;
+  }
+  .chip.amber {
+    background: var(--accent-light);
+    color: #92400e;
+    border-color: #fde68a;
+  }
+
+  /* Self-Check Ampel Checklist (Bewertungsbogen) */
+  .ampel-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.82rem;
+    background: var(--surface-soft);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .ampel-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-red { background: var(--danger); }
+  .dot-yellow { background: var(--warn); }
+  .dot-green { background: var(--success); }
+
+  .checklist-group-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 12px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .check-row.status-red { background: var(--danger-light); border-color: #fca5a5; }
+  .check-row.status-yellow { background: var(--warn-light); border-color: #fde047; }
+  .check-row.status-green { background: var(--success-light); border-color: #86efac; }
+
+  .check-text {
+    font-size: 0.92rem;
+    flex: 1;
+  }
+
+  .ampel-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .ampel-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .ampel-btn:active { transform: scale(0.92); }
+  .ampel-btn[data-color="red"].active { border-color: var(--danger); background: var(--danger); color: #fff; }
+  .ampel-btn[data-color="yellow"].active { border-color: #ca8a04; background: var(--warn); color: #fff; }
+  .ampel-btn[data-color="green"].active { border-color: var(--success); background: var(--success); color: #fff; }
+
+  /* Exercise Touch-Friendly Controls */
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .choice-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    min-height: 50px;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+  .choice-option:active {
+    background: var(--surface-soft);
+  }
+  .choice-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .choice-option.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .choice-option.correct {
+    border-color: var(--success);
+    background: var(--success-light);
+  }
+  .choice-option.incorrect {
+    border-color: var(--danger);
+    background: var(--danger-light);
+  }
+
+  /* Segmented Classification Buttons */
+  .classify-item {
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .classify-item.correct { border-color: var(--success); background: var(--success-light); }
+  .classify-item.incorrect { border-color: var(--danger); background: var(--danger-light); }
+
+  .classify-sentence {
+    font-size: 0.96rem;
+    margin-bottom: 9px;
+  }
+  .seg-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .seg-group.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .seg-btn {
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+  }
+  .seg-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: #fff;
+  }
+
+  /* Scenario Box */
+  .scenario-box {
+    background: var(--accent-light);
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+    font-size: 0.94rem;
+  }
+
+  /* Gap / Text Inputs */
+  .gap-sentence {
+    font-size: 1rem;
+    line-height: 2.15;
+    margin: 8px 0;
+  }
+
+  .gap-input {
+    border: none;
+    border-bottom: 2px solid var(--primary);
+    background: var(--surface-soft);
+    border-radius: 6px 6px 0 0;
+    padding: 6px 10px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    color: var(--text);
+    min-width: 135px;
+    max-width: 100%;
+    min-height: 38px;
+  }
+  .gap-input:focus {
+    outline: none;
+    background: var(--primary-light);
+    border-bottom-color: var(--primary-dark);
+  }
+
+  .speech-input {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    color: var(--text);
+    width: 100%;
+    min-height: 44px;
+    margin-top: 6px;
+  }
+  .speech-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #faf8ff;
+  }
+
+  textarea.open-input {
+    width: 100%;
+    min-height: 76px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical;
+    margin-top: 6px;
+  }
+  textarea.open-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #faf8ff;
+  }
+
+  .sub-question {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .sub-question:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Bauplan Planner Grid */
+  .bauplan-step {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 11px;
+    background: var(--surface);
+  }
+  .bp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .bp-title {
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-size: 0.98rem;
+  }
+  .bp-tag {
+    font-size: 0.78rem;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .bp-questions {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  /* Feedback & Solutions Box */
+  .solution-box {
+    display: none;
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--secondary-light);
+    border-left: 4px solid var(--secondary);
+    font-size: 0.92rem;
+    color: #134e4a;
+  }
+  .solution-box.visible {
+    display: block;
+  }
+
+  .eval-summary {
+    display: none;
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .eval-summary.visible {
+    display: block;
+  }
+
+  /* Fixed Context-Aware Bottom Footer */
+  .app-footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: var(--footer-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 900;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+
+  .footer-group {
+    display: none;
+    width: 100%;
+    max-width: 780px;
+    gap: 10px;
+  }
+  .footer-group.active {
+    display: flex;
+  }
+
+  .btn {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 14px;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .btn-secondary {
+    background: var(--secondary);
+    color: #ffffff;
+  }
+  .btn-outline {
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  /* External Resources Link Cards */
+  .ext-link-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    margin-bottom: 10px;
+  }
+  .ext-link-card strong {
+    color: var(--primary-dark);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .ext-link-card span {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .tip-box {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 0.91rem;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Sticky Compact Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Menü öffnen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="header-title-wrap">
+        <div class="header-title">✨ Fantasiegeschichten</div>
+        <div class="header-subtitle" id="headerModeLabel">Lernmodus & Checkliste</div>
+      </div>
+    </div>
+    <div class="progress-pill" id="progressPill">0 / 32</div>
+  </header>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
+    <div class="drawer-header">
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.00</small></div>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div>
+        <div class="drawer-section-label">Ansicht wechseln</div>
+        <button type="button" class="drawer-nav-item active" data-view="learn">
+          <span>📖 Lernmodus & Checkliste</span>
+          <span>›</span>
+        </button>
+        <button type="button" class="drawer-nav-item" data-view="exercises">
+          <span>✏️ Übungen & Bauplan</span>
+          <span>›</span>
+        </button>
+        <button type="button" class="drawer-nav-item" data-view="resources">
+          <span>🌐 Lern- & Übungslinks</span>
+          <span class="badge-ext">Extern</span>
+        </button>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">PDF-Download</div>
+        <button type="button" class="drawer-nav-item" id="pdfBlankBtn">
+          <span>📥 PDF: Arbeitsblatt (leer)</span>
+          <span>.pdf</span>
+        </button>
+        <button type="button" class="drawer-nav-item" id="pdfSolvedBtn">
+          <span>📥 PDF: Arbeitsblatt + Lösungen</span>
+          <span>.pdf</span>
+        </button>
+        <button type="button" class="drawer-nav-item" id="pdfLearnBtn">
+          <span>📥 PDF: Lernübersicht & Checkliste</span>
+          <span>.pdf</span>
+        </button>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">Fortschritt</div>
+        <button type="button" class="drawer-nav-item" id="resetBtn" style="color:var(--danger);">
+          <span>🗑️ Eingaben zurücksetzen</span>
+          <span>↺</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- VIEW 1: LEARN MODE -->
+    <section id="view-learn" class="view-section active">
+
+      <!-- Card 1: Bauplan für Fantasiegeschichten -->
+      <div class="card">
+        <div class="step-pill">Aufbau & Struktur</div>
+        <h2 class="card-title">Der Bauplan für Fantasiegeschichten</h2>
+        <p>Eine gute Fantasiegeschichte führt den Leser Schritt für Schritt durch eine magische Welt. Dieser Bauplan hilft dir, deine Geschichte logisch aufzubauen:</p>
+        <div class="four-steps">
+          <div class="step-item">
+            <strong>1. Start (Überschrift)</strong>
+            Finde eine spannende Überschrift, die neugierig macht, aber noch nicht das Ende verrät.
+          </div>
+          <div class="step-item">
+            <strong>2. Wo? Wann? (Magischer Ort)</strong>
+            Wo beginnt die Geschichte? Wie sieht es dort aus? Was riecht, hört oder fühlt man?
+          </div>
+          <div class="step-item">
+            <strong>3. Wer? (Hauptperson / Held)</strong>
+            Wie heißt die Hauptperson? Wie sieht sie aus und welche besonderen Fähigkeiten hat sie?
+          </div>
+          <div class="step-item">
+            <strong>4. Welches Problem?</strong>
+            Was möchte die Hauptperson erreichen? Welches Problem hat sie und warum?
+          </div>
+          <div class="step-item">
+            <strong>5. Welcher Gegenspieler?</strong>
+            Wer ist der „Feind“? Wie sieht er aus, was will er und warum stört er die Hauptperson?
+          </div>
+          <div class="step-item">
+            <strong>6. Magisches Ding?</strong>
+            Welchen magischen Gegenstand braucht die Hauptperson und wie hilft er ihr?
+          </div>
+          <div class="step-item">
+            <strong>7. Aktion! (Spannende Stelle & Lösung)</strong>
+            Welche Aktion findet statt? Wie besiegt oder überlistet der Held seinen Gegenspieler?
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Der rote Faden & Wortschatz -->
+      <div class="card">
+        <div class="step-pill">Der rote Faden</div>
+        <h2 class="card-title">Spannungsbogen & passende Wörter</h2>
+        <p style="font-size:0.93rem;">Wie ein roter Faden zieht sich die Handlung vom <strong>Textanfang</strong> über die <strong>spannende Stelle</strong> bis zum <strong>Textende</strong>:</p>
+        <div class="arc-bar">
+          <div class="arc-stage">
+            <strong>1. Textanfang</strong>
+            Ort & Held vorstellen
+          </div>
+          <div class="arc-stage peak">
+            <strong>2. Spannende Stelle</strong>
+            Problem, Gegenspieler & Aktion
+          </div>
+          <div class="arc-stage">
+            <strong>3. Textende</strong>
+            Lösung & passender Schluss
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="box-magic">
+            <strong>🎨 Passende Adjektive (Wiewörter)</strong>
+            <p style="margin:6px 0 0;font-size:0.9rem;">Machen Orte, Figuren und Dinge lebendig:<br>
+            • <em>Ort:</em> schillernd, bunt, geheimnisvoll, tief, düster<br>
+            • <em>Held:</em> glitzernd, wunderschön, schlau, mutig<br>
+            • <em>Gegenspieler:</em> schrecklich, riesig, gefährlich<br>
+            • <em>Magisches Ding:</em> mächtig, golden, leuchtend</p>
+          </div>
+          <div class="box-teal">
+            <strong>⚡ Passende Verben (Tunwörter)</strong>
+            <p style="margin:6px 0 0;font-size:0.9rem;">Sorgen für Action und erzählen in der <strong>1. Vergangenheit (Präteritum)</strong>:<br>
+            • <em>Aktionen:</em> beherrschen, kämpfen, überlisten, verzaubern, retten, schleichen<br>
+            • <em>Präteritum:</em> ging, sah, rief, entdeckte, zauberte</p>
+          </div>
+        </div>
+
+        <div class="ext-inline-box">
+          <span class="ext-inline-tag">Externe Ergänzung</span>
+          <strong>Spannung erzeugen & Satzanfänge abwechseln:</strong> Vermeide es, jeden Satz mit <em>„Und dann …“</em> zu beginnen. Nutze spannende Satzanfänge wie <em>Plötzlich …, Auf einmal …, Vorsichtig …, Blitzschnell …</em> und beschreibe Gefühle (z. B. <em>Ihr Herz klopfte bis zum Hals</em>), damit der Leser mitfiebert!
+        </div>
+      </div>
+
+      <!-- Card 3: Ideenkiste für Fantasieerzählungen -->
+      <div class="card">
+        <div class="step-pill">Ideenkiste</div>
+        <h2 class="card-title">Ideenkiste für Fantasieerzählungen</h2>
+        <p style="margin-top:4px;font-size:0.93rem;">Hier findest du Bausteine als Inspiration für deine eigene Geschichte:</p>
+
+        <div class="idea-group-title">🧙 Figuren (Helden & Gegenspieler)</div>
+        <div class="needs-chips">
+          <span class="chip">Hexe</span>
+          <span class="chip">Vampir</span>
+          <span class="chip">Drache</span>
+          <span class="chip">Prinz / Prinzessin</span>
+          <span class="chip">König / Königin</span>
+          <span class="chip">Monster</span>
+          <span class="chip">Fee / Waldfee</span>
+          <span class="chip">Riese</span>
+          <span class="chip">Wassergeist</span>
+          <span class="chip">Meerjungfrau</span>
+          <span class="chip">Frosch</span>
+          <span class="chip">Einhorn</span>
+          <span class="chip">Ritter / Ritterin</span>
+          <span class="chip">Roboter</span>
+          <span class="chip">Elfen</span>
+          <span class="chip">Waldtroll</span>
+        </div>
+
+        <div class="idea-group-title">🏰 Magische Orte</div>
+        <div class="needs-chips">
+          <span class="chip teal">Zauberwald</span>
+          <span class="chip teal">Meer</span>
+          <span class="chip teal">Zauberwelt</span>
+          <span class="chip teal">Unterwasserwelt</span>
+          <span class="chip teal">Palast</span>
+          <span class="chip teal">Schloss</span>
+          <span class="chip teal">Feenwald</span>
+          <span class="chip teal">Mond</span>
+          <span class="chip teal">Weltall</span>
+          <span class="chip teal">Sonne</span>
+          <span class="chip teal">Unterwelt</span>
+          <span class="chip teal">Berge</span>
+        </div>
+
+        <div class="idea-group-title">🪄 Zauberhafte Dinge</div>
+        <div class="needs-chips">
+          <span class="chip amber">Zauberkessel</span>
+          <span class="chip amber">Zauberstab</span>
+          <span class="chip amber">Zauberhut</span>
+          <span class="chip amber">Glaskugel</span>
+          <span class="chip amber">Krone</span>
+          <span class="chip amber">Flügel</span>
+          <span class="chip amber">Schlüssel</span>
+          <span class="chip amber">Goldkugel</span>
+          <span class="chip amber">Schatzkiste</span>
+          <span class="chip amber">Dreizack</span>
+          <span class="chip amber">Kristall</span>
+        </div>
+
+        <div class="idea-group-title">💥 Aktionen</div>
+        <div class="needs-chips">
+          <span class="chip">unsichtbar machen</span>
+          <span class="chip">verwandeln</span>
+          <span class="chip">verkleinern / vergrößern</span>
+          <span class="chip">ein Rätsel lösen</span>
+          <span class="chip">ein Kampf</span>
+          <span class="chip">ein Wettkampf</span>
+          <span class="chip">eine Schatzsuche</span>
+          <span class="chip">Rettung</span>
+          <span class="chip">überlisten</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Die wörtliche Rede -->
+      <div class="card">
+        <div class="step-pill">Sprachliche Gestaltung</div>
+        <h2 class="card-title">Die wörtliche Rede & Satzzeichen</h2>
+        <p style="font-size:0.93rem;">Was jemand in einer Geschichte spricht, nennt man <strong>wörtliche Rede</strong>. Vor der wörtlichen Rede stehen Anführungszeichen unten (<strong>„</strong>), danach oben (<strong>“</strong>). Ein <strong>Redebegleitsatz</strong> gibt an, wer spricht.</p>
+
+        <div class="four-steps">
+          <div class="step-item">
+            <strong>1. Vorangestellter Redebegleitsatz (steht davor)</strong>
+            Nach dem Begleitsatz steht ein <strong>Doppelpunkt (:)</strong>. Das Satzzeichen steht vor dem oberen Anführungszeichen:<br>
+            <em>Tommy sagt: „Ich will heute Klavier spielen.“</em>
+          </div>
+          <div class="step-item">
+            <strong>2. Nachgestellter Redebegleitsatz (steht dahinter)</strong>
+            Nach der wörtlichen Rede folgt ein <strong>Komma (,)</strong>. Ausrufe- und Fragezeichen stehen vor dem oberen Anführungszeichen, der Punkt erst ganz am Ende:<br>
+            <em>„Suchst du den verborgenen Schatz?“, fragt Aki.</em><br>
+            <em>„Ich suche den verborgenen Schatz!“, ruft Steffi.</em><br>
+            <em>„Ich liebe die Schatzsuche“, sagt Aki.</em>
+          </div>
+          <div class="step-item">
+            <strong>3. Eingeschobener Redebegleitsatz (steht in der Mitte)</strong>
+            <span class="ext-inline-tag">Externe Ergänzung</span> Der Begleitsatz wird durch zwei Kommas eingeschoben:<br>
+            <em>„Komm schnell“, flüstert Mira, „der Drache wacht auf!“</em>
+          </div>
+        </div>
+
+        <div class="ext-inline-box">
+          <span class="ext-inline-tag">Externe Ergänzung</span>
+          <strong>Abwechslungsreiche Redeverben:</strong> Statt immer nur <em>sagte</em> zu schreiben, nutze passende Verben im Präteritum: <em>rief, flüsterte, fragte, brüllte, staunte, murmelte, jammerte, antwortete</em>.
+        </div>
+      </div>
+
+      <!-- Card 5: Text überarbeiten & Bewertungsbogen -->
+      <div class="card">
+        <div class="step-pill">Überarbeiten & Checkliste</div>
+        <h2 class="card-title">Text überarbeiten & Bewertungsbogen</h2>
+        <p style="font-size:0.93rem;">Wenn du deine Geschichte fertig geschrieben hast, schaust du sie noch einmal genau an: <strong>Streichen</strong>, was nicht passt, und <strong>ergänzen</strong>, was fehlt.</p>
+
+        <div class="ampel-legend">
+          <span><i class="dot dot-red"></i> <strong>Rot:</strong> Darauf achte ich noch</span>
+          <span><i class="dot dot-yellow"></i> <strong>Gelb:</strong> Klappt schon ganz gut</span>
+          <span><i class="dot dot-green"></i> <strong>Grün:</strong> Habe ich sicher umgesetzt</span>
+        </div>
+
+        <div class="checklist-group-title">1. Bauplan der Fantasiegeschichte</div>
+        <div class="check-row" data-check="c1">
+          <div class="check-text">Ich habe eine passende Überschrift gefunden und den magischen Ort genau beschrieben (sehen, riechen, fühlen).</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+        <div class="check-row" data-check="c2">
+          <div class="check-text">Mein Held steht im Mittelpunkt und der Leser kann sich ihn und seinen Gegenspieler gut vorstellen.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+        <div class="check-row" data-check="c3">
+          <div class="check-text">Das Problem ist klar, mein magischer Gegenstand spielt eine wichtige Rolle und es gibt eine spannende Stelle.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+        <div class="check-row" data-check="c4">
+          <div class="check-text">Der Textanfang und das Textende passen gut zusammen.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+
+        <div class="checklist-group-title">2. Sprachliche Gestaltung & Überarbeitung</div>
+        <div class="check-row" data-check="c5">
+          <div class="check-text">Ich habe einen fantastischen Wortschatz und viele passende Adjektive verwendet.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+        <div class="check-row" data-check="c6">
+          <div class="check-text">Ich habe die wörtliche Rede mit allen Rede- und Satzzeichen sowie abwechslungsreichen Verben (schrie, rief, fragte …) richtig eingesetzt.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+        <div class="check-row" data-check="c7">
+          <div class="check-text">Ich habe die Satzanfänge abgewechselt und meine Sätze sind verständlich und vollständig.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+        <div class="check-row" data-check="c8">
+          <div class="check-text">Ich habe die Verben überprüft und richtig in die 1. Vergangenheit (Präteritum) gesetzt.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+
+        <div class="checklist-group-title">3. Äußere Form</div>
+        <div class="check-row" data-check="c9">
+          <div class="check-text">Meine Geschichte ist gut lesbar und übersichtlich geschrieben.</div>
+          <div class="ampel-btns">
+            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="goalInput" style="font-weight:700;font-size:0.93rem;display:block;">🎯 Für meine nächste Fantasiegeschichte nehme ich mir vor, dass ich …</label>
+          <textarea id="goalInput" class="open-input" style="min-height:64px;" placeholder="Schreibe hier dein persönliches Lernziel auf..."></textarea>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: EXERCISES -->
+    <section id="view-exercises" class="view-section">
+
+      <!-- Evaluation Summary Banner -->
+      <div class="eval-summary" id="evalSummary">
+        <h3 style="margin:0 0 6px;color:var(--primary-dark);">📊 Auswertung</h3>
+        <div id="evalText" style="font-size:0.95rem;"></div>
+      </div>
+
+      <!-- Task 1: Multiple Choice Bauplan & Merkmale -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 1: Was gehört in jede Fantasiegeschichte?</h2>
+        </div>
+        <p style="margin-top:0;font-size:0.93rem;">Tippe die passende Aussage an (genau eine Antwort ist richtig):</p>
+        <div class="choice-list" id="t1Options">
+          <label class="choice-option">
+            <input type="radio" name="t1" value="a">
+            <span>Sie besteht nur aus echten Nachrichten aus der Zeitung und schreibt alles in der Zukunft.</span>
+          </label>
+          <label class="choice-option">
+            <input type="radio" name="t1" value="b">
+            <span>Sie spielt an einem magischen Ort, hat einen Helden, ein Problem, einen Gegenspieler, ein magisches Ding und eine spannende Aktion.</span>
+          </label>
+          <label class="choice-option">
+            <input type="radio" name="t1" value="c">
+            <span>Sie verrät schon in der Überschrift, wie der Held seinen Gegenspieler am Ende besiegt.</span>
+          </label>
+          <label class="choice-option">
+            <input type="radio" name="t1" value="d">
+            <span>Sie verzichtet auf Adjektive und wörtliche Rede, damit der Text möglichst kurz bleibt.</span>
+          </label>
+        </div>
+        <div class="solution-box" id="sol-t1">
+          <strong>Lösung:</strong> Die zweite Aussage ist richtig: Eine Fantasiegeschichte folgt dem Bauplan mit magischem Ort, Held, Problem, Gegenspieler, magischem Ding und spannender Aktion.
+        </div>
+      </div>
+
+      <!-- Task 2: Lückentext zum Bauplan & Roten Faden -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 2: Lückentext – Der rote Faden & Gestaltung</h2>
+        </div>
+        <p style="margin-top:0;font-size:0.9rem;color:var(--text-muted);">Wortbank: <em>Präteritum • Gegenspieler • magischen • Adjektive • Überschrift</em></p>
+        <div class="gap-sentence">
+          Jede Fantasiegeschichte beginnt mit einer neugierig machenden
+          <input type="text" class="gap-input track-progress" data-key="g1" data-answer="Überschrift" aria-label="Lücke 1">.
+          Danach beschreiben wir den
+          <input type="text" class="gap-input track-progress" data-key="g2" data-answer="magischen" aria-label="Lücke 2">
+          Ort und stellen unsere Hauptperson vor. Für Spannung sorgt ein gefährlicher
+          <input type="text" class="gap-input track-progress" data-key="g3" data-answer="Gegenspieler" aria-label="Lücke 3">,
+          der das Vorhaben des Helden stört. Damit sich der Leser alles genau vorstellen kann, nutzen wir viele passende
+          <input type="text" class="gap-input track-progress" data-key="g4" data-answer="Adjektive" aria-label="Lücke 4">
+          und erzählen die Geschichte in der 1. Vergangenheit, dem
+          <input type="text" class="gap-input track-progress" data-key="g5" data-answer="Präteritum" aria-label="Lücke 5">.
+        </div>
+        <div class="solution-box" id="sol-t2">
+          <strong>Lösung:</strong> 1. Überschrift – 2. magischen – 3. Gegenspieler – 4. Adjektive – 5. Präteritum
+        </div>
+      </div>
+
+      <!-- Task 3: Bausteine aus der Ideenkiste zuordnen -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 3: Bausteine dem Bauplan zuordnen</h2>
+        </div>
+        <p style="margin-top:0;font-size:0.93rem;">Ordne jeden Baustein der passenden Kategorie aus dem Bauplan zu:</p>
+
+        <div class="classify-item" data-ckey="bp1" data-answer="ort">
+          <div class="classify-sentence"><strong>a)</strong> „Eine schillernde, geheimnisvolle Unterwasserwelt“</div>
+          <div class="seg-group three">
+            <button type="button" class="seg-btn" data-val="ort">🏰 Magischer Ort</button>
+            <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+            <button type="button" class="seg-btn" data-val="aktion">💥 Aktion</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Magischer Ort (beschreibt das „Wo?“).</div>
+        </div>
+
+        <div class="classify-item" data-ckey="bp2" data-answer="ding">
+          <div class="classify-sentence"><strong>b)</strong> „Ein mächtiger, golden leuchtender Dreizack“</div>
+          <div class="seg-group three">
+            <button type="button" class="seg-btn" data-val="ort">🏰 Magischer Ort</button>
+            <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+            <button type="button" class="seg-btn" data-val="aktion">💥 Aktion</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Magisches Ding (hilft der Hauptperson).</div>
+        </div>
+
+        <div class="classify-item" data-ckey="bp3" data-answer="aktion">
+          <div class="classify-sentence"><strong>c)</strong> „Den riesigen Waldtroll mit einem Rätsel überlisten“</div>
+          <div class="seg-group three">
+            <button type="button" class="seg-btn" data-val="ort">🏰 Magischer Ort</button>
+            <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+            <button type="button" class="seg-btn" data-val="aktion">💥 Aktion</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Aktion (Problemlösung an der spannenden Stelle).</div>
+        </div>
+
+        <div class="classify-item" data-ckey="bp4" data-answer="ort">
+          <div class="classify-sentence"><strong>d)</strong> „Ein tiefes, düsteres Schloss auf einem hohen Berg“</div>
+          <div class="seg-group three">
+            <button type="button" class="seg-btn" data-val="ort">🏰 Magischer Ort</button>
+            <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+            <button type="button" class="seg-btn" data-val="aktion">💥 Aktion</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Magischer Ort.</div>
+        </div>
+
+        <div class="classify-item" data-ckey="bp5" data-answer="ding">
+          <div class="classify-sentence"><strong>e)</strong> „Ein alter Zauberkessel, in dem bunte Tränke blubbern“</div>
+          <div class="seg-group three">
+            <button type="button" class="seg-btn" data-val="ort">🏰 Magischer Ort</button>
+            <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+            <button type="button" class="seg-btn" data-val="aktion">💥 Aktion</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Magisches Ding.</div>
+        </div>
+
+        <div class="classify-item" data-ckey="bp6" data-answer="aktion">
+          <div class="classify-sentence"><strong>f)</strong> „Sich unsichtbar machen und den goldenen Schlüssel retten“</div>
+          <div class="seg-group three">
+            <button type="button" class="seg-btn" data-val="ort">🏰 Magischer Ort</button>
+            <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+            <button type="button" class="seg-btn" data-val="aktion">💥 Aktion</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Aktion.</div>
+        </div>
+      </div>
+
+      <!-- Task 4: Wörtliche Rede – Satz- und Redezeichen einsetzen -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 4: Wörtliche Rede – Satz- und Redezeichen einsetzen</h2>
+        </div>
+        <div class="tip-box">
+          <strong>Merke:</strong><br>
+          • Vorangestellter Redebegleitsatz: <em>Tommy sagt<strong>: „</strong>Ich will heute Klavier spielen<strong>.“</strong></em><br>
+          • Nachgestellter Redebegleitsatz: <em><strong>„</strong>Suchst du den verborgenen Schatz<strong>?“,</strong> fragt Aki<strong>.</strong></em> (Bei Aussagesätzen steht kein Punkt vor dem <strong>“</strong>, sondern direkt das Komma!)
+        </div>
+
+        <div class="sub-question">
+          <div><strong>a)</strong> Jule fragt Kannst du mir dein Lineal leihen</div>
+          <input type="text" class="speech-input track-progress" data-key="wr1" data-exact="Jule fragt: „Kannst du mir dein Lineal leihen?“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <div class="solution-box"><strong>Lösung:</strong> Jule fragt: „Kannst du mir dein Lineal leihen?“</div>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>b)</strong> Er meckert Heute muss ich mein Zimmer aufräumen</div>
+          <input type="text" class="speech-input track-progress" data-key="wr2" data-exact="Er meckert: „Heute muss ich mein Zimmer aufräumen!“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <div class="solution-box"><strong>Lösung:</strong> Er meckert: „Heute muss ich mein Zimmer aufräumen!“</div>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>c)</strong> Lisa sagt Morgen gehen wir ins Kino</div>
+          <input type="text" class="speech-input track-progress" data-key="wr3" data-exact="Lisa sagt: „Morgen gehen wir ins Kino.“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <div class="solution-box"><strong>Lösung:</strong> Lisa sagt: „Morgen gehen wir ins Kino.“</div>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>d)</strong> Die Frau jammert Ich habe meine Brille verloren</div>
+          <input type="text" class="speech-input track-progress" data-key="wr4" data-exact="Die Frau jammert: „Ich habe meine Brille verloren!“|Die Frau jammert: „Ich habe meine Brille verloren.“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <div class="solution-box"><strong>Lösung:</strong> Die Frau jammert: „Ich habe meine Brille verloren!“ (oder mit Punkt: „… verloren.“)</div>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>e)</strong> Das Wetter ist heute so wunderbar sonnig sagt Aki <em>(nachgestellter Redebegleitsatz)</em></div>
+          <input type="text" class="speech-input track-progress" data-key="wr5" data-exact="„Das Wetter ist heute so wunderbar sonnig!“, sagt Aki.|„Das Wetter ist heute so wunderbar sonnig“, sagt Aki." placeholder="Schreibe den Satz mit allen Zeichen...">
+          <div class="solution-box"><strong>Lösung:</strong> „Das Wetter ist heute so wunderbar sonnig!“, sagt Aki. (oder ohne Ausrufezeichen: „… sonnig“, sagt Aki.)</div>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>f)</strong> Ich liebe die Schatzsuche sagt Aki <em>(nachgestellter Redebegleitsatz)</em></div>
+          <input type="text" class="speech-input track-progress" data-key="wr6" data-exact="„Ich liebe die Schatzsuche“, sagt Aki." placeholder="Schreibe den Satz mit allen Zeichen...">
+          <div class="solution-box"><strong>Lösung:</strong> „Ich liebe die Schatzsuche“, sagt Aki.</div>
+        </div>
+      </div>
+
+      <!-- Task 5: Verben in die 1. Vergangenheit (Präteritum) setzen -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 5: Verben in die 1. Vergangenheit (Präteritum) setzen</h2>
+        </div>
+        <p style="margin-top:0;font-size:0.93rem;">Beim Überarbeiten prüfst du, ob alle Verben in der <strong>1. Vergangenheit</strong> stehen. Setze die eingeklammerten Verben richtig ein:</p>
+        <div class="gap-sentence">
+          Die kleine Waldfee
+          <input type="text" class="gap-input track-progress" data-key="v1" data-answer="ging" aria-label="Verb 1">
+          (gehen) tief in den Zauberwald. Dort
+          <input type="text" class="gap-input track-progress" data-key="v2" data-answer="sah" aria-label="Verb 2">
+          (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich
+          <input type="text" class="gap-input track-progress" data-key="v3" data-answer="sprang" aria-label="Verb 3">
+          (springen) ein riesiger Waldtroll hinter einem Baum hervor und
+          <input type="text" class="gap-input track-progress" data-key="v4" data-answer="rief" aria-label="Verb 4">
+          (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee
+          <input type="text" class="gap-input track-progress" data-key="v5" data-answer="hob" aria-label="Verb 5">
+          (heben) ihren Zauberstab und
+          <input type="text" class="gap-input track-progress" data-key="v6" data-answer="sprach" aria-label="Verb 6">
+          (sprechen) einen geheimen Zauberspruch.
+        </div>
+        <div class="solution-box">
+          <strong>Lösung:</strong> ging – sah – sprang – rief – hob – sprach
+        </div>
+      </div>
+
+      <!-- Task 6: Text lebendig überarbeiten -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 6: Text überarbeiten – Adjektive, Satzanfänge & Ort</h2>
+        </div>
+        <div class="scenario-box">
+          <strong>Schwacher Entwurf:</strong><br>
+          <em>„Tim ging in den Wald. Und dann sah er ein Haus. Und dann sagte eine Hexe: ‚Geh weg!‘“</em>
+        </div>
+        <p style="margin-top:0;font-size:0.93rem;">Überarbeite diesen kurzen Abschnitt wie in der Checkliste: Beschreibe den magischen Ort genauer (wie sieht er aus, wie riecht/fühlt er sich an?), verwende passende <strong>Adjektive</strong>, wechsle die <strong>Satzanfänge</strong> ab und nutze ein passenderes Redeverb als <em>sagte</em>:</p>
+        <textarea class="open-input track-progress" data-key="rev1" style="min-height:95px;" placeholder="Schreibe hier deine überarbeitete, spannende Fassung..."></textarea>
+        <div class="solution-box">
+          <strong>Beispiel für eine gelungene Überarbeitung:</strong><br>
+          <em>„Vorsichtig schlich der mutige Tim in den düsteren, nebligen Zauberwald. Es roch nach feuchtem Moos und alten Kräutern. Plötzlich entdeckte er zwischen knorrigen Bäumen ein schiefes, geheimnisvolles Hexenhaus. Auf einmal knarrte die Holztür und eine schreckliche Hexe brüllte: ‚Verschwinde sofort aus meinem Wald!‘“</em>
+        </div>
+      </div>
+
+      <!-- Task 7: Mein Bauplan für Fantasiegeschichten (Eintragblatt) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 7: Mein Bauplan für eine eigene Fantasiegeschichte</h2>
+        </div>
+        <p style="margin-top:0;font-size:0.93rem;">Plane hier deine eigene Fantasiegeschichte wie auf dem Eintragblatt (inkl. Beispiel-Inspiration von <em>Asterida</em>):</p>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">1. Überschrift</span>
+            <span class="bp-tag">Start</span>
+          </div>
+          <div class="bp-questions">Wie soll deine Geschichte heißen? (Macht neugierig, verrät aber noch nicht alles.)</div>
+          <input type="text" class="speech-input track-progress" data-key="bp_title" placeholder="z. B. Asterida und die magischen Wurzeln">
+          <div class="solution-box"><strong>Beispiel:</strong> Asterida (oder: Das Geheimnis der leuchtenden Blumenwelt)</div>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">2. Wo? Wann?</span>
+            <span class="bp-tag">Magischer Ort</span>
+          </div>
+          <div class="bp-questions">Wo beginnt die Geschichte? Wie sieht es dort aus? Was riecht, hört oder fühlt man?</div>
+          <textarea class="open-input track-progress" data-key="bp_wo" placeholder="z. B. In der schillernden, duftenden Blumenwelt..."></textarea>
+          <div class="solution-box"><strong>Beispiel:</strong> In der magischen Blumenwelt, wo es süß nach Blütenstaub riecht und riesige bunte Pflanzen leuchten.</div>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">3. Wer?</span>
+            <span class="bp-tag">Held / Heldin</span>
+          </div>
+          <div class="bp-questions">Wie heißt die Hauptperson? Wie sieht sie aus und was kann sie Besonderes?</div>
+          <textarea class="open-input track-progress" data-key="bp_wer" placeholder="z. B. Die schlaue Blumenfee Asterida..."></textarea>
+          <div class="solution-box"><strong>Beispiel:</strong> Die Blumenfee Asterida – sie trägt ein glitzerndes Kleid und kann seltene Zauberblumen züchten.</div>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">4. Welches Problem?</span>
+            <span class="bp-tag">Spannung</span>
+          </div>
+          <div class="bp-questions">Was will die Hauptperson erreichen? Welches Problem hat sie und warum?</div>
+          <textarea class="open-input track-progress" data-key="bp_problem" placeholder="z. B. Sie benötigt magische Wurzeln, doch..."></textarea>
+          <div class="solution-box"><strong>Beispiel:</strong> Asterida benötigt magische Wurzeln für das Züchten von viereckigen Blumen, doch der Moorgeist vernascht alle Wurzeln.</div>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">5. Gegenspieler?</span>
+            <span class="bp-tag">Der „Feind“</span>
+          </div>
+          <div class="bp-questions">Wer ist der Gegenspieler? Wie sieht er aus, was will er und warum stört er den Helden?</div>
+          <textarea class="open-input track-progress" data-key="bp_gegner" placeholder="z. B. Der gefräßige, schleimige Moorgeist..."></textarea>
+          <div class="solution-box"><strong>Beispiel:</strong> Der Moorgeist – er nascht heimlich alle magischen Wurzeln auf und lässt keine für Asterida übrig.</div>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">6. Magisches Ding?</span>
+            <span class="bp-tag">Hilfsmittel</span>
+          </div>
+          <div class="bp-questions">Welchen magischen Gegenstand braucht die Hauptperson und wie hilft er ihr?</div>
+          <input type="text" class="speech-input track-progress" data-key="bp_ding" placeholder="z. B. Ein alter, blubbernder Zauberkessel">
+          <div class="solution-box"><strong>Beispiel:</strong> Ein magischer Zauberkessel, in dem Asterida einen Dufttrank braut.</div>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">7. Aktion!</span>
+            <span class="bp-tag">Problemlösung & Ende</span>
+          </div>
+          <div class="bp-questions">Welche Aktion findet statt? Wie überlistet oder besiegt der Held seinen Gegenspieler?</div>
+          <textarea class="open-input track-progress" data-key="bp_aktion" placeholder="z. B. Sie spricht einen Zauberspruch..."></textarea>
+          <div class="solution-box"><strong>Beispiel:</strong> Asterida braut einen Trank und ruft den Zauberspruch: „Asterio, Asteria, der Duft ist da!“ Damit lockt sie den Moorgeist weg und rettet die Wurzeln.</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 3: EXTERNAL RESOURCES -->
+    <section id="view-resources" class="view-section">
+      <div class="card">
+        <div class="ext-banner">Externe Quellen & Ergänzungen</div>
+        <h2 class="card-title">Weiterführende Lern- & Übungsangebote</h2>
+        <p style="font-size:0.93rem;">Diese externen Angebote ergänzen deine Unterrichtsmaterialien mit interaktiven Übungen zu wörtlicher Rede, Präteritum und Aufsatzplanung:</p>
+
+        <a class="ext-link-card" href="https://www.grundschulkoenig.de/deutsch/4-klasse/aufsaetze/fantasiegeschichte/" target="_blank" rel="noopener">
+          <strong>Grundschulkönig – Fantasiegeschichten schreiben (4. Klasse)</strong>
+          <span>Kostenlose Arbeitsblätter, Reizwortgeschichten und Tipps für spannende Satzanfänge und Höhepunkte.</span>
+        </a>
+
+        <a class="ext-link-card" href="https://www.schlaukopf.de/grundschule/klasse4/deutsch/" target="_blank" rel="noopener">
+          <strong>Schlaukopf – Interaktive Deutsch-Übungen (Wörtliche Rede & Präteritum)</strong>
+          <span>Online-Quizze zum Üben der 1. Vergangenheit (Präteritum) und der Zeichensetzung bei der wörtlichen Rede.</span>
+        </a>
+
+        <a class="ext-link-card" href="https://www.planet-schule.de" target="_blank" rel="noopener">
+          <strong>Planet Schule (WDR / SWR) – Geschichten erzählen & überarbeiten</strong>
+          <span>Anschauliche Lernfilme und Schreibwerkstatt-Impulse zum Aufbau spannender Erzählungen.</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- Context-Sensitive Sticky Footer -->
+  <footer class="app-footer">
+    <!-- Footer for Learn View -->
+    <div class="footer-group active" id="footer-learn">
+      <button type="button" class="btn btn-primary" id="toExercisesBtn">
+        ✏️ Jetzt zu den Übungen →
+      </button>
+    </div>
+
+    <!-- Footer for Exercises View -->
+    <div class="footer-group" id="footer-exercises">
+      <button type="button" class="btn btn-secondary" id="evaluateBtn">
+        ✅ Auswerten & Lösungen
+      </button>
+      <button type="button" class="btn btn-outline" id="toggleSolutionsBtn" style="flex:0.75;">
+        👁️ Lösungen
+      </button>
+    </div>
+
+    <!-- Footer for Resources View -->
+    <div class="footer-group" id="footer-resources">
+      <button type="button" class="btn btn-outline" id="backFromResBtn">
+        ← Zurück zum Lernmodus
+      </button>
+      <button type="button" class="btn btn-primary" id="toExFromResBtn">
+        ✏️ Zu den Übungen
+      </button>
+    </div>
+  </footer>
+
+<script>
+  const state = {
+    currentView: 'learn',
+    solutionsShown: false,
+    classifyAnswers: {},
+    ampelStatus: {}
+  };
+
+  const drawer = document.getElementById('sideDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const headerModeLabel = document.getElementById('headerModeLabel');
+  const progressPill = document.getElementById('progressPill');
+  const progressFill = document.getElementById('progressFill');
+  const toastEl = document.getElementById('toastMsg');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+  }
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+  }
+
+  document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+  document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  function switchView(viewName) {
+    state.currentView = viewName;
+
+    document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+
+    document.querySelectorAll('.footer-group').forEach(fg => fg.classList.remove('active'));
+    document.getElementById('footer-' + viewName).classList.add('active');
+
+    document.querySelectorAll('.drawer-nav-item[data-view]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+
+    const labels = {
+      learn: 'Lernmodus & Checkliste',
+      exercises: 'Übungen & Bauplan',
+      resources: 'Externe Quellen'
+    };
+    headerModeLabel.textContent = labels[viewName] || '';
+
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.drawer-nav-item[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  document.getElementById('toExercisesBtn').addEventListener('click', () => switchView('exercises'));
+  document.getElementById('backFromResBtn').addEventListener('click', () => switchView('learn'));
+  document.getElementById('toExFromResBtn').addEventListener('click', () => switchView('exercises'));
+
+  // Ampel Self-Check Interactions
+  document.querySelectorAll('.check-row').forEach(row => {
+    const checkId = row.dataset.check;
+    row.querySelectorAll('.ampel-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const color = btn.dataset.color;
+        state.ampelStatus[checkId] = color;
+        applyAmpelRow(row, color);
+        saveState();
+      });
+    });
+  });
+
+  function applyAmpelRow(row, color) {
+    row.classList.remove('status-red', 'status-yellow', 'status-green');
+    row.querySelectorAll('.ampel-btn').forEach(b => b.classList.remove('active'));
+    if (color) {
+      row.classList.add('status-' + color);
+      const activeBtn = row.querySelector(`.ampel-btn[data-color="${color}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+  }
+
+  document.getElementById('goalInput').addEventListener('input', saveState);
+
+  // Radio selection visual highlight & progress
+  document.querySelectorAll('.choice-option input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const groupName = radio.name;
+      document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+        r.closest('.choice-option').classList.remove('selected', 'correct', 'incorrect');
+      });
+      radio.closest('.choice-option').classList.add('selected');
+      updateProgress();
+      saveState();
+    });
+  });
+
+  // Segmented classification buttons (Task 3)
+  document.querySelectorAll('.classify-item').forEach(item => {
+    const key = item.dataset.ckey;
+    item.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.classifyAnswers[key] = btn.dataset.val;
+        item.classList.remove('correct', 'incorrect');
+        item.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateProgress();
+        saveState();
+      });
+    });
+  });
+
+  document.querySelectorAll('.track-progress').forEach(el => {
+    el.addEventListener('input', () => {
+      updateProgress();
+      saveState();
+    });
+  });
+
+  function updateProgress() {
+    let answered = 0;
+    const trackEls = document.querySelectorAll('.track-progress');
+    const total = 1 + 6 + trackEls.length;
+
+    if (document.querySelector('input[name="t1"]:checked')) answered++;
+    answered += Object.keys(state.classifyAnswers).length;
+
+    trackEls.forEach(el => {
+      if (el.value.trim().length > 0) answered++;
+    });
+
+    progressPill.textContent = `${answered} / ${total}`;
+    progressFill.style.width = `${Math.round((answered / total) * 100)}%`;
+  }
+
+  function normalize(str) {
+    return str.trim().toLowerCase().replace(/[.!?,]/g, '');
+  }
+
+  function normalizeQuotes(str) {
+    return str
+      .trim()
+      .replace(/[„“”"»«]/g, '"')
+      .replace(/\s+/g, ' ');
+  }
+
+  function setSolutionsVisible(visible) {
+    state.solutionsShown = visible;
+    document.querySelectorAll('.solution-box').forEach(box => {
+      box.classList.toggle('visible', visible);
+    });
+    const toggleBtn = document.getElementById('toggleSolutionsBtn');
+    toggleBtn.textContent = visible ? '🙈 Verbergen' : '👁️ Lösungen';
+  }
+
+  document.getElementById('toggleSolutionsBtn').addEventListener('click', () => {
+    setSolutionsVisible(!state.solutionsShown);
+  });
+
+  document.getElementById('evaluateBtn').addEventListener('click', () => {
+    let points = 0;
+    const autoTotal = 24; // 1 (MC) + 5 (Lückentext) + 6 (Zuordnung) + 6 (Wörtliche Rede) + 6 (Präteritum)
+
+    // Task 1
+    document.querySelectorAll('input[name="t1"]').forEach(r => {
+      const opt = r.closest('.choice-option');
+      opt.classList.remove('correct', 'incorrect');
+      if (r.checked) {
+        if (r.value === 'b') {
+          opt.classList.add('correct');
+          points++;
+        } else {
+          opt.classList.add('incorrect');
+        }
+      }
+    });
+
+    // Task 3 Classify
+    document.querySelectorAll('.classify-item').forEach(item => {
+      const key = item.dataset.ckey;
+      const expected = item.dataset.answer;
+      const chosen = state.classifyAnswers[key];
+      item.classList.remove('correct', 'incorrect');
+      if (chosen) {
+        if (chosen === expected) {
+          item.classList.add('correct');
+          points++;
+        } else {
+          item.classList.add('incorrect');
+        }
+      }
+    });
+
+    // Task 2 & Task 5 Gap inputs
+    document.querySelectorAll('.gap-input').forEach(inp => {
+      const userVal = normalize(inp.value);
+      const validAnswers = (inp.dataset.answer || '').split('|').map(normalize);
+      if (userVal && validAnswers.some(ans => userVal === ans)) {
+        inp.style.borderBottomColor = 'var(--success)';
+        inp.style.background = 'var(--success-light)';
+        points++;
+      } else if (userVal) {
+        inp.style.borderBottomColor = 'var(--danger)';
+        inp.style.background = 'var(--danger-light)';
+      } else {
+        inp.style.borderBottomColor = 'var(--primary)';
+        inp.style.background = 'var(--surface-soft)';
+      }
+    });
+
+    // Task 4 Speech inputs (exact punctuation & quotes check)
+    document.querySelectorAll('.speech-input[data-exact]').forEach(inp => {
+      const userVal = normalizeQuotes(inp.value);
+      const validList = (inp.dataset.exact || '').split('|').map(normalizeQuotes);
+      if (userVal && validList.includes(userVal)) {
+        inp.style.borderColor = 'var(--success)';
+        inp.style.background = 'var(--success-light)';
+        points++;
+      } else if (userVal) {
+        inp.style.borderColor = 'var(--danger)';
+        inp.style.background = 'var(--danger-light)';
+      } else {
+        inp.style.borderColor = 'var(--border)';
+        inp.style.background = 'var(--surface)';
+      }
+    });
+
+    setSolutionsVisible(true);
+
+    const summary = document.getElementById('evalSummary');
+    const evalText = document.getElementById('evalText');
+    evalText.innerHTML = `Du hast <strong>${points} von ${autoTotal}</strong> automatisch prüfbaren Punkten erreicht. Vergleiche deine überarbeitete Geschichte in Aufgabe 6 und deinen eigenen Bauplan in Aufgabe 7 mit den Beispielen unten!`;
+    summary.classList.add('visible');
+    summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* =========================================================================
+     DIRECT CLIENT-SIDE A4 PDF GENERATOR (ZERO PRINT DIALOG, DIRECT .PDF FILE)
+     ========================================================================= */
+  function buildPdfFromCanvases(canvases) {
+    const pageW = 595.28;
+    const pageH = 841.89;
+    const encoder = new TextEncoder();
+    const chunks = [];
+    let byteOffset = 0;
+    const xref = [0];
+
+    function pushBytes(uint8) {
+      chunks.push(uint8);
+      byteOffset += uint8.length;
+    }
+
+    function pushStr(str) {
+      pushBytes(encoder.encode(str));
+    }
+
+    function beginObj(id) {
+      xref[id] = byteOffset;
+      pushStr(`${id} 0 obj\n`);
+    }
+
+    function endObj() {
+      pushStr(`endobj\n`);
+    }
+
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+
+    const numPages = canvases.length;
+
+    beginObj(1);
+    pushStr(`<< /Type /Catalog /Pages 2 0 R >>\n`);
+    endObj();
+
+    const kidsRefs = [];
+    for (let i = 0; i < numPages; i++) {
+      kidsRefs.push(`${3 + i * 3} 0 R`);
+    }
+    beginObj(2);
+    pushStr(`<< /Type /Pages /Kids [ ${kidsRefs.join(' ')} ] /Count ${numPages} >>\n`);
+    endObj();
+
+    for (let i = 0; i < numPages; i++) {
+      const canvas = canvases[i];
+      const pageObjId = 3 + i * 3;
+      const contentObjId = 4 + i * 3;
+      const imgObjId = 5 + i * 3;
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const base64 = dataUrl.split(',')[1];
+      const binaryStr = atob(base64);
+      const imgBytes = new Uint8Array(binaryStr.length);
+      for (let j = 0; j < binaryStr.length; j++) {
+        imgBytes[j] = binaryStr.charCodeAt(j);
+      }
+
+      const contentStream = `q\n${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm\n/Im${i} Do\nQ\n`;
+      const contentBytes = encoder.encode(contentStream);
+
+      beginObj(pageObjId);
+      pushStr(
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] ` +
+        `/Resources << /XObject << /Im${i} ${imgObjId} 0 R >> >> ` +
+        `/Contents ${contentObjId} 0 R >>\n`
+      );
+      endObj();
+
+      beginObj(contentObjId);
+      pushStr(`<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushStr(`\nendstream\n`);
+      endObj();
+
+      beginObj(imgObjId);
+      pushStr(
+        `<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} ` +
+        `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`
+      );
+      pushBytes(imgBytes);
+      pushStr(`\nendstream\n`);
+      endObj();
+    }
+
+    const xrefStart = byteOffset;
+    const totalObjs = 3 + numPages * 3;
+    pushStr(`xref\n0 ${totalObjs}\n`);
+    pushStr(`0000000000 65535 f \n`);
+    for (let id = 1; id < totalObjs; id++) {
+      const off = String(xref[id]).padStart(10, '0');
+      pushStr(`${off} 00000 n \n`);
+    }
+
+    pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const words = text.split(/\s+/);
+    const lines = [];
+    let current = '';
+    for (const w of words) {
+      const test = current ? current + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function generatePdfDownload(mode) {
+    closeDrawer();
+    showToast('PDF wird erstellt...');
+
+    setTimeout(() => {
+      const W = 1240;
+      const H = 1754;
+      const marginX = 90;
+      const marginTop = 95;
+      const marginBottom = 105;
+      const contentW = W - marginX * 2;
+      const maxY = H - marginBottom;
+
+      const pages = [];
+      let ctx = null;
+      let y = marginTop;
+
+      function newPage() {
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const context = c.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, W, H);
+        pages.push({ canvas: c, ctx: context });
+        ctx = context;
+        y = marginTop;
+        drawRunningHeader();
+      }
+
+      function drawRunningHeader() {
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 28px sans-serif';
+        const title = mode === 'learn'
+          ? 'Deutsch: Fantasiegeschichten – Lernübersicht & Bewertungsbogen'
+          : (mode === 'solved'
+              ? 'Deutsch: Fantasiegeschichten – Arbeitsblatt (mit Lösungen)'
+              : 'Deutsch: Fantasiegeschichten – Arbeitsblatt & Bauplan');
+        ctx.fillText(title, marginX, y);
+
+        if (mode !== 'learn') {
+          ctx.font = '20px sans-serif';
+          ctx.fillStyle = '#374151';
+          ctx.fillText('Name: ________________________   Datum: ____________', marginX, y + 36);
+          y += 54;
+        } else {
+          y += 18;
+        }
+
+        ctx.strokeStyle = '#7c3aed';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(marginX, y);
+        ctx.lineTo(W - marginX, y);
+        ctx.stroke();
+        y += 32;
+      }
+
+      function ensureSpace(neededHeight) {
+        if (y + neededHeight > maxY) {
+          newPage();
+        }
+      }
+
+      function drawCardBlock(drawFn, estimatedHeight) {
+        ensureSpace(estimatedHeight);
+        const startY = y;
+        y += 22;
+        drawFn();
+        y += 18;
+        const boxH = y - startY;
+        ctx.strokeStyle = '#d1d5db';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(marginX, startY, contentW, boxH);
+        y += 22;
+      }
+
+      function drawParagraph(text, font, color, indent = 0, lineH = 30) {
+        ctx.font = font;
+        ctx.fillStyle = color;
+        const lines = wrapCanvasText(ctx, text, contentW - 44 - indent);
+        for (const line of lines) {
+          ctx.fillText(line, marginX + 22 + indent, y);
+          y += lineH;
+        }
+      }
+
+      function drawWriteLines(count = 3) {
+        y += 6;
+        for (let l = 0; l < count; l++) {
+          ctx.strokeStyle = '#6b7280';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(marginX + 22, y + 18);
+          ctx.lineTo(W - marginX - 22, y + 18);
+          ctx.stroke();
+          y += 38;
+        }
+      }
+
+      function drawSolutionNote(text) {
+        if (mode !== 'solved') return;
+        ctx.font = 'bold 20px sans-serif';
+        const lines = wrapCanvasText(ctx, text, contentW - 64);
+        const boxH = lines.length * 27 + 18;
+        ctx.fillStyle = '#ccfbf1';
+        ctx.fillRect(marginX + 22, y - 6, contentW - 44, boxH);
+        ctx.fillStyle = '#0d9488';
+        ctx.fillRect(marginX + 22, y - 6, 6, boxH);
+        ctx.fillStyle = '#134e4a';
+        let sy = y + 18;
+        for (const l of lines) {
+          ctx.fillText(l, marginX + 38, sy);
+          sy += 27;
+        }
+        y += boxH + 10;
+      }
+
+      newPage();
+
+      if (mode === 'learn') {
+        drawCardBlock(() => {
+          drawParagraph('1. Der Bauplan für Fantasiegeschichten', 'bold 24px sans-serif', '#5b21b6');
+          y += 4;
+          drawParagraph('• 1. Start (Überschrift): Macht neugierig, verrät noch nicht das Ende.', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• 2. Wo? Wann?: Magischer Ort – wie sieht es aus, was riecht, hört oder fühlt man?', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• 3. Wer?: Hauptperson / Held – Name, Aussehen und besondere Fähigkeiten.', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• 4. Welches Problem?: Was will die Hauptperson und welches Hindernis hat sie?', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• 5. Welcher Gegenspieler?: Wer ist der „Feind“, was will er und warum stört er?', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• 6. Magisches Ding?: Welcher Gegenstand hilft der Hauptperson?', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• 7. Aktion!: Spannende Stelle – wie besiegt oder überlistet der Held den Gegenspieler?', '20px sans-serif', '#1f2937', 8);
+        }, 380);
+
+        drawCardBlock(() => {
+          drawParagraph('2. Der rote Faden, Zeitform & Ideenkiste', 'bold 24px sans-serif', '#5b21b6');
+          y += 4;
+          drawParagraph('• Spannungsbogen: Textanfang -> Spannende Stelle -> Textende.', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• Zeitform & Stil: 1. Vergangenheit (Präteritum), viele passende Adjektive und abwechslungsreiche Satzanfänge (Plötzlich …, Auf einmal …, Vorsichtig …) [Externe Ergänzung].', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• Ideenkiste: Figuren (Hexe, Drache, Fee, Meerjungfrau, Ritter, Elfen) • Orte (Zauberwald, Unterwasserwelt, Schloss, Mond) • Dinge (Zauberkessel, Zauberstab, Kristall, Dreizack).', '20px sans-serif', '#1f2937', 8);
+        }, 310);
+
+        drawCardBlock(() => {
+          drawParagraph('3. Die wörtliche Rede & Satzzeichen', 'bold 24px sans-serif', '#5b21b6');
+          y += 4;
+          drawParagraph('• Vorangestellter Redebegleitsatz: Tommy sagt: „Ich will heute Klavier spielen.“', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• Nachgestellter Redebegleitsatz: „Suchst du den verborgenen Schatz?“, fragt Aki. / „Ich liebe die Schatzsuche“, sagt Aki.', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• Eingeschobener Redebegleitsatz [Externe Ergänzung]: „Komm schnell“, flüstert Mira, „der Drache wacht auf!“', '20px sans-serif', '#1f2937', 8);
+        }, 270);
+
+        drawCardBlock(() => {
+          drawParagraph('4. Bewertungsbogen & Überarbeitungs-Checkliste', 'bold 24px sans-serif', '#5b21b6');
+          y += 4;
+          const items = [
+            'Ich habe eine passende Überschrift und den magischen Ort genau beschrieben.',
+            'Held, Gegenspieler, Problem und magisches Ding sind klar erkennbar.',
+            'Meine Geschichte hat eine besonders spannende Stelle und ein passendes Ende.',
+            'Ich habe einen fantastischen Wortschatz und viele passende Adjektive gewählt.',
+            'Ich habe die wörtliche Rede (Rede- und Satzzeichen, abwechslungsreiche Verben) richtig eingesetzt.',
+            'Ich habe Satzanfänge abgewechselt und die Verben richtig in die 1. Vergangenheit gesetzt.'
+          ];
+          const labelMap = { red: '[ROT]', yellow: '[GELB]', green: '[GRÜN]' };
+          const keys = ['c1', 'c2', 'c3', 'c5', 'c6', 'c8'];
+          items.forEach((it, idx) => {
+            const st = state.ampelStatus[keys[idx]];
+            const prefix = st ? labelMap[st] : '[   ]';
+            drawParagraph(`${prefix}  ${it}`, '20px sans-serif', '#1f2937', 6, 30);
+          });
+          y += 8;
+          const goalVal = document.getElementById('goalInput').value.trim();
+          drawParagraph('Für meine nächste Fantasiegeschichte nehme ich mir vor, dass ich …', 'bold 20px sans-serif', '#111827');
+          if (goalVal) {
+            drawParagraph(goalVal, '20px sans-serif', '#1f2937', 10);
+          } else {
+            drawWriteLines(2);
+          }
+        }, 480);
+
+      } else {
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 1: Was gehört in jede Fantasiegeschichte? (Kreuze an)', 'bold 23px sans-serif', '#111827');
+          y += 6;
+          const opts1 = [
+            'Sie besteht nur aus echten Nachrichten aus der Zeitung und schreibt alles in der Zukunft.',
+            'Sie spielt an einem magischen Ort, hat einen Helden, ein Problem, einen Gegenspieler, ein magisches Ding und eine spannende Aktion.',
+            'Sie verrät schon in der Überschrift, wie der Held seinen Gegenspieler am Ende besiegt.',
+            'Sie verzichtet auf Adjektive und wörtliche Rede, damit der Text möglichst kurz bleibt.'
+          ];
+          opts1.forEach((opt, idx) => {
+            const mark = (mode === 'solved' && idx === 1) ? '[X]' : '[  ]';
+            drawParagraph(`${mark}  ${opt}`, '20px sans-serif', '#1f2937', 10, 30);
+          });
+          drawSolutionNote('Lösung: Die zweite Aussage beschreibt die wichtigsten Bausteine einer Fantasiegeschichte.');
+        }, mode === 'solved' ? 330 : 260);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 2: Lückentext – Der rote Faden & Gestaltung', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Wortbank: Präteritum • Gegenspieler • magischen • Adjektive • Überschrift', 'italic 20px sans-serif', '#4b5563');
+          y += 6;
+          const gapText = mode === 'solved'
+            ? 'Jede Fantasiegeschichte beginnt mit einer neugierig machenden Überschrift. Danach beschreiben wir den magischen Ort und stellen unsere Hauptperson vor. Für Spannung sorgt ein gefährlicher Gegenspieler, der das Vorhaben des Helden stört. Damit sich der Leser alles genau vorstellen kann, nutzen wir viele passende Adjektive und erzählen die Geschichte in der 1. Vergangenheit, dem Präteritum.'
+            : 'Jede Fantasiegeschichte beginnt mit einer neugierig machenden ___________________. Danach beschreiben wir den ___________________ Ort und stellen unsere Hauptperson vor. Für Spannung sorgt ein gefährlicher ___________________, der das Vorhaben des Helden stört. Damit sich der Leser alles genau vorstellen kann, nutzen wir viele passende ___________________ und erzählen die Geschichte in der 1. Vergangenheit, dem ___________________.';
+          drawParagraph(gapText, '21px sans-serif', '#1f2937', 0, 36);
+        }, 330);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 3: Bausteine dem Bauplan zuordnen (Kreuze an)', 'bold 23px sans-serif', '#111827');
+          y += 6;
+          const rows = [
+            { text: 'a) „Eine schillernde, geheimnisvolle Unterwasserwelt“', ans: 'ort' },
+            { text: 'b) „Ein mächtiger, golden leuchtender Dreizack“', ans: 'ding' },
+            { text: 'c) „Den riesigen Waldtroll mit einem Rätsel überlisten“', ans: 'aktion' },
+            { text: 'd) „Ein tiefes, düsteres Schloss auf einem hohen Berg“', ans: 'ort' },
+            { text: 'e) „Ein alter Zauberkessel, in dem bunte Tränke blubbern“', ans: 'ding' },
+            { text: 'f) „Sich unsichtbar machen und den goldenen Schlüssel retten“', ans: 'aktion' }
+          ];
+          rows.forEach(r => {
+            ensureSpace(70);
+            drawParagraph(r.text, '20px sans-serif', '#1f2937', 6, 28);
+            const b1 = (mode === 'solved' && r.ans === 'ort') ? '[X]' : '[  ]';
+            const b2 = (mode === 'solved' && r.ans === 'ding') ? '[X]' : '[  ]';
+            const b3 = (mode === 'solved' && r.ans === 'aktion') ? '[X]' : '[  ]';
+            drawParagraph(`${b1} Magischer Ort     ${b2} Magisches Ding     ${b3} Aktion`, '19px sans-serif', '#374151', 24, 32);
+          });
+        }, 480);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 4: Wörtliche Rede – Satz- und Redezeichen einsetzen', 'bold 23px sans-serif', '#111827');
+          y += 4;
+          const wrItems = [
+            { q: 'a) Jule fragt Kannst du mir dein Lineal leihen', a: 'Jule fragt: „Kannst du mir dein Lineal leihen?“' },
+            { q: 'b) Er meckert Heute muss ich mein Zimmer aufräumen', a: 'Er meckert: „Heute muss ich mein Zimmer aufräumen!“' },
+            { q: 'c) Lisa sagt Morgen gehen wir ins Kino', a: 'Lisa sagt: „Morgen gehen wir ins Kino.“' },
+            { q: 'd) Die Frau jammert Ich habe meine Brille verloren', a: 'Die Frau jammert: „Ich habe meine Brille verloren!“' },
+            { q: 'e) Das Wetter ist heute so wunderbar sonnig sagt Aki', a: '„Das Wetter ist heute so wunderbar sonnig!“, sagt Aki.' },
+            { q: 'f) Ich liebe die Schatzsuche sagt Aki', a: '„Ich liebe die Schatzsuche“, sagt Aki.' }
+          ];
+          wrItems.forEach(item => {
+            ensureSpace(85);
+            drawParagraph(item.q, '20px sans-serif', '#1f2937');
+            if (mode === 'solved') {
+              drawParagraph('-> ' + item.a, 'bold 20px sans-serif', '#0f766e', 16, 32);
+            } else {
+              drawWriteLines(1);
+            }
+          });
+        }, 520);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 5: Verben in die 1. Vergangenheit (Präteritum) setzen', 'bold 23px sans-serif', '#111827');
+          y += 6;
+          const verbText = mode === 'solved'
+            ? 'Die kleine Waldfee ging (gehen) tief in den Zauberwald. Dort sah (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich sprang (springen) ein riesiger Waldtroll hinter einem Baum hervor und rief (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee hob (heben) ihren Zauberstab und sprach (sprechen) einen geheimen Zauberspruch.'
+            : 'Die kleine Waldfee _____________ (gehen) tief in den Zauberwald. Dort _____________ (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich _____________ (springen) ein riesiger Waldtroll hinter einem Baum hervor und _____________ (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee _____________ (heben) ihren Zauberstab und _____________ (sprechen) einen geheimen Zauberspruch.';
+          drawParagraph(verbText, '20px sans-serif', '#1f2937', 0, 36);
+        }, 320);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 6: Text überarbeiten – Adjektive, Satzanfänge & Ort', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Entwurf: „Tim ging in den Wald. Und dann sah er ein Haus. Und dann sagte eine Hexe: ‚Geh weg!‘“', 'italic 20px sans-serif', '#374151');
+          drawParagraph('Überarbeite den Text (Ort genau beschreiben, Adjektive, andere Satzanfänge & Redeverb):', '20px sans-serif', '#1f2937');
+          if (mode === 'solved') {
+            drawSolutionNote('Beispiel: „Vorsichtig schlich der mutige Tim in den düsteren, nebligen Zauberwald. Es roch nach feuchtem Moos. Plötzlich entdeckte er ein schiefes, geheimnisvolles Hexenhaus und eine schreckliche Hexe brüllte: ‚Verschwinde sofort!‘“');
+          } else {
+            drawWriteLines(3);
+          }
+        }, 300);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 7: Mein Bauplan für Fantasiegeschichten (Eintragblatt)', 'bold 23px sans-serif', '#111827');
+          const bpFields = [
+            { label: 'Überschrift:', ex: 'Asterida und die magischen Wurzeln' },
+            { label: 'Wo? Wann? (Magischer Ort):', ex: 'In der magischen Blumenwelt (duftend, bunt, geheimnisvoll)' },
+            { label: 'Wer? (Hauptperson / Held):', ex: 'Blumenfee Asterida (kann seltene Zauberblumen züchten)' },
+            { label: 'Welches Problem?:', ex: 'Sie benötigt magische Wurzeln, doch der Moorgeist vernascht sie' },
+            { label: 'Gegenspieler?:', ex: 'Der gefräßige Moorgeist' },
+            { label: 'Magisches Ding?:', ex: 'Ein alter Zauberkessel' },
+            { label: 'Aktion! (Problemlösung):', ex: 'Zauberspruch: „Asterio, Asteria, der Duft ist da!“ – lockt den Moorgeist weg' }
+          ];
+          bpFields.forEach(f => {
+            ensureSpace(75);
+            drawParagraph(f.label, 'bold 20px sans-serif', '#1f2937');
+            if (mode === 'solved') {
+              drawParagraph('Beispiel: ' + f.ex, '20px sans-serif', '#0f766e', 16, 30);
+            } else {
+              drawWriteLines(1);
+            }
+          });
+        }, 560);
+      }
+
+      const totalPages = pages.length;
+      pages.forEach((p, idx) => {
+        const c = p.ctx;
+        c.strokeStyle = '#e5e7eb';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(marginX, H - 72);
+        c.lineTo(W - marginX, H - 72);
+        c.stroke();
+
+        c.fillStyle = '#4b5563';
+        c.font = '18px sans-serif';
+        c.fillText('Deutsch: Fantasiegeschichten – Lernen & Üben', marginX, H - 44);
+
+        const pageLabel = `Seite ${idx + 1} von ${totalPages}`;
+        const labelW = c.measureText(pageLabel).width;
+        c.fillText(pageLabel, W - marginX - labelW, H - 44);
+      });
+
+      const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
+      const filenames = {
+        blank: 'Fantasiegeschichten_Arbeitsblatt.pdf',
+        solved: 'Fantasiegeschichten_Loesungen.pdf',
+        learn: 'Fantasiegeschichten_Lernuebersicht.pdf'
+      };
+      const filename = filenames[mode] || 'Fantasiegeschichten.pdf';
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+      showToast(`Download gestartet: ${filename}`);
+    }, 60);
+  }
+
+  document.getElementById('pdfBlankBtn').addEventListener('click', () => generatePdfDownload('blank'));
+  document.getElementById('pdfSolvedBtn').addEventListener('click', () => generatePdfDownload('solved'));
+  document.getElementById('pdfLearnBtn').addEventListener('click', () => generatePdfDownload('learn'));
+
+  // Local Persistence
+  function saveState() {
+    const data = {
+      inputs: {},
+      radios: {},
+      classify: state.classifyAnswers,
+      ampel: state.ampelStatus,
+      goal: document.getElementById('goalInput').value
+    };
+    document.querySelectorAll('.track-progress').forEach(el => {
+      data.inputs[el.dataset.key] = el.value;
+    });
+    const checkedT1 = document.querySelector('input[name="t1"]:checked');
+    if (checkedT1) data.radios.t1 = checkedT1.value;
+
+    try {
+      localStorage.setItem('fantasiegeschichten_v1_00', JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem('fantasiegeschichten_v1_00');
+      if (!raw) {
+        updateProgress();
+        return;
+      }
+      const data = JSON.parse(raw);
+      if (data.inputs) {
+        document.querySelectorAll('.track-progress').forEach(el => {
+          if (data.inputs[el.dataset.key] !== undefined) {
+            el.value = data.inputs[el.dataset.key];
+          }
+        });
+      }
+      if (data.radios && data.radios.t1) {
+        const r = document.querySelector(`input[name="t1"][value="${data.radios.t1}"]`);
+        if (r) {
+          r.checked = true;
+          r.closest('.choice-option').classList.add('selected');
+        }
+      }
+      if (data.classify) {
+        state.classifyAnswers = data.classify;
+        document.querySelectorAll('.classify-item').forEach(item => {
+          const val = state.classifyAnswers[item.dataset.ckey];
+          if (val) {
+            const btn = item.querySelector(`.seg-btn[data-val="${val}"]`);
+            if (btn) btn.classList.add('active');
+          }
+        });
+      }
+      if (data.ampel) {
+        state.ampelStatus = data.ampel;
+        document.querySelectorAll('.check-row').forEach(row => {
+          const color = state.ampelStatus[row.dataset.check];
+          if (color) applyAmpelRow(row, color);
+        });
+      }
+      if (data.goal !== undefined) {
+        document.getElementById('goalInput').value = data.goal;
+      }
+      updateProgress();
+    } catch (e) {
+      updateProgress();
+    }
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    document.querySelectorAll('.track-progress').forEach(el => {
+      el.value = '';
+      el.style.borderBottomColor = '';
+      el.style.borderColor = '';
+      el.style.background = '';
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(r => {
+      r.checked = false;
+      r.closest('.choice-option').classList.remove('selected', 'correct', 'incorrect');
+    });
+    state.classifyAnswers = {};
+    document.querySelectorAll('.classify-item').forEach(item => {
+      item.classList.remove('correct', 'incorrect');
+      item.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    });
+    state.ampelStatus = {};
+    document.querySelectorAll('.check-row').forEach(row => applyAmpelRow(row, null));
+    document.getElementById('goalInput').value = '';
+    document.getElementById('evalSummary').classList.remove('visible');
+    setSolutionsVisible(false);
+    localStorage.removeItem('fantasiegeschichten_v1_00');
+    updateProgress();
+    closeDrawer();
+    showToast('Alle Eingaben zurückgesetzt');
+  });
+
+  loadState();
+</script>
+</body>
+</html>
