@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.01)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.02)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -872,6 +872,114 @@
     margin-bottom: 12px;
     font-size: 0.91rem;
   }
+
+  /* Story Studio ("Eigene Geschichte schreiben") */
+  .idea-generator-box {
+    background: var(--primary-light);
+    border: 1.5px solid #c4b5fd;
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+  }
+  .idea-prompt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  @media (min-width: 600px) {
+    .idea-prompt-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .idea-slot {
+    background: var(--surface);
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.88rem;
+  }
+  .idea-slot strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mini-step-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    margin-bottom: 7px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .mini-step-check input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .story-textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 13px;
+    border: 1.5px solid var(--primary);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.65;
+    background: #ffffff;
+    color: var(--text);
+    resize: vertical;
+  }
+  .story-textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  }
+  .story-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .speech-helper-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 8px 0;
+  }
+  .insert-chip {
+    background: var(--secondary-light);
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .insert-chip:active {
+    transform: scale(0.97);
+  }
+  .story-preview-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #faf8ff;
+    border: 1.5px solid #c4b5fd;
+  }
+  .story-preview-box.visible {
+    display: block;
+  }
+
 </style>
 </head>
 <body>
@@ -889,7 +997,7 @@
         <div class="header-subtitle" id="headerModeLabel">Lernmodus & Checkliste</div>
       </div>
     </div>
-    <div class="progress-pill" id="progressPill">0 / 40</div>
+    <div class="progress-pill" id="progressPill">0 / 48</div>
   </header>
   <div class="progress-track">
     <div class="progress-fill" id="progressFill"></div>
@@ -899,7 +1007,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.01</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.02</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -911,6 +1019,10 @@
         </button>
         <button type="button" class="drawer-nav-item" data-view="exercises">
           <span>✏️ Übungen & Bauplan</span>
+          <span>›</span>
+        </button>
+        <button type="button" class="drawer-nav-item" data-view="story">
+          <span>🪄 Eigene Geschichte schreiben</span>
           <span>›</span>
         </button>
         <button type="button" class="drawer-nav-item" data-view="resources">
@@ -931,6 +1043,10 @@
         </button>
         <button type="button" class="drawer-nav-item" id="pdfLearnBtn">
           <span>📥 PDF: Lernübersicht & Checkliste</span>
+          <span>.pdf</span>
+        </button>
+        <button type="button" class="drawer-nav-item" id="pdfStoryBtn">
+          <span>📥 PDF: Meine Fantasiegeschichte</span>
           <span>.pdf</span>
         </button>
       </div>
@@ -1684,6 +1800,127 @@
       </div>
     </section>
 
+    <!-- VIEW 4: OWN STORY STUDIO -->
+    <section id="view-story" class="view-section">
+
+      <!-- Step A: Ideen-Funke & Bauplan-Check -->
+      <div class="card">
+        <div class="step-pill">Schritt 1 · Ideen sammeln &amp; planen</div>
+        <h2 class="card-title">Dein Start-Funke für die Fantasiegeschichte</h2>
+        <p style="margin-top:0;font-size:0.93rem;">Du kannst deine eigenen Ideen nutzen oder auf <strong>„Zufalls-Idee würfeln“</strong> tippen, wenn du einen Startimpuls suchst:</p>
+
+        <div class="idea-generator-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="color:var(--primary-dark);">🎲 Ideen-Wurf aus der Ideenkiste</strong>
+            <div style="display:flex;gap:7px;">
+              <button type="button" class="insert-chip" id="rollIdeaBtn">🎲 Zufalls-Idee würfeln</button>
+              <button type="button" class="insert-chip" id="applyIdeaToPlanBtn">↓ In Bauplan übernehmen</button>
+            </div>
+          </div>
+          <div class="idea-prompt-grid">
+            <div class="idea-slot"><strong>Held / Heldin</strong><span id="ideaHero">Waldfee (schlau &amp; mutig)</span></div>
+            <div class="idea-slot"><strong>Magischer Ort</strong><span id="ideaPlace">Zauberwald (geheimnisvoll &amp; duftend)</span></div>
+            <div class="idea-slot"><strong>Magisches Ding</strong><span id="ideaThing">glitzernder Kristall</span></div>
+            <div class="idea-slot"><strong>Gegenspieler &amp; Aktion</strong><span id="ideaAction">riesiger Waldtroll · mit einem Rätsel überlisten</span></div>
+          </div>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">Titel / Überschrift</span>
+            <span class="bp-tag">Start</span>
+          </div>
+          <input type="text" class="speech-input track-progress" data-key="st_title" id="stTitleInput" placeholder="Wie lautet die Überschrift deiner Geschichte?">
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">1. Textanfang (Ort &amp; Held)</span>
+            <span class="bp-tag">Wo? Wer?</span>
+          </div>
+          <div class="bp-questions">Wo spielt die Geschichte? Wie sieht es dort aus, wie riecht oder klingt es? Wer ist die Hauptperson?</div>
+          <textarea class="open-input track-progress" data-key="st_start" id="stStartInput" placeholder="Schreibe hier deinen Textanfang..."></textarea>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">2. Spannende Stelle (Problem, Gegenspieler &amp; Aktion)</span>
+            <span class="bp-tag">Höhepunkt</span>
+          </div>
+          <div class="bp-questions">Welches Problem taucht auf? Wer stört und wie hilft das magische Ding bei der Lösung?</div>
+          <textarea class="open-input track-progress" data-key="st_mid" id="stMidInput" placeholder="Beschreibe die spannende Stelle..."></textarea>
+        </div>
+
+        <div class="bauplan-step">
+          <div class="bp-head">
+            <span class="bp-title">3. Textende (Lösung &amp; Schluss)</span>
+            <span class="bp-tag">Abschluss</span>
+          </div>
+          <div class="bp-questions">Wie geht der Konflikt aus und wie passt das Ende zum Anfang?</div>
+          <textarea class="open-input track-progress" data-key="st_end" id="stEndInput" placeholder="Wie endet deine Geschichte?"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-outline" id="assemblePlanBtn" style="width:100%;">
+          ✨ Bauplan-Teile unten in den Gesamttext zusammensetzen
+        </button>
+      </div>
+
+      <!-- Step B: Schreibfeld & Wörtliche-Rede-Helfer -->
+      <div class="card">
+        <div class="step-pill">Schritt 2 · Geschichte schreiben &amp; Dialoge einbauen</div>
+        <h2 class="card-title">Deine Fantasiegeschichte (1. Vergangenheit / Präteritum)</h2>
+        <p style="margin-top:0;font-size:0.93rem;">Schreibe hier deine vollständige Geschichte. Nutze die Schnell-Bausteine, um wörtliche Rede oder spannende Satzanfänge einzufügen:</p>
+
+        <div class="speech-helper-bar" aria-label="Schnellbausteine einfügen">
+          <button type="button" class="insert-chip" data-insert=' „…“, rief … '>+ Nachgestellte Rede („…“, rief …)</button>
+          <button type="button" class="insert-chip" data-insert=' … fragte: „…“ '>+ Vorangestellte Rede (… fragte: „…“)</button>
+          <button type="button" class="insert-chip" data-insert='Plötzlich '>+ „Plötzlich “</button>
+          <button type="button" class="insert-chip" data-insert='Vorsichtig '>+ „Vorsichtig “</button>
+        </div>
+
+        <textarea class="story-textarea track-progress" data-key="st_full" id="stFullText" placeholder="Es war einmal in einem geheimnisvollen Zauberwald..."></textarea>
+
+        <div class="story-stats">
+          <span id="stWordCount">0 Wörter</span>
+          <span>•</span>
+          <span id="stSentenceCount">0 Sätze</span>
+          <span>•</span>
+          <span id="stQuoteCount">0 Redezeichen-Paare</span>
+        </div>
+
+        <div class="story-preview-box" id="storyPreviewBox">
+          <div style="font-weight:800;color:var(--primary-dark);margin-bottom:6px;">📖 Leseansicht deiner Geschichte</div>
+          <div id="storyPreviewTitle" style="font-weight:700;font-size:1.05rem;margin-bottom:6px;"></div>
+          <div id="storyPreviewBody" style="white-space:pre-line;font-size:0.96rem;"></div>
+        </div>
+      </div>
+
+      <!-- Step C: Überarbeitungs-Werkstatt -->
+      <div class="card">
+        <div class="step-pill">Schritt 3 · Text überarbeiten (wie ein Profi)</div>
+        <h2 class="card-title">Überarbeitungs-Check für deinen Text</h2>
+        <p style="margin-top:0;font-size:0.93rem;">Hake ab, was du an deinem Text schon überprüft und verbessert hast:</p>
+
+        <label class="mini-step-check">
+          <input type="checkbox" class="st-check track-progress" data-key="rev_c1">
+          <span><strong>Präteritum geprüft:</strong> Meine Verben stehen in der 1. Vergangenheit (z. B. <em>ging, rief, entdeckte</em>).</span>
+        </label>
+        <label class="mini-step-check">
+          <input type="checkbox" class="st-check track-progress" data-key="rev_c2">
+          <span><strong>Adjektive &amp; Ort:</strong> Ort, Held, Gegenspieler und magisches Ding sind anschaulich beschrieben.</span>
+        </label>
+        <label class="mini-step-check">
+          <input type="checkbox" class="st-check track-progress" data-key="rev_c3">
+          <span><strong>Wörtliche Rede:</strong> Anführungszeichen („…“), Kommas, Frage-/Ausrufezeichen und Redeverben stimmen.</span>
+        </label>
+        <label class="mini-step-check">
+          <input type="checkbox" class="st-check track-progress" data-key="rev_c4">
+          <span><strong>Satzanfänge &amp; Feinschliff:</strong> Nicht jeder Satz beginnt mit „Und dann“; Unpassendes ist gestrichen.</span>
+        </label>
+      </div>
+
+    </section>
+
   </main>
 
   <!-- Toast feedback -->
@@ -1705,6 +1942,16 @@
       </button>
       <button type="button" class="btn btn-outline" id="toggleSolutionsBtn" style="flex:0.75;">
         👁️ Lösungen
+      </button>
+    </div>
+
+    <!-- Footer for Own Story View -->
+    <div class="footer-group" id="footer-story">
+      <button type="button" class="btn btn-secondary" id="previewStoryBtn">
+        📖 Leseansicht
+      </button>
+      <button type="button" class="btn btn-primary" id="exportStoryPdfBtn">
+        📥 Geschichte als PDF
       </button>
     </div>
 
@@ -1772,7 +2019,8 @@
     const labels = {
       learn: 'Lernmodus & Checkliste',
       exercises: 'Übungen & Bauplan',
-      resources: 'Externe Quellen'
+      resources: 'Externe Quellen',
+      story: 'Eigene Geschichte schreiben'
     };
     headerModeLabel.textContent = labels[viewName] || '';
 
@@ -1858,7 +2106,11 @@
     answered += Object.keys(state.classifyAnswers).length;
 
     trackEls.forEach(el => {
-      if (el.value.trim().length > 0) answered++;
+      if (el.type === 'checkbox') {
+        if (el.checked) answered++;
+      } else if (el.value.trim().length > 0) {
+        answered++;
+      }
     });
 
     progressPill.textContent = `${answered} / ${total}`;
@@ -2440,7 +2692,7 @@
       goal: document.getElementById('goalInput').value
     };
     document.querySelectorAll('.track-progress').forEach(el => {
-      data.inputs[el.dataset.key] = el.value;
+      data.inputs[el.dataset.key] = el.type === 'checkbox' ? el.checked : el.value;
     });
     const checkedT1 = document.querySelector('input[name="t1"]:checked');
     if (checkedT1) data.radios.t1 = checkedT1.value;
@@ -2448,13 +2700,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_01', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_02', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_01');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_02');
       if (!raw) {
         updateProgress();
         return;
@@ -2463,10 +2715,15 @@
       if (data.inputs) {
         document.querySelectorAll('.track-progress').forEach(el => {
           if (data.inputs[el.dataset.key] !== undefined) {
-            el.value = data.inputs[el.dataset.key];
+            if (el.type === 'checkbox') {
+              el.checked = Boolean(data.inputs[el.dataset.key]);
+            } else {
+              el.value = data.inputs[el.dataset.key];
+            }
           }
         });
       }
+      updateStoryStats();
       if (data.radios && data.radios.t1) {
         const r = document.querySelector(`input[name="t1"][value="${data.radios.t1}"]`);
         if (r) {
@@ -2509,11 +2766,16 @@
 
   document.getElementById('resetBtn').addEventListener('click', () => {
     document.querySelectorAll('.track-progress').forEach(el => {
-      el.value = '';
+      if (el.type === 'checkbox') {
+        el.checked = false;
+      } else {
+        el.value = '';
+      }
       el.style.borderBottomColor = '';
       el.style.borderColor = '';
       el.style.background = '';
     });
+    updateStoryStats();
     document.querySelectorAll('input[type="radio"]').forEach(r => {
       r.checked = false;
       r.closest('.choice-option').classList.remove('selected', 'correct', 'incorrect');
@@ -2528,11 +2790,243 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_01');
+    localStorage.removeItem('fantasiegeschichten_v1_02');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
   });
+
+
+  // Story Studio Logic ("Eigene Geschichte schreiben")
+  const STORY_IDEAS = {
+    heroes: [
+      'Waldfee (schlau & mutig)',
+      'Meerjungfrau (glitzernd & neugierig)',
+      'Junger Ritter (tapfer & hilfsbereit)',
+      'Kleiner Drache (flink & freundlich)'
+    ],
+    places: [
+      'Zauberwald (geheimnisvoll & duftend)',
+      'Unterwasserwelt (schillernd & tief)',
+      'Altes Schloss (düster & verwinkelt)',
+      'Leuchtender Mondgarten (still & zauberhaft)'
+    ],
+    things: [
+      'glitzernder Kristall',
+      'mächtiger Dreizack',
+      'blubbernder Zauberkessel',
+      'goldener Schlüssel'
+    ],
+    actions: [
+      'riesiger Waldtroll · mit einem Rätsel überlisten',
+      'finstere Hexe · mit einem Zauberspruch austricksen',
+      'grimmiger Wassergeist · den Schatz rechtzeitig retten',
+      'scheues Monster · gemeinsam einen Weg finden'
+    ]
+  };
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  const rollIdeaBtn = document.getElementById('rollIdeaBtn');
+  if (rollIdeaBtn) {
+    rollIdeaBtn.addEventListener('click', () => {
+      document.getElementById('ideaHero').textContent = pickRandom(STORY_IDEAS.heroes);
+      document.getElementById('ideaPlace').textContent = pickRandom(STORY_IDEAS.places);
+      document.getElementById('ideaThing').textContent = pickRandom(STORY_IDEAS.things);
+      document.getElementById('ideaAction').textContent = pickRandom(STORY_IDEAS.actions);
+      showToast('Neue Ideen gewürfelt!');
+    });
+  }
+
+  const applyIdeaBtn = document.getElementById('applyIdeaToPlanBtn');
+  if (applyIdeaBtn) {
+    applyIdeaBtn.addEventListener('click', () => {
+      const hero = document.getElementById('ideaHero').textContent;
+      const place = document.getElementById('ideaPlace').textContent;
+      const thing = document.getElementById('ideaThing').textContent;
+      const action = document.getElementById('ideaAction').textContent;
+      const parts = action.split('·');
+      const rival = (parts[0] || '').trim();
+      const act = (parts[1] || '').trim();
+
+      const startInp = document.getElementById('stStartInput');
+      const midInp = document.getElementById('stMidInput');
+      const titleInp = document.getElementById('stTitleInput');
+      if (titleInp && !titleInp.value.trim()) {
+        titleInp.value = `Das Abenteuer mit ${hero.split('(')[0].trim()}`;
+      }
+      if (startInp) {
+        startInp.value = `Die Geschichte begann im ${place}. Dort lebte eine ${hero}.`;
+      }
+      if (midInp) {
+        midInp.value = `Plötzlich tauchte ein ${rival} auf und wollte den ${thing} an sich reißen. Doch mit Mut versuchte die Hauptperson, ihn zu ${act}.`;
+      }
+      updateProgress();
+      saveState();
+      showToast('Ideen in den Bauplan übernommen');
+    });
+  }
+
+  const assemblePlanBtn = document.getElementById('assemblePlanBtn');
+  if (assemblePlanBtn) {
+    assemblePlanBtn.addEventListener('click', () => {
+      const s1 = (document.getElementById('stStartInput')?.value || '').trim();
+      const s2 = (document.getElementById('stMidInput')?.value || '').trim();
+      const s3 = (document.getElementById('stEndInput')?.value || '').trim();
+      const combined = [s1, s2, s3].filter(Boolean).join('\n\n');
+      const fullBox = document.getElementById('stFullText');
+      if (!combined) {
+        showToast('Bitte fülle zuerst mindestens einen Bauplan-Teil aus');
+        return;
+      }
+      if (fullBox) {
+        fullBox.value = combined;
+        updateStoryStats();
+        updateProgress();
+        saveState();
+        showToast('Bauplan in den Gesamttext übernommen');
+      }
+    });
+  }
+
+  document.querySelectorAll('.speech-helper-bar .insert-chip[data-insert]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const ta = document.getElementById('stFullText');
+      if (!ta) return;
+      const ins = chip.dataset.insert;
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + ins + ta.value.slice(end);
+      ta.focus();
+      const nextPos = start + ins.length;
+      ta.setSelectionRange(nextPos, nextPos);
+      updateStoryStats();
+      updateProgress();
+      saveState();
+    });
+  });
+
+  function updateStoryStats() {
+    const ta = document.getElementById('stFullText');
+    if (!ta) return;
+    const txt = ta.value.trim();
+    const words = txt ? txt.split(/\s+/).length : 0;
+    const sentences = txt ? (txt.match(/[.!?]+/g) || []).length : 0;
+    const openQ = (txt.match(/[„"]/g) || []).length;
+    const closeQ = (txt.match(/[“"]/g) || []).length;
+    const pairs = Math.min(openQ, closeQ);
+    const wEl = document.getElementById('stWordCount');
+    const sEl = document.getElementById('stSentenceCount');
+    const qEl = document.getElementById('stQuoteCount');
+    if (wEl) wEl.textContent = `${words} ${words === 1 ? 'Wort' : 'Wörter'}`;
+    if (sEl) sEl.textContent = `${sentences} ${sentences === 1 ? 'Satz' : 'Sätze'}`;
+    if (qEl) qEl.textContent = `${pairs} Redezeichen-Paare`;
+  }
+
+  const stFullTextEl = document.getElementById('stFullText');
+  if (stFullTextEl) {
+    stFullTextEl.addEventListener('input', updateStoryStats);
+  }
+
+  const previewStoryBtn = document.getElementById('previewStoryBtn');
+  if (previewStoryBtn) {
+    previewStoryBtn.addEventListener('click', () => {
+      const box = document.getElementById('storyPreviewBox');
+      if (!box) return;
+      const title = (document.getElementById('stTitleInput')?.value || '').trim() || 'Meine Fantasiegeschichte';
+      const body = (document.getElementById('stFullText')?.value || '').trim() || '(Noch kein Text im Schreibfeld eingetragen.)';
+      document.getElementById('storyPreviewTitle').textContent = title;
+      document.getElementById('storyPreviewBody').textContent = body;
+      box.classList.toggle('visible');
+    });
+  }
+
+  function exportOwnStoryPdf() {
+    closeDrawer();
+    showToast('Geschichten-PDF wird erstellt...');
+    setTimeout(() => {
+      const W = 1240;
+      const H = 1754;
+      const marginX = 90;
+      const marginTop = 105;
+      const marginBottom = 105;
+      const contentW = W - marginX * 2;
+      const maxY = H - marginBottom;
+
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      let y = marginTop;
+      ctx.fillStyle = '#5b21b6';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('Meine Fantasiegeschichte', marginX, y);
+      y += 42;
+
+      const storyTitle = (document.getElementById('stTitleInput')?.value || '').trim() || 'Ohne Titel';
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 34px sans-serif';
+      const titleLines = wrapCanvasText(ctx, storyTitle, contentW);
+      for (const tl of titleLines) {
+        ctx.fillText(tl, marginX, y);
+        y += 44;
+      }
+
+      ctx.strokeStyle = '#7c3aed';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(marginX, y);
+      ctx.lineTo(W - marginX, y);
+      ctx.stroke();
+      y += 38;
+
+      const bodyText = (document.getElementById('stFullText')?.value || '').trim();
+      const paragraphs = bodyText ? bodyText.split(/\n+/) : ['(Hier steht deine fertige Fantasiegeschichte.)'];
+      ctx.font = '23px sans-serif';
+      ctx.fillStyle = '#1f2937';
+
+      for (const para of paragraphs) {
+        const lines = wrapCanvasText(ctx, para.trim(), contentW);
+        for (const l of lines) {
+          if (y + 36 > maxY) break;
+          ctx.fillText(l, marginX, y);
+          y += 35;
+        }
+        y += 18;
+      }
+
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(marginX, H - 72);
+      ctx.lineTo(W - marginX, H - 72);
+      ctx.stroke();
+      ctx.fillStyle = '#4b5563';
+      ctx.font = '18px sans-serif';
+      ctx.fillText('Deutsch: Fantasiegeschichten – Eigene Geschichte', marginX, H - 44);
+
+      const blob = buildPdfFromCanvases([c]);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Meine_Fantasiegeschichte.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast('Download gestartet: Meine_Fantasiegeschichte.pdf');
+    }, 60);
+  }
+
+  const pdfStoryBtn = document.getElementById('pdfStoryBtn');
+  const exportStoryPdfBtn = document.getElementById('exportStoryPdfBtn');
+  if (pdfStoryBtn) pdfStoryBtn.addEventListener('click', exportOwnStoryPdf);
+  if (exportStoryPdfBtn) exportStoryPdfBtn.addEventListener('click', exportOwnStoryPdf);
 
   loadState();
 </script>
