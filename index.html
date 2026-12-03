@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.02)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.03)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -997,7 +997,7 @@
         <div class="header-subtitle" id="headerModeLabel">Lernmodus & Checkliste</div>
       </div>
     </div>
-    <div class="progress-pill" id="progressPill">0 / 48</div>
+    <div class="progress-pill" id="progressPill">0 / 52</div>
   </header>
   <div class="progress-track">
     <div class="progress-fill" id="progressFill"></div>
@@ -1007,7 +1007,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.02</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.03</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1215,6 +1215,16 @@
           <span class="chip">eine Schatzsuche</span>
           <span class="chip">Rettung</span>
           <span class="chip">überlisten</span>
+        </div>
+
+        <div class="idea-group-title">✨ 4. Stimmung, Sinneswörter &amp; Schauplatz-Details</div>
+        <div class="needs-chips">
+          <span class="chip teal">geheimnisvoll &amp; neblig</span>
+          <span class="chip teal">glitzernd &amp; schillernd</span>
+          <span class="chip teal">düster &amp; knarrend</span>
+          <span class="chip teal">duftend nach Moos &amp; Blüten</span>
+          <span class="chip teal">klopfendes Herz · Mut &amp; Staunen</span>
+          <span class="chip teal">plötzlich · vorsichtig · blitzschnell</span>
         </div>
       </div>
 
@@ -1818,10 +1828,10 @@
             </div>
           </div>
           <div class="idea-prompt-grid">
-            <div class="idea-slot"><strong>Held / Heldin</strong><span id="ideaHero">Waldfee (schlau &amp; mutig)</span></div>
-            <div class="idea-slot"><strong>Magischer Ort</strong><span id="ideaPlace">Zauberwald (geheimnisvoll &amp; duftend)</span></div>
-            <div class="idea-slot"><strong>Magisches Ding</strong><span id="ideaThing">glitzernder Kristall</span></div>
-            <div class="idea-slot"><strong>Gegenspieler &amp; Aktion</strong><span id="ideaAction">riesiger Waldtroll · mit einem Rätsel überlisten</span></div>
+            <div class="idea-slot"><strong>1. Held / Heldin</strong><span id="ideaHero">Waldfee (schlau &amp; mutig)</span></div>
+            <div class="idea-slot"><strong>2. Magischer Ort</strong><span id="ideaPlace">Zauberwald (geheimnisvoll &amp; duftend)</span></div>
+            <div class="idea-slot"><strong>3. Magisches Ding</strong><span id="ideaThing">glitzernder Kristall</span></div>
+            <div class="idea-slot"><strong>4. Gegenspieler, Aktion &amp; Stimmung</strong><span id="ideaAction">riesiger Waldtroll · mit einem Rätsel überlisten · geheimnisvoll &amp; spannend</span></div>
           </div>
         </div>
 
@@ -2700,13 +2710,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_02', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_03', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_02');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_03');
       if (!raw) {
         updateProgress();
         return;
@@ -2790,38 +2800,42 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_02');
+    localStorage.removeItem('fantasiegeschichten_v1_03');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
   });
 
 
-  // Story Studio Logic ("Eigene Geschichte schreiben")
+  // Story Studio Logic ("Eigene Geschichte schreiben") – 4 Kategorien
   const STORY_IDEAS = {
     heroes: [
       'Waldfee (schlau & mutig)',
       'Meerjungfrau (glitzernd & neugierig)',
       'Junger Ritter (tapfer & hilfsbereit)',
-      'Kleiner Drache (flink & freundlich)'
+      'Kleiner Drache (flink & freundlich)',
+      'Blumenfee Asterida (ideenreich & beharrlich)'
     ],
     places: [
       'Zauberwald (geheimnisvoll & duftend)',
       'Unterwasserwelt (schillernd & tief)',
       'Altes Schloss (düster & verwinkelt)',
-      'Leuchtender Mondgarten (still & zauberhaft)'
+      'Leuchtender Mondgarten (still & zauberhaft)',
+      'Magische Blumenwelt (bunt & duftend)'
     ],
     things: [
       'glitzernder Kristall',
       'mächtiger Dreizack',
       'blubbernder Zauberkessel',
-      'goldener Schlüssel'
+      'goldener Schlüssel',
+      'leuchtende Zauberlaterne'
     ],
     actions: [
-      'riesiger Waldtroll · mit einem Rätsel überlisten',
-      'finstere Hexe · mit einem Zauberspruch austricksen',
-      'grimmiger Wassergeist · den Schatz rechtzeitig retten',
-      'scheues Monster · gemeinsam einen Weg finden'
+      'riesiger Waldtroll · mit einem Rätsel überlisten · geheimnisvoll & spannend',
+      'finstere Hexe · mit einem Zauberspruch austricksen · knisternd & aufregend',
+      'grimmiger Wassergeist · den Schatz rechtzeitig retten · tief & mutig',
+      'scheues Monster · gemeinsam einen Weg finden · warmherzig & überraschend',
+      'gefräßiger Moorgeist · mit einem Dufttrank weglocken · blubbernd & lustig'
     ]
   };
 
@@ -2850,18 +2864,23 @@
       const parts = action.split('·');
       const rival = (parts[0] || '').trim();
       const act = (parts[1] || '').trim();
+      const mood = (parts[2] || '').trim();
 
       const startInp = document.getElementById('stStartInput');
       const midInp = document.getElementById('stMidInput');
+      const endInp = document.getElementById('stEndInput');
       const titleInp = document.getElementById('stTitleInput');
       if (titleInp && !titleInp.value.trim()) {
         titleInp.value = `Das Abenteuer mit ${hero.split('(')[0].trim()}`;
       }
       if (startInp) {
-        startInp.value = `Die Geschichte begann im ${place}. Dort lebte eine ${hero}.`;
+        startInp.value = `Die Geschichte begann im ${place}. Dort lebte eine ${hero} (${mood || 'geheimnisvoll'}).`;
       }
       if (midInp) {
         midInp.value = `Plötzlich tauchte ein ${rival} auf und wollte den ${thing} an sich reißen. Doch mit Mut versuchte die Hauptperson, ihn zu ${act}.`;
+      }
+      if (endInp && !endInp.value.trim()) {
+        endInp.value = `Schließlich gelang die Lösung mit dem ${thing}, und im ${place} kehrte wieder Ruhe ein.`;
       }
       updateProgress();
       saveState();
