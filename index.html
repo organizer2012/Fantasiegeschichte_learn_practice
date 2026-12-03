@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.00)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.01)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -889,7 +889,7 @@
         <div class="header-subtitle" id="headerModeLabel">Lernmodus & Checkliste</div>
       </div>
     </div>
-    <div class="progress-pill" id="progressPill">0 / 32</div>
+    <div class="progress-pill" id="progressPill">0 / 40</div>
   </header>
   <div class="progress-track">
     <div class="progress-fill" id="progressFill"></div>
@@ -899,7 +899,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.00</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.01</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1099,6 +1099,32 @@
           <span class="chip">eine Schatzsuche</span>
           <span class="chip">Rettung</span>
           <span class="chip">überlisten</span>
+        </div>
+      </div>
+
+      <!-- Card 3b: Lektüre-Analyse & Sinnesbeschreibungen (Lektüre-Snacks: Lumi im Funklerwald) -->
+      <div class="card">
+        <div class="step-pill">Lesewerkstatt &amp; Figuren/Orte beschreiben</div>
+        <h2 class="card-title">Lektüre-Snacks: Figuren, Orte &amp; Sinneswörter</h2>
+        <p style="font-size:0.93rem;">Am Beispiel der Lektüre-Snacks (<em>Lumi im Funklerwald</em>) siehst du, wie man Orte und geheimnisvolle Wesen lebendig beschreibt – mit allen Sinnen, genauen Beobachtungen und genauen Wörtern:</p>
+
+        <div class="four-steps">
+          <div class="step-item">
+            <strong>1. Hören &amp; Geräusche beschreiben</strong>
+            Laute im Funklerwald: <em>Klopfen des Spechts, Nagen des Bibers, Hufschlag der Hirsche, Getrappel der Wildschweine, Bellen der Füchse, Ruf des Kauzes, Gurgeln der Waldbäche, dumpfes Tosen</em> – und dazu ein neues, ungewohntes Geräusch: <em>ein grässliches, hässliches Schaben / Kratzen</em>.
+          </div>
+          <div class="step-item">
+            <strong>2. Riechen &amp; Fühlen (Sinneswörter für Orte)</strong>
+            Ein guter Ort wirkt nicht nur durch Bilder, sondern auch durch Gerüche und Stimmung: z. B. <em>Gestank von fauligem Wasser und versengtem Fell</em> oder <em>frischer Morgentau in den Gräsern</em>.
+          </div>
+          <div class="step-item">
+            <strong>3. Aussehen &amp; Bewegung (Held &amp; Wesen)</strong>
+            Beobachtungen aus dem Text: <em>mit gesträubtem Fell und angelegten Ohren, Pfote für Pfote, schmutzverkrustetes Fell, buschiger, schwarz-weiß gestreifter Schwanz, blitzende Augen, spitz zulaufende Ohren, schwarze Maske um die Augen</em>.
+          </div>
+          <div class="step-item">
+            <strong>4. Genaues Lesen &amp; Wortbedeutung im Kontext</strong>
+            Wörter können in einer Geschichte eine besondere Bedeutung haben: <em>„versengtem“</em> im Text bedeutet hier <strong>angebrannt</strong> (nicht *frisch* oder *feucht*). Außerdem hilft genaues Nachlesen, Fehler in Aussagen zu entdecken (z. B. <em>Waldwesen</em> → <em>Waldtrolle</em>; <em>Kette</em> → <em>Zottel</em>).
+          </div>
         </div>
       </div>
 
@@ -1530,6 +1556,108 @@
         </div>
       </div>
 
+      <!-- Task 8: Lektüre-Snacks – Geräusche, Wortbedeutung & Fehler finden -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 8: Lektüre-Snacks – Genau lesen &amp; Wortbedeutung</h2>
+        </div>
+        <div class="scenario-box">
+          <strong>Textauszug (Lektüre-Snacks „Funklerwald“):</strong><br>
+          <em>„Lumi kannte die Laute des Funklerwalds: das Klopfen des Spechts und das Nagen des Bibers, den Hufschlag der Hirsche und das Getrappel der Wildschweine, das Bellen der Füchse und den Ruf des Kauzes, das Gurgeln der Waldbäche und das dumpfe Tosen … Aber dieses hässliche Schaben hatte sie noch nicht gehört. … Von den Steinen stieg ihr der Gestank von fauligem Wasser und versengtem Fell in die Nase. … Das Wesen hatte blitzende Augen, und seine Ohren liefen spitz zu. Aber das Seltsamste war: Um die Augen trug es eine schwarze Maske! Hinter ihm am Strand entdeckte Lumi einen Haufen Schneckenhäuser. Und nun erkannte sie auch, woher das Geräusch kam: von den krallenbesetzten Pfoten, die beim Waschen des Schneckenhauses über die Schale kratzten.“</em>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>a) Welches neue Geräusch kennt Lumi noch nicht?</strong></div>
+          <input type="text" class="speech-input track-progress" data-key="ls_geraeusch" data-exact="Das hässliche Schaben.|das hässliche Schaben|Das hässliche Schaben" placeholder="Antwort eintragen...">
+          <div class="solution-box"><strong>Lösung:</strong> Das hässliche Schaben (bzw. das kratzende Geräusch beim Waschen der Schneckenhäuser).</div>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>b) Was bedeutet das Wort „versengtem“ im Text („versengtem Fell“)?</strong></div>
+          <div class="choice-list">
+            <label class="choice-option">
+              <input type="radio" name="ls_versengt" value="a">
+              <span>angebrannt</span>
+            </label>
+            <label class="choice-option">
+              <input type="radio" name="ls_versengt" value="b">
+              <span>frisch</span>
+            </label>
+            <label class="choice-option">
+              <input type="radio" name="ls_versengt" value="c">
+              <span>feucht</span>
+            </label>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> „versengtem“ bedeutet hier <strong>angebrannt</strong> (leicht verbrannt/angesengt).</div>
+        </div>
+
+        <div class="sub-question">
+          <div><strong>c) Woher kommt das kratzende Geräusch genau? (Erkläre kurz!)</strong></div>
+          <textarea class="open-input track-progress" data-key="ls_kratzen" placeholder="Erkläre, was das Wesen tut..."></textarea>
+          <div class="solution-box"><strong>Musterlösung:</strong> Das kratzende Geräusch kommt von den krallenbesetzten Pfoten des Wesens, die beim Waschen der Schneckenhäuser über die Schale kratzen.</div>
+        </div>
+      </div>
+
+      <!-- Task 9: Fehler im Satz berichtigen (Lektüre-Snacks Aufgabe 4) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 9: Fehler im Satz berichtigen</h2>
+        </div>
+        <p style="margin-top:0;font-size:0.93rem;">Im folgenden Satz stecken zwei Fehler. Vergleiche mit dem Textauszug oben und schreibe die beiden richtigen Wörter in die Lücken:</p>
+        <div class="gap-sentence">
+          „War das überhaupt ein Tier? Oder gar einer der
+          <input type="text" class="gap-input track-progress" data-key="ls_err1" data-answer="Waldtrolle" aria-label="Berichtigung 1">
+          <em>(statt Waldwesen)</em>, von denen
+          <input type="text" class="gap-input track-progress" data-key="ls_err2" data-answer="Zottel" aria-label="Berichtigung 2">
+          <em>(statt Kette)</em> ihr erzählt hatte?“
+        </div>
+        <div class="solution-box"><strong>Lösung:</strong> 1. <strong>Waldtrolle</strong> (statt Waldwesen) – 2. <strong>Zottel</strong> (statt Kette)</div>
+      </div>
+
+      <!-- Task 10: Richtig oder falsch zur Lektürestelle (Lektüre-Snacks Aufgabe 7) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aufgabe 10: Richtig oder falsch?</h2>
+        </div>
+        <p style="margin-top:0;font-size:0.93rem;">Entscheide anhand des Textes, ob die Aussagen richtig oder falsch sind:</p>
+
+        <div class="classify-item" data-ckey="ls_tf1" data-answer="falsch">
+          <div class="classify-sentence"><strong>a)</strong> Lumi greift sofort eine der Graugänse an, weil sie hungrig ist.</div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" data-val="richtig">✓ Richtig</button>
+            <button type="button" class="seg-btn" data-val="falsch">✕ Falsch</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Falsch – mit einer Gans konnte sie es noch nicht aufnehmen; sie wollte auf Fische achten.</div>
+        </div>
+
+        <div class="classify-item" data-ckey="ls_tf2" data-answer="richtig">
+          <div class="classify-sentence"><strong>b)</strong> Das Wesen wäscht Schneckenhäuser.</div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" data-val="richtig">✓ Richtig</button>
+            <button type="button" class="seg-btn" data-val="falsch">✕ Falsch</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Richtig – die krallenbesetzten Pfoten kratzen beim Waschen der Schneckenhäuser über die Schale.</div>
+        </div>
+
+        <div class="classify-item" data-ckey="ls_tf3" data-answer="richtig">
+          <div class="classify-sentence"><strong>c)</strong> Das fremde Wesen hat einen buschigen, schwarz-weiß gestreiften Schwanz.</div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" data-val="richtig">✓ Richtig</button>
+            <button type="button" class="seg-btn" data-val="falsch">✕ Falsch</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Richtig – so wird es im Text beschrieben.</div>
+        </div>
+
+        <div class="classify-item" data-ckey="ls_tf4" data-answer="falsch">
+          <div class="classify-sentence"><strong>d)</strong> Lumi denkt, dass es sich bei dem Wesen um einen Dachs handelt.</div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" data-val="richtig">✓ Richtig</button>
+            <button type="button" class="seg-btn" data-val="falsch">✕ Falsch</button>
+          </div>
+          <div class="solution-box"><strong>Lösung:</strong> Falsch – Lumi überlegt, ob es ein Tier oder einer der Waldtrolle ist, von denen Zottel erzählt hatte.</div>
+        </div>
+      </div>
+
     </section>
 
     <!-- VIEW 3: EXTERNAL RESOURCES -->
@@ -1723,9 +1851,10 @@
   function updateProgress() {
     let answered = 0;
     const trackEls = document.querySelectorAll('.track-progress');
-    const total = 1 + 6 + trackEls.length;
+    const total = 2 + 10 + trackEls.length;
 
     if (document.querySelector('input[name="t1"]:checked')) answered++;
+    if (document.querySelector('input[name="ls_versengt"]:checked')) answered++;
     answered += Object.keys(state.classifyAnswers).length;
 
     trackEls.forEach(el => {
@@ -1762,7 +1891,7 @@
 
   document.getElementById('evaluateBtn').addEventListener('click', () => {
     let points = 0;
-    const autoTotal = 24; // 1 (MC) + 5 (Lückentext) + 6 (Zuordnung) + 6 (Wörtliche Rede) + 6 (Präteritum)
+    const autoTotal = 32; // 24 (Aufgaben 1-5) + 1 (versengt) + 1 (Schaben) + 2 (Fehlerbericht.) + 4 (Richtig/Falsch)
 
     // Task 1
     document.querySelectorAll('input[name="t1"]').forEach(r => {
@@ -1770,6 +1899,20 @@
       opt.classList.remove('correct', 'incorrect');
       if (r.checked) {
         if (r.value === 'b') {
+          opt.classList.add('correct');
+          points++;
+        } else {
+          opt.classList.add('incorrect');
+        }
+      }
+    });
+
+    // Task 8b (versengt)
+    document.querySelectorAll('input[name="ls_versengt"]').forEach(r => {
+      const opt = r.closest('.choice-option');
+      opt.classList.remove('correct', 'incorrect');
+      if (r.checked) {
+        if (r.value === 'a') {
           opt.classList.add('correct');
           points++;
         } else {
@@ -2301,15 +2444,17 @@
     });
     const checkedT1 = document.querySelector('input[name="t1"]:checked');
     if (checkedT1) data.radios.t1 = checkedT1.value;
+    const checkedVersengt = document.querySelector('input[name="ls_versengt"]:checked');
+    if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_00', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_01', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_00');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_01');
       if (!raw) {
         updateProgress();
         return;
@@ -2327,6 +2472,13 @@
         if (r) {
           r.checked = true;
           r.closest('.choice-option').classList.add('selected');
+        }
+      }
+      if (data.radios && data.radios.ls_versengt) {
+        const r2 = document.querySelector(`input[name="ls_versengt"][value="${data.radios.ls_versengt}"]`);
+        if (r2) {
+          r2.checked = true;
+          r2.closest('.choice-option').classList.add('selected');
         }
       }
       if (data.classify) {
@@ -2376,7 +2528,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_00');
+    localStorage.removeItem('fantasiegeschichten_v1_01');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
