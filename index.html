@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.03)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.04)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1007,7 +1007,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.03</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.04</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1694,7 +1694,7 @@
 
         <div class="sub-question">
           <div><strong>a) Welches neue Geräusch kennt Lumi noch nicht?</strong></div>
-          <input type="text" class="speech-input track-progress" data-key="ls_geraeusch" data-exact="Das hässliche Schaben.|das hässliche Schaben|Das hässliche Schaben" placeholder="Antwort eintragen...">
+          <input type="text" class="speech-input track-progress" data-key="ls_geraeusch" data-keywords="schaben|kratzen" placeholder="Antwort eintragen...">
           <div class="solution-box"><strong>Lösung:</strong> Das hässliche Schaben (bzw. das kratzende Geräusch beim Waschen der Schneckenhäuser).</div>
         </div>
 
@@ -2134,7 +2134,20 @@
   function normalizeQuotes(str) {
     return str
       .trim()
-      .replace(/[„“”"»«]/g, '"')
+      .replace(/[„“”"»«‚‘’']/g, '"')
+      .replace(/\s*:\s*/g, ': ')
+      .replace(/\s*,\s*/g, ', ')
+      .replace(/"\s+/g, '"')
+      .replace(/\s+"/g, '"')
+      .replace(/\s+/g, ' ');
+  }
+
+  function normalizeFreeAnswer(str) {
+    return str
+      .trim()
+      .toLowerCase()
+      .replace(/^(das|ein|es war das|es war ein)\s+/i, '')
+      .replace(/[.!?,;:"„“”]/g, '')
       .replace(/\s+/g, ' ');
   }
 
@@ -2216,7 +2229,7 @@
       }
     });
 
-    // Task 4 Speech inputs (exact punctuation & quotes check)
+    // Task 4 Speech inputs (flexible quote styles & whitespace)
     document.querySelectorAll('.speech-input[data-exact]').forEach(inp => {
       const userVal = normalizeQuotes(inp.value);
       const validList = (inp.dataset.exact || '').split('|').map(normalizeQuotes);
@@ -2225,6 +2238,23 @@
         inp.style.background = 'var(--success-light)';
         points++;
       } else if (userVal) {
+        inp.style.borderColor = 'var(--danger)';
+        inp.style.background = 'var(--danger-light)';
+      } else {
+        inp.style.borderColor = 'var(--border)';
+        inp.style.background = 'var(--surface)';
+      }
+    });
+
+    // Task 8a Keyword-tolerant check
+    document.querySelectorAll('.speech-input[data-keywords]').forEach(inp => {
+      const cleaned = normalizeFreeAnswer(inp.value);
+      const keys = (inp.dataset.keywords || '').split('|').map(k => k.trim().toLowerCase());
+      if (cleaned && keys.some(k => cleaned.includes(k))) {
+        inp.style.borderColor = 'var(--success)';
+        inp.style.background = 'var(--success-light)';
+        points++;
+      } else if (cleaned) {
         inp.style.borderColor = 'var(--danger)';
         inp.style.background = 'var(--danger-light)';
       } else {
@@ -2710,13 +2740,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_03', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_04', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_03');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_04');
       if (!raw) {
         updateProgress();
         return;
@@ -2800,43 +2830,50 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_03');
+    localStorage.removeItem('fantasiegeschichten_v1_04');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
   });
 
 
-  // Story Studio Logic ("Eigene Geschichte schreiben") – 4 Kategorien
+  // Story Studio Logic ("Eigene Geschichte schreiben") – 4 Kategorien mit sauberer Grammatik
   const STORY_IDEAS = {
     heroes: [
-      'Waldfee (schlau & mutig)',
-      'Meerjungfrau (glitzernd & neugierig)',
-      'Junger Ritter (tapfer & hilfsbereit)',
-      'Kleiner Drache (flink & freundlich)',
-      'Blumenfee Asterida (ideenreich & beharrlich)'
+      { label: 'Waldfee (schlau & mutig)', titlePart: 'der Waldfee', nomIndef: 'eine schlaue und mutige Waldfee' },
+      { label: 'Meerjungfrau (glitzernd & neugierig)', titlePart: 'der Meerjungfrau', nomIndef: 'eine glitzernde und neugierige Meerjungfrau' },
+      { label: 'Junger Ritter (tapfer & hilfsbereit)', titlePart: 'dem jungen Ritter', nomIndef: 'ein tapferer und hilfsbereiter junger Ritter' },
+      { label: 'Kleiner Drache (flink & freundlich)', titlePart: 'dem kleinen Drachen', nomIndef: 'ein flinker und freundlicher kleiner Drache' },
+      { label: 'Blumenfee Asterida (ideenreich & beharrlich)', titlePart: 'der Blumenfee Asterida', nomIndef: 'die ideenreiche und beharrliche Blumenfee Asterida' }
     ],
     places: [
-      'Zauberwald (geheimnisvoll & duftend)',
-      'Unterwasserwelt (schillernd & tief)',
-      'Altes Schloss (düster & verwinkelt)',
-      'Leuchtender Mondgarten (still & zauberhaft)',
-      'Magische Blumenwelt (bunt & duftend)'
+      { label: 'Zauberwald (geheimnisvoll & duftend)', inDat: 'im geheimnisvollen, duftenden Zauberwald', placeOnly: 'Zauberwald' },
+      { label: 'Unterwasserwelt (schillernd & tief)', inDat: 'in der schillernden, tiefen Unterwasserwelt', placeOnly: 'Unterwasserwelt' },
+      { label: 'Altes Schloss (düster & verwinkelt)', inDat: 'in einem düsteren, verwinkelten alten Schloss', placeOnly: 'alten Schloss' },
+      { label: 'Leuchtender Mondgarten (still & zauberhaft)', inDat: 'im stillen, zauberhaften Mondgarten', placeOnly: 'Mondgarten' },
+      { label: 'Magische Blumenwelt (bunt & duftend)', inDat: 'in der bunten, duftenden Blumenwelt', placeOnly: 'Blumenwelt' }
     ],
     things: [
-      'glitzernder Kristall',
-      'mächtiger Dreizack',
-      'blubbernder Zauberkessel',
-      'goldener Schlüssel',
-      'leuchtende Zauberlaterne'
+      { label: 'glitzernder Kristall', akk: 'den glitzernden Kristall', dat: 'dem glitzernden Kristall' },
+      { label: 'mächtiger Dreizack', akk: 'den mächtigen Dreizack', dat: 'dem mächtigen Dreizack' },
+      { label: 'blubbernder Zauberkessel', akk: 'den blubbernden Zauberkessel', dat: 'dem blubbernden Zauberkessel' },
+      { label: 'goldener Schlüssel', akk: 'den goldenen Schlüssel', dat: 'dem goldenen Schlüssel' },
+      { label: 'leuchtende Zauberlaterne', akk: 'die leuchtende Zauberlaterne', dat: 'der leuchtenden Zauberlaterne' }
     ],
     actions: [
-      'riesiger Waldtroll · mit einem Rätsel überlisten · geheimnisvoll & spannend',
-      'finstere Hexe · mit einem Zauberspruch austricksen · knisternd & aufregend',
-      'grimmiger Wassergeist · den Schatz rechtzeitig retten · tief & mutig',
-      'scheues Monster · gemeinsam einen Weg finden · warmherzig & überraschend',
-      'gefräßiger Moorgeist · mit einem Dufttrank weglocken · blubbernd & lustig'
+      { label: 'riesiger Waldtroll · mit einem Rätsel überlisten · geheimnisvoll & spannend', rivalNom: 'ein riesiger Waldtroll', actInf: 'mit einem Rätsel zu überlisten', mood: 'geheimnisvoll und spannend' },
+      { label: 'finstere Hexe · mit einem Zauberspruch austricksen · knisternd & aufregend', rivalNom: 'eine finstere Hexe', actInf: 'mit einem Zauberspruch auszutricksen', mood: 'knisternd und aufregend' },
+      { label: 'grimmiger Wassergeist · den Schatz rechtzeitig retten · tief & mutig', rivalNom: 'ein grimmiger Wassergeist', actInf: 'den Schatz rechtzeitig zu retten', mood: 'geheimnisvoll und mutig' },
+      { label: 'scheues Monster · gemeinsam einen Weg finden · warmherzig & überraschend', rivalNom: 'ein scheues Monster', actInf: 'gemeinsam einen Weg zu finden', mood: 'warmherzig und überraschend' },
+      { label: 'gefräßiger Moorgeist · mit einem Dufttrank weglocken · blubbernd & lustig', rivalNom: 'ein gefräßiger Moorgeist', actInf: 'mit einem Dufttrank wegzulocken', mood: 'blubbernd und abenteuerlich' }
     ]
+  };
+
+  let currentIdeaSelection = {
+    hero: STORY_IDEAS.heroes[0],
+    place: STORY_IDEAS.places[0],
+    thing: STORY_IDEAS.things[0],
+    action: STORY_IDEAS.actions[0]
   };
 
   function pickRandom(arr) {
@@ -2846,10 +2883,15 @@
   const rollIdeaBtn = document.getElementById('rollIdeaBtn');
   if (rollIdeaBtn) {
     rollIdeaBtn.addEventListener('click', () => {
-      document.getElementById('ideaHero').textContent = pickRandom(STORY_IDEAS.heroes);
-      document.getElementById('ideaPlace').textContent = pickRandom(STORY_IDEAS.places);
-      document.getElementById('ideaThing').textContent = pickRandom(STORY_IDEAS.things);
-      document.getElementById('ideaAction').textContent = pickRandom(STORY_IDEAS.actions);
+      currentIdeaSelection.hero = pickRandom(STORY_IDEAS.heroes);
+      currentIdeaSelection.place = pickRandom(STORY_IDEAS.places);
+      currentIdeaSelection.thing = pickRandom(STORY_IDEAS.things);
+      currentIdeaSelection.action = pickRandom(STORY_IDEAS.actions);
+
+      document.getElementById('ideaHero').textContent = currentIdeaSelection.hero.label;
+      document.getElementById('ideaPlace').textContent = currentIdeaSelection.place.label;
+      document.getElementById('ideaThing').textContent = currentIdeaSelection.thing.label;
+      document.getElementById('ideaAction').textContent = currentIdeaSelection.action.label;
       showToast('Neue Ideen gewürfelt!');
     });
   }
@@ -2857,34 +2899,27 @@
   const applyIdeaBtn = document.getElementById('applyIdeaToPlanBtn');
   if (applyIdeaBtn) {
     applyIdeaBtn.addEventListener('click', () => {
-      const hero = document.getElementById('ideaHero').textContent;
-      const place = document.getElementById('ideaPlace').textContent;
-      const thing = document.getElementById('ideaThing').textContent;
-      const action = document.getElementById('ideaAction').textContent;
-      const parts = action.split('·');
-      const rival = (parts[0] || '').trim();
-      const act = (parts[1] || '').trim();
-      const mood = (parts[2] || '').trim();
+      const { hero, place, thing, action } = currentIdeaSelection;
 
       const startInp = document.getElementById('stStartInput');
       const midInp = document.getElementById('stMidInput');
       const endInp = document.getElementById('stEndInput');
       const titleInp = document.getElementById('stTitleInput');
       if (titleInp && !titleInp.value.trim()) {
-        titleInp.value = `Das Abenteuer mit ${hero.split('(')[0].trim()}`;
+        titleInp.value = `Das Abenteuer mit ${hero.titlePart}`;
       }
       if (startInp) {
-        startInp.value = `Die Geschichte begann im ${place}. Dort lebte eine ${hero} (${mood || 'geheimnisvoll'}).`;
+        startInp.value = `Die Geschichte begann ${place.inDat}. Alles wirkte ${action.mood}, und dort lebte ${hero.nomIndef}.`;
       }
       if (midInp) {
-        midInp.value = `Plötzlich tauchte ein ${rival} auf und wollte den ${thing} an sich reißen. Doch mit Mut versuchte die Hauptperson, ihn zu ${act}.`;
+        midInp.value = `Plötzlich tauchte ${action.rivalNom} auf und wollte ${thing.akk} an sich reißen. Doch mit Mut und Geschick gelang es, ${action.actInf}.`;
       }
       if (endInp && !endInp.value.trim()) {
-        endInp.value = `Schließlich gelang die Lösung mit dem ${thing}, und im ${place} kehrte wieder Ruhe ein.`;
+        endInp.value = `Schließlich gelang die Lösung mithilfe von ${thing.dat}, und im ${place.placeOnly} kehrte wieder Ruhe ein.`;
       }
       updateProgress();
       saveState();
-      showToast('Ideen in den Bauplan übernommen');
+      showToast('Ideen grammatikalisch passend in den Bauplan übernommen');
     });
   }
 
