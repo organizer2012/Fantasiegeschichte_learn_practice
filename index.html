@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.05)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.06)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1007,7 +1007,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.05</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.06</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1793,7 +1793,7 @@
         <h2 class="card-title">Weiterführende Lern- & Übungsangebote</h2>
         <p style="font-size:0.93rem;">Diese externen Angebote ergänzen deine Unterrichtsmaterialien mit interaktiven Übungen zu wörtlicher Rede, Präteritum und Aufsatzplanung:</p>
 
-        <a class="ext-link-card" href="https://www.grundschulkoenig.de/deutsch/4-klasse/aufsaetze/fantasiegeschichte/" target="_blank" rel="noopener">
+        <a class="ext-link-card" href="https://www.grundschulkoenig.de/deutsch/4-klasse/schreibplan/" target="_blank" rel="noopener">
           <strong>Grundschulkönig – Fantasiegeschichten schreiben (4. Klasse)</strong>
           <span>Kostenlose Arbeitsblätter, Reizwortgeschichten und Tipps für spannende Satzanfänge und Höhepunkte.</span>
         </a>
@@ -2740,13 +2740,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_05', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_06', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_05');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_06');
       if (!raw) {
         updateProgress();
         return;
@@ -2830,7 +2830,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_05');
+    localStorage.removeItem('fantasiegeschichten_v1_06');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
