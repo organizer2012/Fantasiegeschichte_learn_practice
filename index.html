@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.12)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.13)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1261,7 +1261,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.12</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.13</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3213,13 +3213,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_12', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_13', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_12');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_13');
       if (!raw) {
         updateProgress();
         return;
@@ -3318,7 +3318,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_12');
+    localStorage.removeItem('fantasiegeschichten_v1_13');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -4054,7 +4054,7 @@
   // =========================================================================
   // WRITING TEMPLATE ("Ich verfasse eine Fantasiegeschichte") PDF EXPORT
   // =========================================================================
-  function generateWritingTemplatePdf(filled) {
+  function generateWritingTemplatePdf(filled, writePagesCount = 3) {
     closeDrawer();
     showToast('Schreibvorlage-PDF wird erstellt...');
 
@@ -4140,7 +4140,7 @@
         return el.type === 'checkbox' ? el.checked : (el.value || '').trim();
       }
 
-      // Page 1: So gehe ich vor + Bauplan + Adjektive
+      // Seite 1: Bauplan ("So gehe ich vor", Bauplan-Tabelle, Adjektive)
       newPage();
       drawParagraph('So gehe ich vor:', 'bold 23px sans-serif', '#5b21b6');
       y += 4;
@@ -4188,53 +4188,74 @@
         drawWriteLines(2);
       }
 
-      // Page 2: Schreibblatt mit Zeilen & Hinweis "Lass immer eine Zeile frei!"
-      newPage();
-      ctx.fillStyle = '#fef3c7';
-      ctx.fillRect(W - marginX - 360, y - 24, 360, 74);
-      ctx.strokeStyle = '#d97706';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(W - marginX - 360, y - 24, 360, 74);
-      ctx.fillStyle = '#92400e';
-      ctx.font = 'bold 18px sans-serif';
-      ctx.fillText('Lass immer eine Zeile frei!', W - marginX - 344, y + 4);
-      ctx.fillText('Viel Freude beim Schreiben!', W - marginX - 344, y + 32);
-
+      // Schreibseiten (standardmäßig 3 Seiten): Hinweis oben über den Linien platziert, nicht im Text
+      const pagesCount = Math.max(1, Number(writePagesCount) || 3);
       const sheetTitle = filled ? (valOf('tpl_sheet_title') || valOf('tpl_titel')) : '';
-      if (sheetTitle) {
-        drawParagraph(sheetTitle, 'bold 26px sans-serif', '#111827', 0, 34);
-      } else {
-        drawWriteLines(1);
-      }
-      y += 14;
-
       const sheetBody = filled ? valOf('tpl_sheet_body') : '';
-      if (sheetBody) {
+      const bodyLinesQueue = [];
+
+      if (filled && sheetBody) {
         const paras = sheetBody.split(/\n+/);
         for (const pText of paras) {
-          const lines = wrapCanvasText(ctx, pText.trim(), contentW);
-          for (const l of lines) {
-            ensureSpace(56);
-            ctx.font = '21px sans-serif';
-            ctx.fillStyle = '#1f2937';
-            ctx.fillText(l, marginX, y + 18);
-            ctx.strokeStyle = '#9ca3af';
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.moveTo(marginX, y + 26);
-            ctx.lineTo(W - marginX, y + 26);
-            ctx.stroke();
-            // Freie Zeile darunter
-            y += 56;
+          const wLines = wrapCanvasText(ctx, pText.trim(), contentW);
+          for (const wl of wLines) {
+            bodyLinesQueue.push(wl);
           }
         }
-      } else {
+      }
+
+      for (let pIdx = 0; pIdx < pagesCount; pIdx++) {
+        newPage();
+
+        // Hinweisbox oben rechts im Kopfbereich, oberhalb der Schreiblinien
+        const badgeW = 360;
+        const badgeH = 68;
+        const badgeX = W - marginX - badgeW;
+        const badgeY = y - 16;
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(badgeX, badgeY, badgeW, badgeH);
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(badgeX, badgeY, badgeW, badgeH);
+        ctx.fillStyle = '#92400e';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('Lass immer eine Zeile frei!', badgeX + 16, badgeY + 26);
+        ctx.fillText('Viel Freude beim Schreiben!', badgeX + 16, badgeY + 52);
+
+        if (pIdx === 0) {
+          if (sheetTitle) {
+            ctx.font = 'bold 25px sans-serif';
+            ctx.fillStyle = '#111827';
+            const tLines = wrapCanvasText(ctx, sheetTitle, contentW - badgeW - 24);
+            for (const tl of tLines) {
+              ctx.fillText(tl, marginX, y + 6);
+              y += 32;
+            }
+          } else {
+            ctx.strokeStyle = '#6b7280';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(marginX, y + 26);
+            ctx.lineTo(badgeX - 18, y + 26);
+            ctx.stroke();
+          }
+          y = Math.max(y + 16, badgeY + badgeH + 22);
+        } else {
+          y = Math.max(y + 10, badgeY + badgeH + 20);
+        }
+
         while (y + 52 <= maxY) {
+          const lineText = bodyLinesQueue.length ? bodyLinesQueue.shift() : '';
+          if (lineText) {
+            ctx.font = '21px sans-serif';
+            ctx.fillStyle = '#1f2937';
+            ctx.fillText(lineText, marginX, y + 16);
+          }
           ctx.strokeStyle = '#9ca3af';
           ctx.lineWidth = 1.4;
           ctx.beginPath();
-          ctx.moveTo(marginX, y + 20);
-          ctx.lineTo(W - marginX, y + 20);
+          ctx.moveTo(marginX, y + 24);
+          ctx.lineTo(W - marginX, y + 24);
           ctx.stroke();
           // Nächste Zeile bewusst frei lassen ("Lass immer eine Zeile frei!")
           y += 54;
@@ -4262,8 +4283,8 @@
 
       const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
       const filename = filled
-        ? 'Fantasiegeschichte_Schreibvorlage_ausgefuellt.pdf'
-        : 'Fantasiegeschichte_Schreibvorlage.pdf';
+        ? 'Fantasiegeschichte_Schreibvorlage_ausgefuellt_3S.pdf'
+        : 'Fantasiegeschichte_Schreibvorlage_3S.pdf';
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
