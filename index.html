@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.08)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.09)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -657,17 +657,20 @@
   }
 
   .gap-input {
-    border: none;
-    border-bottom: 2px solid var(--primary);
+    border: 1.5px solid var(--border);
+    border-bottom: 2.5px solid var(--primary);
     background: var(--surface-soft);
-    border-radius: 6px 6px 0 0;
-    padding: 6px 10px;
+    border-radius: 8px;
+    padding: 8px 10px;
     font-size: 0.98rem;
+    line-height: 1.35;
     font-family: inherit;
     color: var(--text);
-    min-width: 135px;
-    max-width: 100%;
-    min-height: 38px;
+    width: 100%;
+    max-width: 420px;
+    min-height: 44px;
+    resize: vertical;
+    vertical-align: middle;
   }
   .gap-input:focus {
     outline: none;
@@ -681,11 +684,13 @@
     border-radius: 10px;
     padding: 9px 12px;
     font-size: 0.98rem;
+    line-height: 1.4;
     font-family: inherit;
     color: var(--text);
     width: 100%;
-    min-height: 44px;
+    min-height: 54px;
     margin-top: 6px;
+    resize: vertical;
   }
   .speech-input:focus {
     outline: none;
@@ -1007,7 +1012,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.08</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.09</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1430,15 +1435,15 @@
         <p style="margin-top:0;font-size:0.9rem;color:var(--text-muted);">Wortbank: <em>Präteritum • Gegenspieler • magischen • Adjektive • Überschrift</em></p>
         <div class="gap-sentence">
           Jede Fantasiegeschichte beginnt mit einer neugierig machenden
-          <input type="text" class="gap-input track-progress" data-key="g1" data-answer="Überschrift" aria-label="Lücke 1">.
+          <textarea rows="2" class="gap-input track-progress" data-key="g1" data-answer="Überschrift" aria-label="Lücke 1"></textarea>.
           Danach beschreiben wir den
-          <input type="text" class="gap-input track-progress" data-key="g2" data-answer="magischen" aria-label="Lücke 2">
+          <textarea rows="2" class="gap-input track-progress" data-key="g2" data-answer="magischen" aria-label="Lücke 2"></textarea>
           Ort und stellen unsere Hauptperson vor. Für Spannung sorgt ein gefährlicher
-          <input type="text" class="gap-input track-progress" data-key="g3" data-answer="Gegenspieler" aria-label="Lücke 3">,
+          <textarea rows="2" class="gap-input track-progress" data-key="g3" data-answer="Gegenspieler" aria-label="Lücke 3"></textarea>,
           der das Vorhaben des Helden stört. Damit sich der Leser alles genau vorstellen kann, nutzen wir viele passende
-          <input type="text" class="gap-input track-progress" data-key="g4" data-answer="Adjektive" aria-label="Lücke 4">
+          <textarea rows="2" class="gap-input track-progress" data-key="g4" data-answer="Adjektive" aria-label="Lücke 4"></textarea>
           und erzählen die Geschichte in der 1. Vergangenheit, dem
-          <input type="text" class="gap-input track-progress" data-key="g5" data-answer="Präteritum" aria-label="Lücke 5">.
+          <textarea rows="2" class="gap-input track-progress" data-key="g5" data-answer="Präteritum" aria-label="Lücke 5"></textarea>.
         </div>
         <div class="solution-box" id="sol-t2">
           <strong>Lösung:</strong> 1. Überschrift – 2. magischen – 3. Gegenspieler – 4. Adjektive – 5. Präteritum
@@ -1526,37 +1531,37 @@
 
         <div class="sub-question">
           <div><strong>a)</strong> Jule fragt Kannst du mir dein Lineal leihen</div>
-          <input type="text" class="speech-input track-progress" data-key="wr1" data-exact="Jule fragt: „Kannst du mir dein Lineal leihen?“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <textarea rows="2" class="speech-input track-progress" data-key="wr1" data-exact="Jule fragt: „Kannst du mir dein Lineal leihen?“" placeholder="Schreibe den Satz mit allen Zeichen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> Jule fragt: „Kannst du mir dein Lineal leihen?“</div>
         </div>
 
         <div class="sub-question">
           <div><strong>b)</strong> Er meckert Heute muss ich mein Zimmer aufräumen</div>
-          <input type="text" class="speech-input track-progress" data-key="wr2" data-exact="Er meckert: „Heute muss ich mein Zimmer aufräumen!“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <textarea rows="2" class="speech-input track-progress" data-key="wr2" data-exact="Er meckert: „Heute muss ich mein Zimmer aufräumen!“" placeholder="Schreibe den Satz mit allen Zeichen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> Er meckert: „Heute muss ich mein Zimmer aufräumen!“</div>
         </div>
 
         <div class="sub-question">
           <div><strong>c)</strong> Lisa sagt Morgen gehen wir ins Kino</div>
-          <input type="text" class="speech-input track-progress" data-key="wr3" data-exact="Lisa sagt: „Morgen gehen wir ins Kino.“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <textarea rows="2" class="speech-input track-progress" data-key="wr3" data-exact="Lisa sagt: „Morgen gehen wir ins Kino.“" placeholder="Schreibe den Satz mit allen Zeichen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> Lisa sagt: „Morgen gehen wir ins Kino.“</div>
         </div>
 
         <div class="sub-question">
           <div><strong>d)</strong> Die Frau jammert Ich habe meine Brille verloren</div>
-          <input type="text" class="speech-input track-progress" data-key="wr4" data-exact="Die Frau jammert: „Ich habe meine Brille verloren!“|Die Frau jammert: „Ich habe meine Brille verloren.“" placeholder="Schreibe den Satz mit allen Zeichen...">
+          <textarea rows="2" class="speech-input track-progress" data-key="wr4" data-exact="Die Frau jammert: „Ich habe meine Brille verloren!“|Die Frau jammert: „Ich habe meine Brille verloren.“" placeholder="Schreibe den Satz mit allen Zeichen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> Die Frau jammert: „Ich habe meine Brille verloren!“ (oder mit Punkt: „… verloren.“)</div>
         </div>
 
         <div class="sub-question">
           <div><strong>e)</strong> Das Wetter ist heute so wunderbar sonnig sagt Aki <em>(nachgestellter Redebegleitsatz)</em></div>
-          <input type="text" class="speech-input track-progress" data-key="wr5" data-exact="„Das Wetter ist heute so wunderbar sonnig!“, sagt Aki.|„Das Wetter ist heute so wunderbar sonnig“, sagt Aki." placeholder="Schreibe den Satz mit allen Zeichen...">
+          <textarea rows="2" class="speech-input track-progress" data-key="wr5" data-exact="„Das Wetter ist heute so wunderbar sonnig!“, sagt Aki.|„Das Wetter ist heute so wunderbar sonnig“, sagt Aki." placeholder="Schreibe den Satz mit allen Zeichen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> „Das Wetter ist heute so wunderbar sonnig!“, sagt Aki. (oder ohne Ausrufezeichen: „… sonnig“, sagt Aki.)</div>
         </div>
 
         <div class="sub-question">
           <div><strong>f)</strong> Ich liebe die Schatzsuche sagt Aki <em>(nachgestellter Redebegleitsatz)</em></div>
-          <input type="text" class="speech-input track-progress" data-key="wr6" data-exact="„Ich liebe die Schatzsuche“, sagt Aki." placeholder="Schreibe den Satz mit allen Zeichen...">
+          <textarea rows="2" class="speech-input track-progress" data-key="wr6" data-exact="„Ich liebe die Schatzsuche“, sagt Aki." placeholder="Schreibe den Satz mit allen Zeichen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> „Ich liebe die Schatzsuche“, sagt Aki.</div>
         </div>
       </div>
@@ -1569,17 +1574,17 @@
         <p style="margin-top:0;font-size:0.93rem;">Beim Überarbeiten prüfst du, ob alle Verben in der <strong>1. Vergangenheit</strong> stehen. Setze die eingeklammerten Verben richtig ein:</p>
         <div class="gap-sentence">
           Die kleine Waldfee
-          <input type="text" class="gap-input track-progress" data-key="v1" data-answer="ging" aria-label="Verb 1">
+          <textarea rows="2" class="gap-input track-progress" data-key="v1" data-answer="ging" aria-label="Verb 1"></textarea>
           (gehen) tief in den Zauberwald. Dort
-          <input type="text" class="gap-input track-progress" data-key="v2" data-answer="sah" aria-label="Verb 2">
+          <textarea rows="2" class="gap-input track-progress" data-key="v2" data-answer="sah" aria-label="Verb 2"></textarea>
           (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich
-          <input type="text" class="gap-input track-progress" data-key="v3" data-answer="sprang" aria-label="Verb 3">
+          <textarea rows="2" class="gap-input track-progress" data-key="v3" data-answer="sprang" aria-label="Verb 3"></textarea>
           (springen) ein riesiger Waldtroll hinter einem Baum hervor und
-          <input type="text" class="gap-input track-progress" data-key="v4" data-answer="rief" aria-label="Verb 4">
+          <textarea rows="2" class="gap-input track-progress" data-key="v4" data-answer="rief" aria-label="Verb 4"></textarea>
           (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee
-          <input type="text" class="gap-input track-progress" data-key="v5" data-answer="hob" aria-label="Verb 5">
+          <textarea rows="2" class="gap-input track-progress" data-key="v5" data-answer="hob" aria-label="Verb 5"></textarea>
           (heben) ihren Zauberstab und
-          <input type="text" class="gap-input track-progress" data-key="v6" data-answer="sprach" aria-label="Verb 6">
+          <textarea rows="2" class="gap-input track-progress" data-key="v6" data-answer="sprach" aria-label="Verb 6"></textarea>
           (sprechen) einen geheimen Zauberspruch.
         </div>
         <div class="solution-box">
@@ -1617,7 +1622,7 @@
             <span class="bp-tag">Start</span>
           </div>
           <div class="bp-questions">Wie soll deine Geschichte heißen? (Macht neugierig, verrät aber noch nicht alles.)</div>
-          <input type="text" class="speech-input track-progress" data-key="bp_title" placeholder="z. B. Asterida und die magischen Wurzeln">
+          <textarea rows="2" class="speech-input track-progress" data-key="bp_title" placeholder="z. B. Asterida und die magischen Wurzeln"></textarea>
           <div class="solution-box"><strong>Beispiel:</strong> Asterida (oder: Das Geheimnis der leuchtenden Blumenwelt)</div>
         </div>
 
@@ -1667,7 +1672,7 @@
             <span class="bp-tag">Hilfsmittel</span>
           </div>
           <div class="bp-questions">Welchen magischen Gegenstand braucht die Hauptperson und wie hilft er ihr?</div>
-          <input type="text" class="speech-input track-progress" data-key="bp_ding" placeholder="z. B. Ein alter, blubbernder Zauberkessel">
+          <textarea rows="2" class="speech-input track-progress" data-key="bp_ding" placeholder="z. B. Ein alter, blubbernder Zauberkessel"></textarea>
           <div class="solution-box"><strong>Beispiel:</strong> Ein magischer Zauberkessel, in dem Asterida einen Dufttrank braut.</div>
         </div>
 
@@ -1694,7 +1699,7 @@
 
         <div class="sub-question">
           <div><strong>a) Welches neue Geräusch kennt Lumi noch nicht?</strong></div>
-          <input type="text" class="speech-input track-progress" data-key="ls_geraeusch" data-keywords="schaben|kratzen" placeholder="Antwort eintragen...">
+          <textarea rows="2" class="speech-input track-progress" data-key="ls_geraeusch" data-keywords="schaben|kratzen" placeholder="Antwort eintragen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> Das hässliche Schaben (bzw. das kratzende Geräusch beim Waschen der Schneckenhäuser).</div>
         </div>
 
@@ -1732,9 +1737,9 @@
         <p style="margin-top:0;font-size:0.93rem;">Im folgenden Satz stecken zwei Fehler. Vergleiche mit dem Textauszug oben und schreibe die beiden richtigen Wörter in die Lücken:</p>
         <div class="gap-sentence">
           „War das überhaupt ein Tier? Oder gar einer der
-          <input type="text" class="gap-input track-progress" data-key="ls_err1" data-answer="Waldtrolle" aria-label="Berichtigung 1">
+          <textarea rows="2" class="gap-input track-progress" data-key="ls_err1" data-answer="Waldtrolle" aria-label="Berichtigung 1"></textarea>
           <em>(statt Waldwesen)</em>, von denen
-          <input type="text" class="gap-input track-progress" data-key="ls_err2" data-answer="Zottel" aria-label="Berichtigung 2">
+          <textarea rows="2" class="gap-input track-progress" data-key="ls_err2" data-answer="Zottel" aria-label="Berichtigung 2"></textarea>
           <em>(statt Kette)</em> ihr erzählt hatte?“
         </div>
         <div class="solution-box"><strong>Lösung:</strong> 1. <strong>Waldtrolle</strong> (statt Waldwesen) – 2. <strong>Zottel</strong> (statt Kette)</div>
@@ -1840,7 +1845,7 @@
             <span class="bp-title">Titel / Überschrift</span>
             <span class="bp-tag">Start</span>
           </div>
-          <input type="text" class="speech-input track-progress" data-key="st_title" id="stTitleInput" placeholder="Wie lautet die Überschrift deiner Geschichte?">
+          <textarea rows="2" class="speech-input track-progress" data-key="st_title" id="stTitleInput" placeholder="Wie lautet die Überschrift deiner Geschichte?"></textarea>
         </div>
 
         <div class="bauplan-step">
@@ -2740,13 +2745,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_08', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_09', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_08');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_09');
       if (!raw) {
         updateProgress();
         return;
@@ -2813,6 +2818,7 @@
       }
       el.style.borderBottomColor = '';
       el.style.borderColor = '';
+      el.style.borderColor = '';
       el.style.background = '';
     });
     updateStoryStats();
@@ -2830,7 +2836,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_08');
+    localStorage.removeItem('fantasiegeschichten_v1_09');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
