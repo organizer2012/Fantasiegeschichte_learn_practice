@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.10)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.11)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -985,6 +985,188 @@
     display: block;
   }
 
+
+  /* Exercise Overview Bar, Collapsible Cards & Status Badges */
+  .ex-overview-bar {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ex-overview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ex-status-summary {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .ex-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .mini-ctrl-btn {
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .mini-ctrl-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: #ffffff;
+  }
+
+  .card.ex-card {
+    padding: 0;
+    overflow: hidden;
+    border-left: 5px solid #cbd5e1;
+    transition: border-left-color 0.2s ease;
+  }
+  .card.ex-card.state-open { border-left-color: #cbd5e1; }
+  .card.ex-card.state-partial { border-left-color: var(--warn); }
+  .card.ex-card.state-done { border-left-color: var(--secondary); }
+  .card.ex-card.state-correct { border-left-color: var(--success); }
+  .card.ex-card.state-review { border-left-color: var(--danger); }
+  .card.ex-card.filtered-hidden { display: none; }
+
+  .ex-card-toggle {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 14px 15px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    color: inherit;
+    font-family: inherit;
+  }
+  .ex-card-toggle:active {
+    background: var(--surface-soft);
+  }
+  .ex-head-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .ex-head-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+  }
+  .ex-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+  }
+  .ex-status-badge.partial {
+    background: var(--warn-light);
+    color: #854d0e;
+    border-color: #fde047;
+  }
+  .ex-status-badge.done {
+    background: var(--secondary-light);
+    color: #0f766e;
+    border-color: #99f6e4;
+  }
+  .ex-status-badge.correct {
+    background: var(--success-light);
+    color: #166534;
+    border-color: #86efac;
+  }
+  .ex-status-badge.review {
+    background: var(--danger-light);
+    color: #991b1b;
+    border-color: #fca5a5;
+  }
+  .ex-preview-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .ex-chevron {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .card.ex-card.collapsed .ex-chevron {
+    transform: rotate(-90deg);
+  }
+  .ex-card-body {
+    padding: 0 16px 16px;
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+  }
+  .card.ex-card.collapsed .ex-card-body {
+    display: none;
+  }
+
+  /* Contextual Hint inside Solution Box */
+  .ctx-hint-note {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #99f6e4;
+    font-size: 0.88rem;
+    color: #0f766e;
+  }
+  .ctx-hint-note.warn {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+  }
+  .ctx-hint-note.ok {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+  }
+  .step-tip-details {
+    margin-top: 8px;
+    font-size: 0.86rem;
+    color: var(--primary-dark);
+  }
+  .step-tip-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    user-select: none;
+  }
+  .step-tip-details p {
+    margin: 5px 0 0;
+    color: var(--text);
+  }
+
 </style>
 </head>
 <body>
@@ -1012,7 +1194,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.10</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.11</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1398,11 +1580,33 @@
         <div id="evalText" style="font-size:0.95rem;"></div>
       </div>
 
-      <!-- Task 1: Multiple Choice Bauplan & Merkmale -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 1: Was gehört in jede Fantasiegeschichte?</h2>
+      <!-- Exercise Overview & Collapse/Filter Bar -->
+      <div class="ex-overview-bar" id="exOverviewBar">
+        <div class="ex-overview-top">
+          <span class="ex-status-summary" id="exOverviewStats">0 von 10 Aufgaben bearbeitet</span>
+          <div class="ex-controls-row">
+            <button type="button" class="mini-ctrl-btn" id="filterOpenBtn">🔍 Nur offene</button>
+            <button type="button" class="mini-ctrl-btn" id="collapseAllBtn">▴ Alle zuklappen</button>
+            <button type="button" class="mini-ctrl-btn" id="expandAllBtn">▾ Alle aufklappen</button>
+          </div>
         </div>
+        </div>
+      </div>
+
+
+      <!-- Task 1: Multiple Choice Bauplan & Merkmale -->
+      <div class="card ex-card state-open" data-ex-id="ex1" id="card-ex1">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 1: Was gehört in jede Fantasiegeschichte?</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex1">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex1">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Tippe die passende Aussage an (genau eine Antwort ist richtig):</p>
         <div class="choice-list" id="t1Options">
           <label class="choice-option">
@@ -1425,13 +1629,22 @@
         <div class="solution-box" id="sol-t1">
           <strong>Lösung:</strong> Die zweite Aussage ist richtig: Eine Fantasiegeschichte folgt dem Bauplan mit magischem Ort, Held, Problem, Gegenspieler, magischem Ding und spannender Aktion.
         </div>
+        </div>
       </div>
 
       <!-- Task 2: Lückentext zum Bauplan & Roten Faden -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 2: Lückentext – Der rote Faden & Gestaltung</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex2" id="card-ex2">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 2: Lückentext – Der rote Faden & Gestaltung</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex2">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex2">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.9rem;color:var(--text-muted);">Wortbank: <em>Präteritum • Gegenspieler • magischen • Adjektive • Überschrift</em></p>
         <div class="gap-sentence">
           Jede Fantasiegeschichte beginnt mit einer neugierig machenden
@@ -1448,13 +1661,22 @@
         <div class="solution-box" id="sol-t2">
           <strong>Lösung:</strong> 1. Überschrift – 2. magischen – 3. Gegenspieler – 4. Adjektive – 5. Präteritum
         </div>
+        </div>
       </div>
 
       <!-- Task 3: Bausteine aus der Ideenkiste zuordnen -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 3: Bausteine dem Bauplan zuordnen</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex3" id="card-ex3">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 3: Bausteine dem Bauplan zuordnen</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex3">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex3">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Ordne jeden Baustein der passenden Kategorie aus dem Bauplan zu:</p>
 
         <div class="classify-item" data-ckey="bp1" data-answer="ort">
@@ -1516,13 +1738,22 @@
           </div>
           <div class="solution-box"><strong>Lösung:</strong> Aktion.</div>
         </div>
+        </div>
       </div>
 
       <!-- Task 4: Wörtliche Rede – Satz- und Redezeichen einsetzen -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 4: Wörtliche Rede – Satz- und Redezeichen einsetzen</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex4" id="card-ex4">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 4: Wörtliche Rede – Satz- und Redezeichen einsetzen</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex4">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex4">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <div class="tip-box">
           <strong>Merke:</strong><br>
           • Vorangestellter Redebegleitsatz: <em>Tommy sagt<strong>: „</strong>Ich will heute Klavier spielen<strong>.“</strong></em><br>
@@ -1564,13 +1795,22 @@
           <textarea rows="2" class="speech-input track-progress" data-key="wr6" data-exact="„Ich liebe die Schatzsuche“, sagt Aki." placeholder="Schreibe den Satz mit allen Zeichen..."></textarea>
           <div class="solution-box"><strong>Lösung:</strong> „Ich liebe die Schatzsuche“, sagt Aki.</div>
         </div>
+        </div>
       </div>
 
       <!-- Task 5: Verben in die 1. Vergangenheit (Präteritum) setzen -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 5: Verben in die 1. Vergangenheit (Präteritum) setzen</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex5" id="card-ex5">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 5: Verben in die 1. Vergangenheit (Präteritum) setzen</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex5">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex5">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Beim Überarbeiten prüfst du, ob alle Verben in der <strong>1. Vergangenheit</strong> stehen. Setze die eingeklammerten Verben richtig ein:</p>
         <div class="gap-sentence">
           Die kleine Waldfee
@@ -1590,13 +1830,22 @@
         <div class="solution-box">
           <strong>Lösung:</strong> ging – sah – sprang – rief – hob – sprach
         </div>
+        </div>
       </div>
 
       <!-- Task 6: Text lebendig überarbeiten -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 6: Text überarbeiten – Adjektive, Satzanfänge & Ort</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex6" id="card-ex6">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 6: Text überarbeiten – Adjektive, Satzanfänge & Ort</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex6">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex6">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <div class="scenario-box">
           <strong>Schwacher Entwurf:</strong><br>
           <em>„Tim ging in den Wald. Und dann sah er ein Haus. Und dann sagte eine Hexe: ‚Geh weg!‘“</em>
@@ -1607,13 +1856,22 @@
           <strong>Beispiel für eine gelungene Überarbeitung:</strong><br>
           <em>„Vorsichtig schlich der mutige Tim in den düsteren, nebligen Zauberwald. Es roch nach feuchtem Moos und alten Kräutern. Plötzlich entdeckte er zwischen knorrigen Bäumen ein schiefes, geheimnisvolles Hexenhaus. Auf einmal knarrte die Holztür und eine schreckliche Hexe brüllte: ‚Verschwinde sofort aus meinem Wald!‘“</em>
         </div>
+        </div>
       </div>
 
       <!-- Task 7: Mein Bauplan für Fantasiegeschichten (Eintragblatt) -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 7: Mein Bauplan für eine eigene Fantasiegeschichte</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex7" id="card-ex7">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 7: Mein Bauplan für eine eigene Fantasiegeschichte</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex7">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex7">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Plane hier deine eigene Fantasiegeschichte wie auf dem Eintragblatt (inkl. Beispiel-Inspiration von <em>Asterida</em>):</p>
 
         <div class="bauplan-step">
@@ -1685,13 +1943,22 @@
           <textarea class="open-input track-progress" data-key="bp_aktion" placeholder="z. B. Sie spricht einen Zauberspruch..."></textarea>
           <div class="solution-box"><strong>Beispiel:</strong> Asterida braut einen Trank und ruft den Zauberspruch: „Asterio, Asteria, der Duft ist da!“ Damit lockt sie den Moorgeist weg und rettet die Wurzeln.</div>
         </div>
+        </div>
       </div>
 
       <!-- Task 8: Lektüre-Snacks – Geräusche, Wortbedeutung & Fehler finden -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 8: Lektüre-Snacks – Genau lesen &amp; Wortbedeutung</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex8" id="card-ex8">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 8: Lektüre-Snacks – Genau lesen &amp; Wortbedeutung</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex8">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex8">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <div class="scenario-box">
           <strong>Textauszug (Lektüre-Snacks „Funklerwald“):</strong><br>
           <em>„Lumi kannte die Laute des Funklerwalds: das Klopfen des Spechts und das Nagen des Bibers, den Hufschlag der Hirsche und das Getrappel der Wildschweine, das Bellen der Füchse und den Ruf des Kauzes, das Gurgeln der Waldbäche und das dumpfe Tosen … Aber dieses hässliche Schaben hatte sie noch nicht gehört. … Von den Steinen stieg ihr der Gestank von fauligem Wasser und versengtem Fell in die Nase. … Das Wesen hatte blitzende Augen, und seine Ohren liefen spitz zu. Aber das Seltsamste war: Um die Augen trug es eine schwarze Maske! Hinter ihm am Strand entdeckte Lumi einen Haufen Schneckenhäuser. Und nun erkannte sie auch, woher das Geräusch kam: von den krallenbesetzten Pfoten, die beim Waschen des Schneckenhauses über die Schale kratzten.“</em>
@@ -1727,13 +1994,22 @@
           <textarea class="open-input track-progress" data-key="ls_kratzen" placeholder="Erkläre, was das Wesen tut..."></textarea>
           <div class="solution-box"><strong>Musterlösung:</strong> Das kratzende Geräusch kommt von den krallenbesetzten Pfoten des Wesens, die beim Waschen der Schneckenhäuser über die Schale kratzen.</div>
         </div>
+        </div>
       </div>
 
       <!-- Task 9: Fehler im Satz berichtigen (Lektüre-Snacks Aufgabe 4) -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 9: Fehler im Satz berichtigen</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex9" id="card-ex9">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 9: Fehler im Satz berichtigen</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex9">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex9">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Im folgenden Satz stecken zwei Fehler. Vergleiche mit dem Textauszug oben und schreibe die beiden richtigen Wörter in die Lücken:</p>
         <div class="gap-sentence">
           „War das überhaupt ein Tier? Oder gar einer der
@@ -1743,13 +2019,22 @@
           <em>(statt Kette)</em> ihr erzählt hatte?“
         </div>
         <div class="solution-box"><strong>Lösung:</strong> 1. <strong>Waldtrolle</strong> (statt Waldwesen) – 2. <strong>Zottel</strong> (statt Kette)</div>
+        </div>
       </div>
 
       <!-- Task 10: Richtig oder falsch zur Lektürestelle (Lektüre-Snacks Aufgabe 7) -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Aufgabe 10: Richtig oder falsch?</h2>
-        </div>
+      <div class="card ex-card state-open" data-ex-id="ex10" id="card-ex10">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 10: Richtig oder falsch?</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex10">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex10">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Entscheide anhand des Textes, ob die Aussagen richtig oder falsch sind:</p>
 
         <div class="classify-item" data-ckey="ls_tf1" data-answer="falsch">
@@ -2130,6 +2415,7 @@
 
     progressPill.textContent = `${answered} / ${total}`;
     progressFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    if (typeof refreshExerciseOverview === 'function') refreshExerciseOverview();
   }
 
   function normalize(str) {
@@ -2163,6 +2449,7 @@
     });
     const toggleBtn = document.getElementById('toggleSolutionsBtn');
     toggleBtn.textContent = visible ? '🙈 Verbergen' : '👁️ Lösungen';
+    if (typeof refreshExerciseOverview === 'function') refreshExerciseOverview();
   }
 
   document.getElementById('toggleSolutionsBtn').addEventListener('click', () => {
@@ -2268,6 +2555,7 @@
       }
     });
 
+    state.evaluated = true;
     setSolutionsVisible(true);
 
     const summary = document.getElementById('evalSummary');
@@ -2734,6 +3022,8 @@
       radios: {},
       classify: state.classifyAnswers,
       ampel: state.ampelStatus,
+      collapsed: state.collapsedCards,
+      filterOpenOnly: state.filterOpenOnly,
       goal: document.getElementById('goalInput').value
     };
     document.querySelectorAll('.track-progress').forEach(el => {
@@ -2745,13 +3035,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_10', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_11', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_10');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_11');
       if (!raw) {
         updateProgress();
         return;
@@ -2800,6 +3090,14 @@
           if (color) applyAmpelRow(row, color);
         });
       }
+      if (data.collapsed) {
+        Object.keys(data.collapsed).forEach(k => setCardCollapsed(k, Boolean(data.collapsed[k])));
+      }
+      if (data.filterOpenOnly) {
+        state.filterOpenOnly = true;
+        const fBtn = document.getElementById('filterOpenBtn');
+        if (fBtn) { fBtn.classList.add('active'); fBtn.textContent = '📋 Alle anzeigen'; }
+      }
       if (data.goal !== undefined) {
         document.getElementById('goalInput').value = data.goal;
       }
@@ -2832,11 +3130,17 @@
       item.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
     });
     state.ampelStatus = {};
+    state.collapsedCards = {};
+    state.filterOpenOnly = false;
+    state.evaluated = false;
+    document.querySelectorAll('.ex-card').forEach(c => { c.classList.remove('collapsed', 'filtered-hidden'); const t = c.querySelector('.ex-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
+    const fBtnReset = document.getElementById('filterOpenBtn');
+    if (fBtnReset) { fBtnReset.classList.remove('active'); fBtnReset.textContent = '🔍 Nur offene'; }
     document.querySelectorAll('.check-row').forEach(row => applyAmpelRow(row, null));
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_10');
+    localStorage.removeItem('fantasiegeschichten_v1_11');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -3087,6 +3391,486 @@
   const exportStoryPdfBtn = document.getElementById('exportStoryPdfBtn');
   if (pdfStoryBtn) pdfStoryBtn.addEventListener('click', exportOwnStoryPdf);
   if (exportStoryPdfBtn) exportStoryPdfBtn.addEventListener('click', exportOwnStoryPdf);
+
+
+  // =========================================================================
+  // EXERCISE OVERVIEW: COLLAPSIBLE CARDS, STATUS DETECTION & CONTEXT HINTS
+  // =========================================================================
+  state.collapsedCards = {};
+  state.filterOpenOnly = false;
+  state.evaluated = false;
+
+  const EX_META = {
+    ex1: {
+      total: 1,
+      tip: 'Überlege, welche 6 Bausteine im Bauplan einer Fantasiegeschichte vorkommen (Ort, Held, Problem, Gegenspieler, magisches Ding, Aktion).',
+      hintEmpty: 'Tipp: Lies dir alle vier Aussagen in Ruhe durch – nur eine beschreibt den vollständigen Bauplan ohne Übertreibung.',
+      hintWrong: 'Fast! Prüfe, ob eine Fantasiegeschichte in der Zukunft spielt oder das Ende schon in der Überschrift verrät.',
+      hintOk: 'Super! Du hast alle wichtigen Merkmale einer Fantasiegeschichte erkannt.'
+    },
+    ex2: {
+      total: 5,
+      tip: 'Nutze die 5 Wörter aus der Wortbank oben: Überschrift, magischen, Gegenspieler, Adjektive, Präteritum.',
+      hintEmpty: 'Tipp: Lies den Lückentext einmal im Zusammenhang und streiche dir gedanklich jedes verwendete Wort aus der Wortbank.',
+      hintWrong: 'Schau noch einmal auf die Wortarten in den Lücken (z. B. Wiewort vor „Ort“, Zeitform am Satzende).',
+      hintOk: 'Klasse! Alle 5 Lücken zum roten Faden und zur Gestaltung sind richtig ausgefüllt.'
+    },
+    ex3: {
+      total: 6,
+      tip: 'Frage bei jedem Baustein: Beschreibt er das „Wo?“ (Ort), einen Gegenstand (Ding) oder was getan wird (Aktion)?',
+      hintEmpty: 'Tipp: Tippe bei a) bis f) jeweils auf einen der drei Buttons (Magischer Ort, Magisches Ding oder Aktion).',
+      hintWrong: 'Prüfe die rot markierten Bausteine: Nomen wie „Unterwasserwelt“ oder „Schloss“ sind Orte, „Dreizack“ und „Zauberkessel“ sind Dinge.',
+      hintOk: 'Perfekt! Alle 6 Bausteine sind dem Bauplan richtig zugeordnet.'
+    },
+    ex4: {
+      total: 6,
+      tip: 'Vorangestellter Begleitsatz: Doppelpunkt + „…“ (Satzzeichen vor dem oberen Anführungszeichen). Nachgestellter Begleitsatz: „…“, + Begleitsatz + Punkt.',
+      hintEmpty: 'Tipp: Achte zuerst darauf, ob der Redebegleitsatz vor (a–d) oder hinter (e–f) der wörtlichen Rede steht.',
+      hintWrong: 'Prüfe genau: Steht nach dem vorangestellten Begleitsatz ein Doppelpunkt (:)? Und steht bei e) und f) das Komma direkt nach „…“?',
+      hintOk: 'Stark! Rede- und Satzzeichen sitzen bei allen 6 Sätzen an der richtigen Stelle.'
+    },
+    ex5: {
+      total: 6,
+      tip: 'Setze jedes eingeklammerte Verb in die 1. Vergangenheit (Präteritum): Was geschah früher?',
+      hintEmpty: 'Tipp: Sprich den Satz laut in der Vergangenheit: „Die kleine Waldfee … (gehen)“ → ging.',
+      hintWrong: 'Schau bei den rot markierten Lücken auf den Stammvokalwechsel (z. B. sehen → sah, springen → sprang, heben → hob).',
+      hintOk: 'Sehr gut! Alle 6 Verben stehen sicher in der 1. Vergangenheit (Präteritum).'
+    },
+    ex6: {
+      total: 1,
+      tip: 'Ersetze „Und dann …“ durch spannende Satzanfänge (Plötzlich …, Vorsichtig …), ergänze Adjektive und beschreibe Geräusche oder Gerüche.',
+      hintEmpty: 'Tipp: Schreibe den kurzen Entwurf um, indem du den Wald mit Adjektiven (düster, neblig) beschreibst und ein passenderes Redeverb als „sagte“ wählst.',
+      hintWrong: 'Vergleiche deinen Text mit der Checkliste: Hast du „Und dann“ ersetzt, Adjektive ergänzt und den Ort genauer beschrieben?',
+      hintOk: 'Deine Überarbeitung ist eingetragen – vergleiche deine Formulierungen mit dem Beispiel unten!'
+    },
+    ex7: {
+      total: 7,
+      tip: 'Fülle alle 7 Schritte von der Überschrift bis zur Aktion aus – wie ein Fahrplan für deine Geschichte.',
+      hintEmpty: 'Tipp: Orientiere dich an den Leitfragen in jedem Kasten oder an dem Beispiel von Blumenfee Asterida.',
+      hintWrong: 'Einige Bauplan-Felder sind noch leer – ergänze sie kurz, damit dein roter Faden komplett ist.',
+      hintOk: 'Dein Bauplan ist komplett ausgefüllt – vergleiche bei Bedarf mit den Beispielen!'
+    },
+    ex8: {
+      total: 3,
+      tip: 'Lies den Textauszug zu Lumi im Funklerwald genau nach: Welches Geräusch kennt sie nicht, was riecht versengt und was kratzt am Strand?',
+      hintEmpty: 'Tipp: Bearbeite alle drei Teilaufgaben (a: neues Geräusch, b: Bedeutung von „versengtem“, c: Erklärung zum Kratzen).',
+      hintWrong: 'Schau noch einmal in den Textauszug: „versengtem Fell“ riecht angebrannt, und das Kratzen entsteht beim Waschen der Schneckenhäuser.',
+      hintOk: 'Klasse! Du hast den Lesetext genau ausgewertet.'
+    },
+    ex9: {
+      total: 2,
+      tip: 'Vergleiche den Satz Wort für Wort mit Zeile 24–25 des Textauszugs in Aufgabe 8.',
+      hintEmpty: 'Tipp: Suche im Textauszug in Aufgabe 8 die Stelle „Oder gar einer der …, von denen … ihr erzählt hatte?“',
+      hintWrong: 'Achte auf die Großschreibung der beiden Namen/Nomen aus dem Text: Waldtrolle und Zottel.',
+      hintOk: 'Richtig berichtigt! Beide Fehler im Satz sind gefunden.'
+    },
+    ex10: {
+      total: 4,
+      tip: 'Prüfe jede Aussage einzeln anhand des Textauszugs in Aufgabe 8.',
+      hintEmpty: 'Tipp: Tippe bei a) bis d) jeweils auf Richtig oder Falsch.',
+      hintWrong: 'Lies bei den rot markierten Aussagen noch einmal im Text nach (z. B. Graugänse in Zeile 3 und Waldtrolle in Zeile 24).',
+      hintOk: 'Alle 4 Aussagen zum Text richtig eingeordnet!'
+    }
+  };
+
+  function getExerciseStatus(exId) {
+    if (exId === 'ex1') {
+      const checked = document.querySelector('input[name="t1"]:checked');
+      if (!checked) return { state: 'open', answered: 0, total: 1, correct: 0, note: 'Noch nicht bearbeitet' };
+      const isOk = checked.value === 'b';
+      if (state.evaluated) {
+        return {
+          state: isOk ? 'correct' : 'review',
+          answered: 1,
+          total: 1,
+          correct: isOk ? 1 : 0,
+          note: isOk ? 'Richtig gelöst' : 'Bitte prüfen'
+        };
+      }
+      return { state: 'done', answered: 1, total: 1, correct: 0, note: 'Auswahl getroffen' };
+    }
+
+    if (exId === 'ex2') {
+      const keys = ['g1', 'g2', 'g3', 'g4', 'g5'];
+      let filled = 0, ok = 0;
+      keys.forEach(k => {
+        const el = document.querySelector(`.gap-input[data-key="${k}"]`);
+        const val = normalize(el ? el.value : '');
+        if (val) {
+          filled++;
+          const valid = (el.dataset.answer || '').split('|').map(normalize);
+          if (valid.includes(val)) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: 5, correct: 0, note: '0 von 5 Lücken' };
+      if (state.evaluated) {
+        return {
+          state: ok === 5 ? 'correct' : 'review',
+          answered: filled,
+          total: 5,
+          correct: ok,
+          note: `${ok} von 5 richtig`
+        };
+      }
+      return {
+        state: filled === 5 ? 'done' : 'partial',
+        answered: filled,
+        total: 5,
+        correct: ok,
+        note: `${filled} von 5 Lücken ausgefüllt`
+      };
+    }
+
+    if (exId === 'ex3') {
+      const keys = ['bp1', 'bp2', 'bp3', 'bp4', 'bp5', 'bp6'];
+      let filled = 0, ok = 0;
+      keys.forEach(k => {
+        const chosen = state.classifyAnswers[k];
+        if (chosen) {
+          filled++;
+          const item = document.querySelector(`.classify-item[data-ckey="${k}"]`);
+          if (item && chosen === item.dataset.answer) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: 6, correct: 0, note: '0 von 6 zugeordnet' };
+      if (state.evaluated) {
+        return {
+          state: ok === 6 ? 'correct' : 'review',
+          answered: filled,
+          total: 6,
+          correct: ok,
+          note: `${ok} von 6 richtig`
+        };
+      }
+      return {
+        state: filled === 6 ? 'done' : 'partial',
+        answered: filled,
+        total: 6,
+        correct: ok,
+        note: `${filled} von 6 zugeordnet`
+      };
+    }
+
+    if (exId === 'ex4') {
+      const keys = ['wr1', 'wr2', 'wr3', 'wr4', 'wr5', 'wr6'];
+      let filled = 0, ok = 0;
+      keys.forEach(k => {
+        const el = document.querySelector(`.speech-input[data-key="${k}"]`);
+        const val = normalizeQuotes(el ? el.value : '');
+        if (val) {
+          filled++;
+          const validList = (el.dataset.exact || '').split('|').map(normalizeQuotes);
+          if (validList.includes(val)) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: 6, correct: 0, note: '0 von 6 Sätzen' };
+      if (state.evaluated) {
+        return {
+          state: ok === 6 ? 'correct' : 'review',
+          answered: filled,
+          total: 6,
+          correct: ok,
+          note: `${ok} von 6 richtig`
+        };
+      }
+      return {
+        state: filled === 6 ? 'done' : 'partial',
+        answered: filled,
+        total: 6,
+        correct: ok,
+        note: `${filled} von 6 Sätzen bearbeitet`
+      };
+    }
+
+    if (exId === 'ex5') {
+      const keys = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+      let filled = 0, ok = 0;
+      keys.forEach(k => {
+        const el = document.querySelector(`.gap-input[data-key="${k}"]`);
+        const val = normalize(el ? el.value : '');
+        if (val) {
+          filled++;
+          const valid = (el.dataset.answer || '').split('|').map(normalize);
+          if (valid.includes(val)) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: 6, correct: 0, note: '0 von 6 Verben' };
+      if (state.evaluated) {
+        return {
+          state: ok === 6 ? 'correct' : 'review',
+          answered: filled,
+          total: 6,
+          correct: ok,
+          note: `${ok} von 6 richtig`
+        };
+      }
+      return {
+        state: filled === 6 ? 'done' : 'partial',
+        answered: filled,
+        total: 6,
+        correct: ok,
+        note: `${filled} von 6 Verben ausgefüllt`
+      };
+    }
+
+    if (exId === 'ex6') {
+      const el = document.querySelector('[data-key="rev1"]');
+      const len = el ? el.value.trim().length : 0;
+      if (len === 0) return { state: 'open', answered: 0, total: 1, correct: 0, note: 'Noch kein Entwurf' };
+      if (len < 25) return { state: 'partial', answered: 1, total: 1, correct: 0, note: 'Begonnen (noch kurz)' };
+      return { state: 'done', answered: 1, total: 1, correct: 1, note: 'Überarbeitung eingetragen' };
+    }
+
+    if (exId === 'ex7') {
+      const keys = ['bp_title', 'bp_wo', 'bp_wer', 'bp_problem', 'bp_gegner', 'bp_ding', 'bp_aktion'];
+      let filled = 0;
+      keys.forEach(k => {
+        const el = document.querySelector(`[data-key="${k}"]`);
+        if (el && el.value.trim().length > 0) filled++;
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: 7, correct: 0, note: '0 von 7 Schritten' };
+      return {
+        state: filled === 7 ? 'done' : 'partial',
+        answered: filled,
+        total: 7,
+        correct: filled,
+        note: `${filled} von 7 Schritten ausgefüllt`
+      };
+    }
+
+    if (exId === 'ex8') {
+      const elA = document.querySelector('[data-key="ls_geraeusch"]');
+      const radioB = document.querySelector('input[name="ls_versengt"]:checked');
+      const elC = document.querySelector('[data-key="ls_kratzen"]');
+      let filled = 0, ok = 0;
+      if (elA && elA.value.trim()) {
+        filled++;
+        const cleaned = normalizeFreeAnswer(elA.value);
+        if (cleaned.includes('schaben') || cleaned.includes('kratzen')) ok++;
+      }
+      if (radioB) {
+        filled++;
+        if (radioB.value === 'a') ok++;
+      }
+      if (elC && elC.value.trim()) {
+        filled++;
+        if (elC.value.trim().length >= 10) ok++;
+      }
+      if (filled === 0) return { state: 'open', answered: 0, total: 3, correct: 0, note: '0 von 3 Teilaufgaben' };
+      if (state.evaluated) {
+        return {
+          state: (filled === 3 && ok === 3) ? 'correct' : 'review',
+          answered: filled,
+          total: 3,
+          correct: ok,
+          note: `${filled} von 3 bearbeitet`
+        };
+      }
+      return {
+        state: filled === 3 ? 'done' : 'partial',
+        answered: filled,
+        total: 3,
+        correct: ok,
+        note: `${filled} von 3 Teilaufgaben`
+      };
+    }
+
+    if (exId === 'ex9') {
+      const keys = ['ls_err1', 'ls_err2'];
+      let filled = 0, ok = 0;
+      keys.forEach(k => {
+        const el = document.querySelector(`.gap-input[data-key="${k}"]`);
+        const val = normalize(el ? el.value : '');
+        if (val) {
+          filled++;
+          const valid = (el.dataset.answer || '').split('|').map(normalize);
+          if (valid.includes(val)) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: 2, correct: 0, note: '0 von 2 Wörtern' };
+      if (state.evaluated) {
+        return {
+          state: ok === 2 ? 'correct' : 'review',
+          answered: filled,
+          total: 2,
+          correct: ok,
+          note: `${ok} von 2 richtig`
+        };
+      }
+      return {
+        state: filled === 2 ? 'done' : 'partial',
+        answered: filled,
+        total: 2,
+        correct: ok,
+        note: `${filled} von 2 Wörtern`
+      };
+    }
+
+    if (exId === 'ex10') {
+      const keys = ['ls_tf1', 'ls_tf2', 'ls_tf3', 'ls_tf4'];
+      let filled = 0, ok = 0;
+      keys.forEach(k => {
+        const chosen = state.classifyAnswers[k];
+        if (chosen) {
+          filled++;
+          const item = document.querySelector(`.classify-item[data-ckey="${k}"]`);
+          if (item && chosen === item.dataset.answer) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: 4, correct: 0, note: '0 von 4 Aussagen' };
+      if (state.evaluated) {
+        return {
+          state: ok === 4 ? 'correct' : 'review',
+          answered: filled,
+          total: 4,
+          correct: ok,
+          note: `${ok} von 4 richtig`
+        };
+      }
+      return {
+        state: filled === 4 ? 'done' : 'partial',
+        answered: filled,
+        total: 4,
+        correct: ok,
+        note: `${filled} von 4 entschieden`
+      };
+    }
+
+    return { state: 'open', answered: 0, total: 1, correct: 0, note: '' };
+  }
+
+  function refreshExerciseOverview() {
+    let doneCount = 0;
+    let openCount = 0;
+    const badgeLabels = {
+      open: '⚪ Offen',
+      partial: '🟡 In Arbeit',
+      done: '🟢 Beantwortet',
+      correct: '✅ Richtig',
+      review: '⚠️ Prüfen'
+    };
+
+    Object.keys(EX_META).forEach(exId => {
+      const st = getExerciseStatus(exId);
+      const card = document.getElementById('card-' + exId);
+      const badge = document.getElementById('badge-' + exId);
+      const note = document.getElementById('note-' + exId);
+      if (!card || !badge || !note) return;
+
+      card.classList.remove('state-open', 'state-partial', 'state-done', 'state-correct', 'state-review');
+      card.classList.add('state-' + st.state);
+
+      badge.className = 'ex-status-badge ' + (st.state === 'open' ? '' : st.state);
+      badge.textContent = badgeLabels[st.state] || '⚪ Offen';
+      note.textContent = st.note;
+
+      if (st.state === 'done' || st.state === 'correct') {
+        doneCount++;
+      } else {
+        openCount++;
+      }
+
+      const hideCard = state.filterOpenOnly && (st.state === 'done' || st.state === 'correct');
+      card.classList.toggle('filtered-hidden', hideCard);
+
+      updateContextualHintForCard(exId, st);
+    });
+
+    const statsEl = document.getElementById('exOverviewStats');
+    if (statsEl) {
+      statsEl.textContent = `${doneCount} von 10 erledigt · ${openCount} noch offen`;
+    }
+  }
+
+  function updateContextualHintForCard(exId, st) {
+    const card = document.getElementById('card-' + exId);
+    const meta = EX_META[exId];
+    if (!card || !meta) return;
+
+    const solBoxes = card.querySelectorAll('.solution-box');
+    if (!solBoxes.length) return;
+    const firstSol = solBoxes[0];
+
+    let hintEl = card.querySelector('.ctx-hint-note');
+    if (!hintEl) {
+      hintEl = document.createElement('div');
+      hintEl.className = 'ctx-hint-note';
+      firstSol.parentNode.insertBefore(hintEl, firstSol);
+    }
+
+    let stepDetails = card.querySelector('.step-tip-details');
+    if (!stepDetails) {
+      stepDetails = document.createElement('details');
+      stepDetails.className = 'step-tip-details';
+      stepDetails.innerHTML = `<summary>💡 Lösungs-Tipp &amp; Regel-Hinweis</summary><p>${meta.tip}</p>`;
+      firstSol.appendChild(stepDetails);
+    }
+
+    if (!state.solutionsShown) {
+      hintEl.style.display = 'none';
+      return;
+    }
+
+    hintEl.style.display = 'block';
+    hintEl.classList.remove('warn', 'ok');
+    if (st.answered === 0) {
+      hintEl.textContent = meta.hintEmpty;
+    } else if (st.state === 'correct' || st.state === 'done') {
+      hintEl.classList.add('ok');
+      hintEl.textContent = meta.hintOk;
+    } else {
+      hintEl.classList.add('warn');
+      hintEl.textContent = meta.hintWrong;
+    }
+  }
+
+  function setCardCollapsed(exId, collapsed) {
+    const card = document.getElementById('card-' + exId);
+    if (!card) return;
+    state.collapsedCards[exId] = collapsed;
+    card.classList.toggle('collapsed', collapsed);
+    const toggle = card.querySelector('.ex-card-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed));
+  }
+
+  document.querySelectorAll('.ex-card').forEach(card => {
+    const exId = card.dataset.exId;
+    const toggle = card.querySelector('.ex-card-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const next = !card.classList.contains('collapsed');
+        setCardCollapsed(exId, next);
+        saveState();
+      });
+    }
+  });
+
+  const collapseAllBtn = document.getElementById('collapseAllBtn');
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener('click', () => {
+      Object.keys(EX_META).forEach(exId => setCardCollapsed(exId, true));
+      saveState();
+    });
+  }
+
+  const expandAllBtn = document.getElementById('expandAllBtn');
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener('click', () => {
+      Object.keys(EX_META).forEach(exId => setCardCollapsed(exId, false));
+      saveState();
+    });
+  }
+
+  const filterOpenBtn = document.getElementById('filterOpenBtn');
+  if (filterOpenBtn) {
+    filterOpenBtn.addEventListener('click', () => {
+      state.filterOpenOnly = !state.filterOpenOnly;
+      filterOpenBtn.classList.toggle('active', state.filterOpenOnly);
+      filterOpenBtn.textContent = state.filterOpenOnly ? '📋 Alle anzeigen' : '🔍 Nur offene';
+      refreshExerciseOverview();
+      saveState();
+    });
+  }
 
   loadState();
 </script>
