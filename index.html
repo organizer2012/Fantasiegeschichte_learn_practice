@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.11)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.12)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1167,6 +1167,73 @@
     color: var(--text);
   }
 
+
+  /* Writing Template ("Ich verfasse eine Fantasiegeschichte") */
+  .template-check-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .template-check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-soft);
+    cursor: pointer;
+    min-height: 46px;
+  }
+  .template-check-row span {
+    font-size: 0.92rem;
+    flex: 1;
+  }
+  .template-check-row input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .template-grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 0.92rem;
+  }
+  .template-grid-table th,
+  .template-grid-table td {
+    border: 1.5px solid var(--border);
+    padding: 9px 10px;
+    vertical-align: top;
+    text-align: left;
+  }
+  .template-grid-table th {
+    background: var(--surface-soft);
+    color: var(--primary-dark);
+    font-weight: 800;
+    width: 31%;
+  }
+  .spaced-lines-area {
+    width: 100%;
+    min-height: 280px;
+    padding: 14px;
+    border: 1.5px solid var(--primary);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 2.05;
+    background: #ffffff;
+    color: var(--text);
+    resize: vertical;
+  }
+  .spaced-lines-area:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  }
+
 </style>
 </head>
 <body>
@@ -1184,7 +1251,7 @@
         <div class="header-subtitle" id="headerModeLabel">Lernmodus & Checkliste</div>
       </div>
     </div>
-    <div class="progress-pill" id="progressPill">0 / 52</div>
+    <div class="progress-pill" id="progressPill">0 / 57</div>
   </header>
   <div class="progress-track">
     <div class="progress-fill" id="progressFill"></div>
@@ -1194,7 +1261,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.11</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.12</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1210,6 +1277,10 @@
         </button>
         <button type="button" class="drawer-nav-item" data-view="story">
           <span>🪄 Eigene Geschichte schreiben</span>
+          <span>›</span>
+        </button>
+        <button type="button" class="drawer-nav-item" data-view="template">
+          <span>📄 Schreibvorlage (Bauplan &amp; Blatt)</span>
           <span>›</span>
         </button>
         <button type="button" class="drawer-nav-item" data-view="resources">
@@ -1234,6 +1305,14 @@
         </button>
         <button type="button" class="drawer-nav-item" id="pdfStoryBtn">
           <span>📥 PDF: Meine Fantasiegeschichte</span>
+          <span>.pdf</span>
+        </button>
+        <button type="button" class="drawer-nav-item" id="pdfTemplateBtn">
+          <span>📥 PDF: Schreibvorlage (leer)</span>
+          <span>.pdf</span>
+        </button>
+        <button type="button" class="drawer-nav-item" id="pdfTemplateFilledBtn">
+          <span>📥 PDF: Schreibvorlage (ausgefüllt)</span>
           <span>.pdf</span>
         </button>
       </div>
@@ -2221,6 +2300,94 @@
 
     </section>
 
+    <!-- VIEW 5: WRITING TEMPLATE ("Ich verfasse eine Fantasiegeschichte") -->
+    <section id="view-template" class="view-section">
+
+      <!-- Card 1: Vorgehen & Bauplan-Tabelle -->
+      <div class="card">
+        <div class="step-pill">Druck- &amp; App-Vorlage · Seite 1</div>
+        <h2 class="card-title">Ich verfasse eine Fantasiegeschichte</h2>
+
+        <div class="idea-group-title">So gehe ich vor:</div>
+        <div class="template-check-table">
+          <label class="template-check-row">
+            <span>Ich fülle den Bauplan aus.</span>
+            <input type="checkbox" class="track-progress" data-key="tpl_step1">
+          </label>
+          <label class="template-check-row">
+            <span>Ich sammle passende Adjektive.</span>
+            <input type="checkbox" class="track-progress" data-key="tpl_step2">
+          </label>
+          <label class="template-check-row">
+            <span>Ich lese mir die Schreibgeheimnisse/Kriterien genau durch.</span>
+            <input type="checkbox" class="track-progress" data-key="tpl_step3">
+          </label>
+          <label class="template-check-row">
+            <span>Ich schlage in meinem Deutsch-Merkheft und meinem Wörterbuch nach, wenn ich Fragen habe (wörtliche Rede, Präteritum, …).</span>
+            <input type="checkbox" class="track-progress" data-key="tpl_step4">
+          </label>
+        </div>
+
+        <div class="idea-group-title">Bauplan für meine Fantasiegeschichte:</div>
+        <table class="template-grid-table">
+          <tbody>
+            <tr>
+              <th>Überschrift</th>
+              <td><textarea rows="2" class="speech-input track-progress" data-key="tpl_titel" placeholder="z. B. Diana und die leuchtende Muschel"></textarea></td>
+            </tr>
+            <tr>
+              <th>Wo und wann?</th>
+              <td><textarea rows="2" class="open-input track-progress" data-key="tpl_wo_wann" placeholder="Wo spielt die Geschichte? Wann / zu welcher Zeit?"></textarea></td>
+            </tr>
+            <tr>
+              <th>Wer?</th>
+              <td><textarea rows="2" class="open-input track-progress" data-key="tpl_wer" placeholder="Hauptperson / Held(in) und Begleiter"></textarea></td>
+            </tr>
+            <tr>
+              <th>Problem?</th>
+              <td><textarea rows="2" class="open-input track-progress" data-key="tpl_problem" placeholder="Was ist das Problem oder Hindernis?"></textarea></td>
+            </tr>
+            <tr>
+              <th>Gegenspieler/in?</th>
+              <td><textarea rows="2" class="open-input track-progress" data-key="tpl_gegner" placeholder="Wer stellt sich entgegen?"></textarea></td>
+            </tr>
+            <tr>
+              <th>Magisches Ding?</th>
+              <td><textarea rows="2" class="open-input track-progress" data-key="tpl_ding" placeholder="Welcher magische Gegenstand hilft?"></textarea></td>
+            </tr>
+            <tr>
+              <th>Aktion?</th>
+              <td><textarea rows="2" class="open-input track-progress" data-key="tpl_aktion" placeholder="Welche spannende Aktion / Problemlösung findet statt?"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bauplan-step" style="margin-bottom:0;">
+          <div class="bp-head">
+            <span class="bp-title">Passende Adjektive für meinen Text:</span>
+            <span class="bp-tag">Wiewörter</span>
+          </div>
+          <textarea rows="2" class="open-input track-progress" data-key="tpl_adj" placeholder="z. B. magisch, spannend, geheimnisvoll, mutig, schlau..."></textarea>
+        </div>
+      </div>
+
+      <!-- Card 2: Schreibblatt mit Hinweis "Lass immer eine Zeile frei!" -->
+      <div class="card">
+        <div class="step-pill">Druck- &amp; App-Vorlage · Schreibblatt</div>
+        <h2 class="card-title">Schreibblatt für meine Geschichte</h2>
+        <div class="scenario-box">
+          <strong>💡 Schreibhinweis:</strong> Lass immer eine Zeile frei! Viel Freude beim Schreiben!
+        </div>
+
+        <label for="tplStoryTitle" style="font-weight:700;font-size:0.93rem;display:block;">Überschrift auf dem Schreibblatt:</label>
+        <textarea rows="2" id="tplStoryTitle" class="speech-input track-progress" data-key="tpl_sheet_title" placeholder="Überschrift deiner Fantasiegeschichte..."></textarea>
+
+        <label for="tplStoryBody" style="font-weight:700;font-size:0.93rem;display:block;margin-top:10px;">Deine Geschichte (mit großem Zeilenabstand – jede zweite Zeile frei lassen):</label>
+        <textarea id="tplStoryBody" class="spaced-lines-area track-progress" data-key="tpl_sheet_body" placeholder="Schreibe hier deinen Text – lass beim Schreiben auf Papier immer eine Zeile frei..."></textarea>
+      </div>
+
+    </section>
+
   </main>
 
   <!-- Toast feedback -->
@@ -2252,6 +2419,16 @@
       </button>
       <button type="button" class="btn btn-primary" id="exportStoryPdfBtn">
         📥 Geschichte als PDF
+      </button>
+    </div>
+
+    <!-- Footer for Writing Template View -->
+    <div class="footer-group" id="footer-template">
+      <button type="button" class="btn btn-secondary" id="tplPdfBlankBtn">
+        📥 Vorlage PDF (leer)
+      </button>
+      <button type="button" class="btn btn-primary" id="tplPdfFilledBtn">
+        📥 Vorlage PDF (ausgefüllt)
       </button>
     </div>
 
@@ -2320,7 +2497,8 @@
       learn: 'Lernmodus & Checkliste',
       exercises: 'Übungen & Bauplan',
       resources: 'Externe Quellen',
-      story: 'Eigene Geschichte schreiben'
+      story: 'Eigene Geschichte schreiben',
+      template: 'Schreibvorlage (Bauplan & Blatt)'
     };
     headerModeLabel.textContent = labels[viewName] || '';
 
@@ -3035,13 +3213,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_11', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_12', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_11');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_12');
       if (!raw) {
         updateProgress();
         return;
@@ -3140,7 +3318,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_11');
+    localStorage.removeItem('fantasiegeschichten_v1_12');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -3871,6 +4049,237 @@
       saveState();
     });
   }
+
+
+  // =========================================================================
+  // WRITING TEMPLATE ("Ich verfasse eine Fantasiegeschichte") PDF EXPORT
+  // =========================================================================
+  function generateWritingTemplatePdf(filled) {
+    closeDrawer();
+    showToast('Schreibvorlage-PDF wird erstellt...');
+
+    setTimeout(() => {
+      const W = 1240;
+      const H = 1754;
+      const marginX = 90;
+      const marginTop = 95;
+      const marginBottom = 105;
+      const contentW = W - marginX * 2;
+      const maxY = H - marginBottom;
+
+      const pages = [];
+      let ctx = null;
+      let y = marginTop;
+
+      function newPage() {
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const context = c.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, W, H);
+        pages.push({ canvas: c, ctx: context });
+        ctx = context;
+        y = marginTop;
+        drawRunningHeader();
+      }
+
+      function drawRunningHeader() {
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 28px sans-serif';
+        const heading = filled
+          ? 'ICH VERFASSE EINE FANTASIEGESCHICHTE (Ausgefüllt)'
+          : 'ICH VERFASSE EINE FANTASIEGESCHICHTE';
+        ctx.fillText(heading, marginX, y);
+        ctx.font = '20px sans-serif';
+        ctx.fillStyle = '#374151';
+        ctx.fillText('Name: ________________________   Datum: ____________', marginX, y + 36);
+        y += 54;
+        ctx.strokeStyle = '#7c3aed';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(marginX, y);
+        ctx.lineTo(W - marginX, y);
+        ctx.stroke();
+        y += 32;
+      }
+
+      function ensureSpace(neededHeight) {
+        if (y + neededHeight > maxY) {
+          newPage();
+        }
+      }
+
+      function drawParagraph(text, font, color, indent = 0, lineH = 30) {
+        ctx.font = font;
+        ctx.fillStyle = color;
+        const lines = wrapCanvasText(ctx, text, contentW - indent);
+        for (const line of lines) {
+          ensureSpace(lineH + 6);
+          ctx.fillText(line, marginX + indent, y);
+          y += lineH;
+        }
+      }
+
+      function drawWriteLines(count = 2) {
+        for (let l = 0; l < count; l++) {
+          ensureSpace(36);
+          ctx.strokeStyle = '#6b7280';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(marginX, y + 18);
+          ctx.lineTo(W - marginX, y + 18);
+          ctx.stroke();
+          y += 36;
+        }
+      }
+
+      function valOf(key) {
+        const el = document.querySelector(`[data-key="${key}"]`);
+        if (!el) return '';
+        return el.type === 'checkbox' ? el.checked : (el.value || '').trim();
+      }
+
+      // Page 1: So gehe ich vor + Bauplan + Adjektive
+      newPage();
+      drawParagraph('So gehe ich vor:', 'bold 23px sans-serif', '#5b21b6');
+      y += 4;
+      const steps = [
+        { k: 'tpl_step1', t: 'Ich fülle den Bauplan aus.' },
+        { k: 'tpl_step2', t: 'Ich sammle passende Adjektive.' },
+        { k: 'tpl_step3', t: 'Ich lese mir die Schreibgeheimnisse/Kriterien genau durch.' },
+        { k: 'tpl_step4', t: 'Ich schlage in meinem Deutsch-Merkheft und meinem Wörterbuch nach, wenn ich Fragen habe (wörtliche Rede, Präteritum, …).' }
+      ];
+      steps.forEach(s => {
+        const mark = (filled && valOf(s.k)) ? '[X]' : '[  ]';
+        drawParagraph(`${mark}  ${s.t}`, '20px sans-serif', '#1f2937', 6, 30);
+      });
+      y += 10;
+
+      drawParagraph('Bauplan für meine Fantasiegeschichte:', 'bold 23px sans-serif', '#5b21b6');
+      y += 6;
+      const planRows = [
+        { label: 'Überschrift:', k: 'tpl_titel' },
+        { label: 'Wo und wann?:', k: 'tpl_wo_wann' },
+        { label: 'Wer?:', k: 'tpl_wer' },
+        { label: 'Problem?:', k: 'tpl_problem' },
+        { label: 'Gegenspieler/in?:', k: 'tpl_gegner' },
+        { label: 'Magisches Ding?:', k: 'tpl_ding' },
+        { label: 'Aktion?:', k: 'tpl_aktion' }
+      ];
+      planRows.forEach(r => {
+        ensureSpace(78);
+        drawParagraph(r.label, 'bold 20px sans-serif', '#111827', 0, 28);
+        const v = filled ? valOf(r.k) : '';
+        if (v) {
+          drawParagraph(v, '20px sans-serif', '#0f766e', 14, 28);
+        } else {
+          drawWriteLines(1);
+        }
+        y += 6;
+      });
+
+      ensureSpace(95);
+      drawParagraph('Passende Adjektive für meinen Text:', 'bold 22px sans-serif', '#5b21b6');
+      const adjVal = filled ? valOf('tpl_adj') : '';
+      if (adjVal) {
+        drawParagraph(adjVal, '20px sans-serif', '#0f766e', 14, 28);
+      } else {
+        drawWriteLines(2);
+      }
+
+      // Page 2: Schreibblatt mit Zeilen & Hinweis "Lass immer eine Zeile frei!"
+      newPage();
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(W - marginX - 360, y - 24, 360, 74);
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(W - marginX - 360, y - 24, 360, 74);
+      ctx.fillStyle = '#92400e';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('Lass immer eine Zeile frei!', W - marginX - 344, y + 4);
+      ctx.fillText('Viel Freude beim Schreiben!', W - marginX - 344, y + 32);
+
+      const sheetTitle = filled ? (valOf('tpl_sheet_title') || valOf('tpl_titel')) : '';
+      if (sheetTitle) {
+        drawParagraph(sheetTitle, 'bold 26px sans-serif', '#111827', 0, 34);
+      } else {
+        drawWriteLines(1);
+      }
+      y += 14;
+
+      const sheetBody = filled ? valOf('tpl_sheet_body') : '';
+      if (sheetBody) {
+        const paras = sheetBody.split(/\n+/);
+        for (const pText of paras) {
+          const lines = wrapCanvasText(ctx, pText.trim(), contentW);
+          for (const l of lines) {
+            ensureSpace(56);
+            ctx.font = '21px sans-serif';
+            ctx.fillStyle = '#1f2937';
+            ctx.fillText(l, marginX, y + 18);
+            ctx.strokeStyle = '#9ca3af';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(marginX, y + 26);
+            ctx.lineTo(W - marginX, y + 26);
+            ctx.stroke();
+            // Freie Zeile darunter
+            y += 56;
+          }
+        }
+      } else {
+        while (y + 52 <= maxY) {
+          ctx.strokeStyle = '#9ca3af';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(marginX, y + 20);
+          ctx.lineTo(W - marginX, y + 20);
+          ctx.stroke();
+          // Nächste Zeile bewusst frei lassen ("Lass immer eine Zeile frei!")
+          y += 54;
+        }
+      }
+
+      const totalPages = pages.length;
+      pages.forEach((p, idx) => {
+        const c = p.ctx;
+        c.strokeStyle = '#e5e7eb';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(marginX, H - 72);
+        c.lineTo(W - marginX, H - 72);
+        c.stroke();
+
+        c.fillStyle = '#4b5563';
+        c.font = '18px sans-serif';
+        c.fillText('Schreibvorlage: Ich verfasse eine Fantasiegeschichte', marginX, H - 44);
+
+        const pageLabel = `Seite ${idx + 1} von ${totalPages}`;
+        const labelW = c.measureText(pageLabel).width;
+        c.fillText(pageLabel, W - marginX - labelW, H - 44);
+      });
+
+      const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
+      const filename = filled
+        ? 'Fantasiegeschichte_Schreibvorlage_ausgefuellt.pdf'
+        : 'Fantasiegeschichte_Schreibvorlage.pdf';
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`Download gestartet: ${filename}`);
+    }, 60);
+  }
+
+  document.getElementById('pdfTemplateBtn')?.addEventListener('click', () => generateWritingTemplatePdf(false));
+  document.getElementById('pdfTemplateFilledBtn')?.addEventListener('click', () => generateWritingTemplatePdf(true));
+  document.getElementById('tplPdfBlankBtn')?.addEventListener('click', () => generateWritingTemplatePdf(false));
+  document.getElementById('tplPdfFilledBtn')?.addEventListener('click', () => generateWritingTemplatePdf(true));
 
   loadState();
 </script>
