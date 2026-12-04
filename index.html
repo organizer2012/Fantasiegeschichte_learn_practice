@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.06)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.07)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1007,7 +1007,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.06</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.07</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -2740,13 +2740,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_06', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_07', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_06');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_07');
       if (!raw) {
         updateProgress();
         return;
@@ -2830,7 +2830,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_06');
+    localStorage.removeItem('fantasiegeschichten_v1_07');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
