@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.13)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.14)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1234,6 +1234,55 @@
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
   }
 
+
+  /* Speech-Verb & Task Variation Controls */
+  .var-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.84rem;
+  }
+  .var-badge {
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .var-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--primary);
+    background: #ffffff;
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .var-btn:active {
+    transform: scale(0.97);
+  }
+  .verb-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .verb-pill {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid #c4b5fd;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
 </style>
 </head>
 <body>
@@ -1261,7 +1310,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.13</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.14</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1550,6 +1599,65 @@
           <span class="ext-inline-tag">Externe Ergänzung</span>
           <strong>Abwechslungsreiche Redeverben:</strong> Statt immer nur <em>sagte</em> zu schreiben, nutze passende Verben im Präteritum: <em>rief, flüsterte, fragte, brüllte, staunte, murmelte, jammerte, antwortete</em>.
         </div>
+
+        <div class="four-steps" style="margin-top:12px;">
+          <div class="step-item">
+            <strong>Berg-Eselsbrücke für Anführungszeichen (unten vs. oben)</strong>
+            Stell dir vor, du steigst auf einen Berg (von unten nach oben): Am <strong>Anfang</strong> der wörtlichen Rede stehen die Anführungszeichen <strong>unten („)</strong>, am <strong>Ende</strong> <strong>oben (“)</strong>.
+          </div>
+          <div class="step-item">
+            <strong>Satzzeichen am Ende von Sätzen</strong>
+            • Aussagesatz → <strong>Punkt (.)</strong><br>
+            • Fragesatz → <strong>Fragezeichen (?)</strong><br>
+            • Ausrufesatz → <strong>Ausrufezeichen (!)</strong><br>
+            Beim vorangestellten Redebegleitsatz steht nach ihm ein <strong>Doppelpunkt (:)</strong>, und das Satzzeichen des gesprochenen Satzes steht <em>vor</em> dem oberen Anführungszeichen.
+          </div>
+          <div class="step-item">
+            <strong>Redebegleitsatz vs. wörtliche Rede</strong>
+            • <strong>Redebegleitsatz:</strong> Zeigt, <em>wer</em> spricht und <em>wie</em> jemand spricht (z. B. <em>Tom prahlt:</em>).<br>
+            • <strong>Wörtliche Rede:</strong> Zeigt, <em>was genau</em> jemand sagt (z. B. <em>„Ich bin der beste Rechner der ganzen Klasse!“</em>).
+          </div>
+          <div class="step-item">
+            <strong>Wortfeld „sagen“ (aus den Übungsblättern)</strong>
+            <div class="verb-chips">
+              <span class="verb-pill">jammern</span>
+              <span class="verb-pill">murmeln</span>
+              <span class="verb-pill">befehlen</span>
+              <span class="verb-pill">antworten</span>
+              <span class="verb-pill">erklären</span>
+              <span class="verb-pill">flüstern</span>
+              <span class="verb-pill">jubeln</span>
+              <span class="verb-pill">fragen</span>
+              <span class="verb-pill">scherzen</span>
+              <span class="verb-pill">wünschen</span>
+              <span class="verb-pill">bitten</span>
+              <span class="verb-pill">erzählen</span>
+              <span class="verb-pill">rufen</span>
+              <span class="verb-pill">kreischen</span>
+              <span class="verb-pill">tratschen</span>
+              <span class="verb-pill">denken</span>
+              <span class="verb-pill">meinen</span>
+              <span class="verb-pill">versichern</span>
+              <span class="verb-pill">drohen</span>
+              <span class="verb-pill">schimpfen</span>
+              <span class="verb-pill">klären</span>
+              <span class="verb-pill">mitteilen</span>
+              <span class="verb-pill">bemerken</span>
+              <span class="verb-pill">meckern</span>
+              <span class="verb-pill">behaupten</span>
+              <span class="verb-pill">brüllen</span>
+              <span class="verb-pill">stöhnen</span>
+              <span class="verb-pill">drängeln</span>
+              <span class="verb-pill">tuscheln</span>
+              <span class="verb-pill">berichten</span>
+              <span class="verb-pill">prahlen</span>
+              <span class="verb-pill">auffordern</span>
+              <span class="verb-pill">erkundigen</span>
+              <span class="verb-pill">vorschlagen</span>
+              <span class="verb-pill">überlegen</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Card 5: Text überarbeiten & Bewertungsbogen -->
@@ -1662,7 +1770,7 @@
       <!-- Exercise Overview & Collapse/Filter Bar -->
       <div class="ex-overview-bar" id="exOverviewBar">
         <div class="ex-overview-top">
-          <span class="ex-status-summary" id="exOverviewStats">0 von 10 Aufgaben bearbeitet</span>
+          <span class="ex-status-summary" id="exOverviewStats">0 von 15 Aufgaben bearbeitet</span>
           <div class="ex-controls-row">
             <button type="button" class="mini-ctrl-btn" id="filterOpenBtn">🔍 Nur offene</button>
             <button type="button" class="mini-ctrl-btn" id="collapseAllBtn">▴ Alle zuklappen</button>
@@ -2150,6 +2258,144 @@
             <button type="button" class="seg-btn" data-val="falsch">✕ Falsch</button>
           </div>
           <div class="solution-box"><strong>Lösung:</strong> Falsch – Lumi überlegt, ob es ein Tier oder einer der Waldtrolle ist, von denen Zottel erzählt hatte.</div>
+        </div>
+      </div>
+
+      <!-- Task 11: Sprechblasen, Satzzeichen & Redeverben ("sagen" ersetzen) -->
+      <div class="card ex-card state-open" data-ex-id="ex11" id="card-ex11">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 11: Sprechblasen – Satzzeichen &amp; Redeverb wählen</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex11">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex11">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var11Badge">Set A · Winter &amp; Spiel</span>
+            <button type="button" class="var-btn" id="cycleVar11Btn">🔀 Aufgabe variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Wähle das passende Satzzeichen am Ende der Sprechblase und ein passendes Wort für „sagen“:</p>
+          <div id="ex11DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex11"></div>
+        </div>
+      </div>
+
+      <!-- Task 12: Fachbegriffe zur wörtlichen Rede zuordnen -->
+      <div class="card ex-card state-open" data-ex-id="ex12" id="card-ex12">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 12: Fachbegriffe zur wörtlichen Rede</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex12">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex12">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var12Badge">Satzbeispiel 1 · „Tom prahlt…“</span>
+            <button type="button" class="var-btn" id="cycleVar12Btn">🔀 Beispiel variieren</button>
+          </div>
+          <div class="scenario-box" id="ex12SentenceBox"></div>
+
+          <div class="classify-item" data-ckey="fb1" data-answer="begleitsatz">
+            <div class="classify-sentence"><strong>a)</strong> Welcher Teil zeigt, <em>wer</em> spricht und <em>wie</em> jemand spricht?</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="begleitsatz">Redebegleitsatz</button>
+              <button type="button" class="seg-btn" data-val="rede">Wörtliche Rede</button>
+              <button type="button" class="seg-btn" data-val="unten">Anführungszeichen unten</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Redebegleitsatz (nennt Sprecher und Art des Sprechens).</div>
+          </div>
+
+          <div class="classify-item" data-ckey="fb2" data-answer="rede">
+            <div class="classify-sentence"><strong>b)</strong> Welcher Teil zeigt, <em>was genau</em> jemand sagt?</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="begleitsatz">Redebegleitsatz</button>
+              <button type="button" class="seg-btn" data-val="rede">Wörtliche Rede</button>
+              <button type="button" class="seg-btn" data-val="oben">Anführungszeichen oben</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Wörtliche Rede (steht zwischen den Anführungszeichen).</div>
+          </div>
+
+          <div class="sub-question">
+            <div><strong>c)</strong> Ergänze den Merksatz: Im <em>Redebegleitsatz</em> erfährt der Leser, wer spricht und wie jemand spricht. In der … erfährt der Leser, was genau jemand sagt.</div>
+            <textarea rows="2" class="gap-input track-progress" data-key="fb_merksatz" data-answer="wörtlichen rede|wörtliche rede" placeholder="Begriff eintragen..."></textarea>
+            <div class="solution-box"><strong>Lösung:</strong> In der <strong>wörtlichen Rede</strong> erfährt der Leser, was genau jemand sagt.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 13: Satz- und Redezeichen in Sätzen einsetzen (variierbar) -->
+      <div class="card ex-card state-open" data-ex-id="ex13" id="card-ex13">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 13: Satzzeichen und Zeichen der wörtlichen Rede einsetzen</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex13">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex13">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var13Badge">Satzgruppe 1 · Mama, Ludwig &amp; Finja</span>
+            <button type="button" class="var-btn" id="cycleVar13Btn">🔀 Sätze variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Setze Doppelpunkt, Anführungszeichen und passende Satzzeichen (. / ? / !) ein:</p>
+          <div id="ex13DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex13"></div>
+        </div>
+      </div>
+
+      <!-- Task 14: Fehler in Sätzen mit wörtlicher Rede finden & korrigieren (variierbar) -->
+      <div class="card ex-card state-open" data-ex-id="ex14" id="card-ex14">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 14: Fehler finden &amp; Sätze richtig aufschreiben</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex14">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex14">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var14Badge">Fehler-Set 1 · Ben, Frieda &amp; Kevin</span>
+            <button type="button" class="var-btn" id="cycleVar14Btn">🔀 Fehler-Set variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">In jedem Satz steckt ein Fehler bei den Zeichen oder beim Redeverb. Schreibe den Satz richtig auf:</p>
+          <div id="ex14DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex14"></div>
+        </div>
+      </div>
+
+      <!-- Task 15: Purzelwörter & Passende Redeverben / „Übersetzen“ in wörtliche Rede (variierbar) -->
+      <div class="card ex-card state-open" data-ex-id="ex15" id="card-ex15">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 15: Wortfeld „sagen“ – Purzelwörter &amp; wörtliche Rede</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex15">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex15">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var15Badge">Runde 1 · Purzelwörter &amp; „sagen“</span>
+            <button type="button" class="var-btn" id="cycleVar15Btn">🔀 Aufgaben variieren</button>
+          </div>
+          <div id="ex15DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex15"></div>
         </div>
       </div>
 
@@ -3200,6 +3446,8 @@
       radios: {},
       classify: state.classifyAnswers,
       ampel: state.ampelStatus,
+      speechVar: state.speechVar,
+      task11Choices: state.task11Choices,
       collapsed: state.collapsedCards,
       filterOpenOnly: state.filterOpenOnly,
       goal: document.getElementById('goalInput').value
@@ -3213,13 +3461,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_13', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_14', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_13');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_14');
       if (!raw) {
         updateProgress();
         return;
@@ -3261,6 +3509,17 @@
           }
         });
       }
+      if (data.speechVar) {
+        state.speechVar = Object.assign({ v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 }, data.speechVar);
+      }
+      if (data.task11Choices) {
+        state.task11Choices = data.task11Choices;
+      }
+      renderTask11();
+      renderTask12();
+      renderTask13();
+      renderTask14();
+      renderTask15();
       if (data.ampel) {
         state.ampelStatus = data.ampel;
         document.querySelectorAll('.check-row').forEach(row => {
@@ -3308,6 +3567,13 @@
       item.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
     });
     state.ampelStatus = {};
+    state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 };
+    state.task11Choices = {};
+    renderTask11();
+    renderTask12();
+    renderTask13();
+    renderTask14();
+    renderTask15();
     state.collapsedCards = {};
     state.filterOpenOnly = false;
     state.evaluated = false;
@@ -3318,7 +3584,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_13');
+    localStorage.removeItem('fantasiegeschichten_v1_14');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -3956,7 +4222,7 @@
 
     const statsEl = document.getElementById('exOverviewStats');
     if (statsEl) {
-      statsEl.textContent = `${doneCount} von 10 erledigt · ${openCount} noch offen`;
+      statsEl.textContent = `${doneCount} von 15 erledigt · ${openCount} noch offen`;
     }
   }
 
@@ -4301,6 +4567,448 @@
   document.getElementById('pdfTemplateFilledBtn')?.addEventListener('click', () => generateWritingTemplatePdf(true));
   document.getElementById('tplPdfBlankBtn')?.addEventListener('click', () => generateWritingTemplatePdf(false));
   document.getElementById('tplPdfFilledBtn')?.addEventListener('click', () => generateWritingTemplatePdf(true));
+
+
+  // =========================================================================
+  // WÖRTLICHE REDE AUFGABEN 11–15 (MIT VARIATIONS-FUNKTION)
+  // =========================================================================
+  state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 };
+  state.task11Choices = {};
+
+  const VAR_11_SETS = [
+    {
+      badge: 'Set A · Winter & Spiel',
+      items: [
+        { id: 't11_1', bubble: 'Juhu! Ich habe gewonnen!', punct: '!', verbAns: 'jubeln|rufen', verbHint: 'jubelt / ruft' },
+        { id: 't11_2', bubble: 'Ich schippe den Weg, damit keiner ausrutscht.', punct: '.', verbAns: 'erklären|sagen', verbHint: 'erklärt' },
+        { id: 't11_3', bubble: 'Möchtest du mitrodeln?', punct: '?', verbAns: 'fragen', verbHint: 'fragt' }
+      ]
+    },
+    {
+      badge: 'Set B · Schatzsuche & Wald',
+      items: [
+        { id: 't11_1', bubble: 'Suchst du den verborgenen Schatz?', punct: '?', verbAns: 'fragen|erkundigen', verbHint: 'fragt' },
+        { id: 't11_2', bubble: 'Komm schnell nach draußen! Es schneit!', punct: '!', verbAns: 'rufen|warnen', verbHint: 'ruft' },
+        { id: 't11_3', bubble: 'Ich habe meine Brille verloren.', punct: '.', verbAns: 'jammern|klagen', verbHint: 'jammert' }
+      ]
+    }
+  ];
+
+  const VAR_12_SETS = [
+    {
+      badge: 'Satzbeispiel 1 · „Tom prahlt…“',
+      html: '<strong>Beispielsatz:</strong> <em>Tom prahlt: „Ich bin der beste Rechner der ganzen Klasse!“</em>'
+    },
+    {
+      badge: 'Satzbeispiel 2 · „Pingu ruft aufgeregt…“',
+      html: '<strong>Beispielsatz:</strong> <em>Pingu ruft aufgeregt: „Komm schnell nach draußen! Heute Nacht hat es geschneit!“</em>'
+    }
+  ];
+
+  const VAR_13_SETS = [
+    {
+      badge: 'Satzgruppe 1 · Mama, Ludwig & Finja',
+      items: [
+        { key: 'wr13_1', prompt: '1) Mama ruft Hast du den Autoschlüssel gesehen', ans: 'Mama ruft: „Hast du den Autoschlüssel gesehen?“' },
+        { key: 'wr13_2', prompt: '2) Ludwig stöhnt Nicht schon wieder Spinat', ans: 'Ludwig stöhnt: „Nicht schon wieder Spinat!“' },
+        { key: 'wr13_3', prompt: '3) Finja drängelt Könnt ihr euch nicht beeilen Wir verpassen den Bus', ans: 'Finja drängelt: „Könnt ihr euch nicht beeilen? Wir verpassen den Bus!“' }
+      ]
+    },
+    {
+      badge: 'Satzgruppe 2 · Oma, Ben & Lara',
+      items: [
+        { key: 'wr13_1', prompt: '1) Oma fragt entsetzt Hast du etwa alle Kekse alleine aufgegessen', ans: 'Oma fragt entsetzt: „Hast du etwa alle Kekse alleine aufgegessen?“' },
+        { key: 'wr13_2', prompt: '2) Ben stellt sich vor Hallo Ich bin Ben und komme aus München', ans: 'Ben stellt sich vor: „Hallo! Ich bin Ben und komme aus München.“' },
+        { key: 'wr13_3', prompt: '3) Lara flüstert Weißt du, was Frau Hansen meint Ich verstehe das nicht', ans: 'Lara flüstert: „Weißt du, was Frau Hansen meint? Ich verstehe das nicht.“' }
+      ]
+    }
+  ];
+
+  const VAR_14_SETS = [
+    {
+      badge: 'Fehler-Set 1 · Ben, Frieda & Kevin',
+      items: [
+        { key: 'err14_1', wrong: '1) Ben fragt: „Kommst du heute Nachmittag auch auf den Spielplatz!“', ans: 'Ben fragt: „Kommst du heute Nachmittag auch auf den Spielplatz?“', note: 'Fragesatz endet mit Fragezeichen (? statt !).' },
+        { key: 'err14_2', wrong: '2) Frieda behauptet: Gestern war ich schon nach 5 Minuten mit der Hausaufgabe fertig."', ans: 'Frieda behauptet: „Gestern war ich schon nach 5 Minuten mit der Hausaufgabe fertig.“', note: 'Vor der wörtlichen Rede fehlt das untere Anführungszeichen („).' },
+        { key: 'err14_3', wrong: '3) Kevin flüstert: „Hast du die Aufgabe verstanden Ich habe keine Ahnung, was wir tun sollen."', ans: 'Kevin flüstert: „Hast du die Aufgabe verstanden? Ich habe keine Ahnung, was wir tun sollen.“', note: 'Nach „verstanden“ fehlt das Fragezeichen (?).' }
+      ]
+    },
+    {
+      badge: 'Fehler-Set 2 · Herr Paul & Finn',
+      items: [
+        { key: 'err14_1', wrong: '1) Herr Paul warnt „Achtung! Die Prickelnadel ist spitz!“', ans: 'Herr Paul warnt: „Achtung! Die Prickelnadel ist spitz!“', note: 'Nach dem Redebegleitsatz fehlt der Doppelpunkt (:).' },
+        { key: 'err14_2', wrong: '2) Finn freut sich: „Aua! Jetzt habe ich mir die Zunge am heißen Tee verbrannt!“', ans: 'Finn jammert: „Aua! Jetzt habe ich mir die Zunge am heißen Tee verbrannt!“', note: 'Bei „Aua!“ passt „jammert“ statt „freut sich“.' }
+      ]
+    }
+  ];
+
+  const VAR_15_SETS = [
+    {
+      badge: 'Runde 1 · Purzelwörter & „sagen“',
+      type: 'purzel',
+      items: [
+        { key: 'pz1', scrambled: 'wor / ant / ten', ans: 'antworten', example: 'Ben antwortet: „Das stimmt genau!“' },
+        { key: 'pz2', scrambled: 'for / auf / dern', ans: 'auffordern', example: 'Die Lehrerin fordert auf: „Bitte räumt jetzt auf!“' },
+        { key: 'pz3', scrambled: 'haup / ten / be', ans: 'behaupten', example: 'Lukas behauptet: „Ich habe den Rekord geknackt!“' },
+        { key: 'pz4', scrambled: 'kun / di / gen / er', ans: 'erkundigen', example: 'Mia erkundigt sich: „Wann fährt der Zug?“' }
+      ]
+    },
+    {
+      badge: 'Runde 2 · Passendes Wort für „sagen“ & Übersetzen',
+      type: 'translate',
+      items: [
+        { key: 'tr1', prompt: '1) Ben _____ : „Hör sofort auf damit!“', ans: 'befiehlt|schimpft|ruft', example: 'Ben befiehlt: „Hör sofort auf damit!“' },
+        { key: 'tr2', prompt: '2) Peter _____ : „In welche Klasse gehst du?“', ans: 'fragt|erkundigt sich', example: 'Peter fragt: „In welche Klasse gehst du?“' },
+        { key: 'tr3', prompt: '3) „Übersetze“: Pia möchte wissen, ob der Kinderpunsch noch sehr heiß ist.', ans: 'Pia fragt: „Ist der Kinderpunsch noch sehr heiß?“', example: 'Pia fragt: „Ist der Kinderpunsch noch sehr heiß?“' }
+      ]
+    }
+  ];
+
+  function renderTask11() {
+    const idx = state.speechVar.v11 % VAR_11_SETS.length;
+    const setObj = VAR_11_SETS[idx];
+    const badge = document.getElementById('var11Badge');
+    if (badge) badge.textContent = setObj.badge;
+    const container = document.getElementById('ex11DynamicContainer');
+    const sol = document.getElementById('sol-ex11');
+    if (!container) return;
+
+    const savedInputs = {};
+    container.querySelectorAll('textarea').forEach(ta => { savedInputs[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = setObj.items.map(it => {
+      const chosenP = state.task11Choices[it.id] || '';
+      const vKey = it.id + '_verb';
+      const prevVal = savedInputs[vKey] || '';
+      return `
+        <div class="sub-question">
+          <div class="scenario-box" style="margin-bottom:8px;">Sprechblase: <strong>„${it.bubble.replace(/[.!?]$/, '')} …“</strong></div>
+          <div><strong>Satzzeichen am Ende:</strong></div>
+          <div class="seg-group three" style="margin:6px 0 10px;">
+            <button type="button" class="seg-btn t11-pbtn ${chosenP === '.' ? 'active' : ''}" data-qid="${it.id}" data-pval=".">Punkt (.)</button>
+            <button type="button" class="seg-btn t11-pbtn ${chosenP === '?' ? 'active' : ''}" data-qid="${it.id}" data-pval="?">Fragezeichen (?)</button>
+            <button type="button" class="seg-btn t11-pbtn ${chosenP === '!' ? 'active' : ''}" data-qid="${it.id}" data-pval="!">Ausrufezeichen (!)</button>
+          </div>
+          <div><strong>Passendes Wort für „sagen“:</strong></div>
+          <textarea rows="2" class="gap-input track-progress" data-key="${vKey}" data-answer="${it.verbAns}" placeholder="z. B. ${it.verbHint}">${prevVal}</textarea>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.t11-pbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.qid;
+        const pval = btn.dataset.pval;
+        state.task11Choices[qid] = pval;
+        container.querySelectorAll(`.t11-pbtn[data-qid="${qid}"]`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateProgress();
+        saveState();
+      });
+    });
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => {
+        updateProgress();
+        saveState();
+      });
+    });
+
+    if (sol) {
+      sol.innerHTML = '<strong>Lösung:</strong> ' + setObj.items.map(it => `<em>„${it.bubble}“</em> → Zeichen <strong>${it.punct}</strong>, Verb: <strong>${it.verbHint}</strong>`).join(' · ');
+    }
+  }
+
+  function renderTask12() {
+    const idx = state.speechVar.v12 % VAR_12_SETS.length;
+    const setObj = VAR_12_SETS[idx];
+    const badge = document.getElementById('var12Badge');
+    const box = document.getElementById('ex12SentenceBox');
+    if (badge) badge.textContent = setObj.badge;
+    if (box) box.innerHTML = setObj.html;
+  }
+
+  function renderTask13() {
+    const idx = state.speechVar.v13 % VAR_13_SETS.length;
+    const setObj = VAR_13_SETS[idx];
+    const badge = document.getElementById('var13Badge');
+    const container = document.getElementById('ex13DynamicContainer');
+    const sol = document.getElementById('sol-ex13');
+    if (badge) badge.textContent = setObj.badge;
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = setObj.items.map(it => `
+      <div class="sub-question">
+        <div><strong>${it.prompt}</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="${it.key}" data-exact="${it.ans}" placeholder="Satz mit allen Zeichen eintragen...">${saved[it.key] || ''}</textarea>
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => {
+        updateProgress();
+        saveState();
+      });
+    });
+
+    if (sol) {
+      sol.innerHTML = '<strong>Lösung:</strong><br>' + setObj.items.map(it => `• <em>${it.ans}</em>`).join('<br>');
+    }
+  }
+
+  function renderTask14() {
+    const idx = state.speechVar.v14 % VAR_14_SETS.length;
+    const setObj = VAR_14_SETS[idx];
+    const badge = document.getElementById('var14Badge');
+    const container = document.getElementById('ex14DynamicContainer');
+    const sol = document.getElementById('sol-ex14');
+    if (badge) badge.textContent = setObj.badge;
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = setObj.items.map(it => `
+      <div class="sub-question">
+        <div><strong>${it.wrong}</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="${it.key}" data-exact="${it.ans}" placeholder="Korrigierten Satz aufschreiben...">${saved[it.key] || ''}</textarea>
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => {
+        updateProgress();
+        saveState();
+      });
+    });
+
+    if (sol) {
+      sol.innerHTML = '<strong>Lösung:</strong><br>' + setObj.items.map(it => `• <em>${it.ans}</em> (${it.note})`).join('<br>');
+    }
+  }
+
+  function renderTask15() {
+    const idx = state.speechVar.v15 % VAR_15_SETS.length;
+    const setObj = VAR_15_SETS[idx];
+    const badge = document.getElementById('var15Badge');
+    const container = document.getElementById('ex15DynamicContainer');
+    const sol = document.getElementById('sol-ex15');
+    if (badge) badge.textContent = setObj.badge;
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    if (setObj.type === 'purzel') {
+      container.innerHTML = `<p style="margin-top:0;font-size:0.93rem;">Ordne die Purzelwörter zum passenden Verb aus dem Wortfeld „sagen“:</p>` +
+        setObj.items.map(it => `
+          <div class="sub-question">
+            <div><strong>Purzelwort:</strong> <span class="verb-pill">${it.scrambled}</span></div>
+            <textarea rows="2" class="gap-input track-progress" data-key="${it.key}" data-answer="${it.ans}" placeholder="Verb aufschreiben...">${saved[it.key] || ''}</textarea>
+          </div>
+        `).join('');
+    } else {
+      container.innerHTML = `<p style="margin-top:0;font-size:0.93rem;">Setze ein passendes Wort für „sagen“ ein oder „übersetze“ in wörtliche Rede:</p>` +
+        setObj.items.map(it => `
+          <div class="sub-question">
+            <div><strong>${it.prompt}</strong></div>
+            <textarea rows="2" class="speech-input track-progress" data-key="${it.key}" data-exact="${it.ans}" placeholder="Antwort aufschreiben...">${saved[it.key] || ''}</textarea>
+          </div>
+        `).join('');
+    }
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => {
+        updateProgress();
+        saveState();
+      });
+    });
+
+    if (sol) {
+      sol.innerHTML = '<strong>Lösung &amp; Beispiel:</strong><br>' + setObj.items.map(it => `• <strong>${it.ans.split('|')[0]}</strong> – z. B. <em>${it.example}</em>`).join('<br>');
+    }
+  }
+
+  document.getElementById('cycleVar11Btn')?.addEventListener('click', () => {
+    state.speechVar.v11 = (state.speechVar.v11 + 1) % VAR_11_SETS.length;
+    renderTask11();
+    saveState();
+    showToast('Aufgabe 11 variiert');
+  });
+  document.getElementById('cycleVar12Btn')?.addEventListener('click', () => {
+    state.speechVar.v12 = (state.speechVar.v12 + 1) % VAR_12_SETS.length;
+    renderTask12();
+    saveState();
+    showToast('Aufgabe 12 variiert');
+  });
+  document.getElementById('cycleVar13Btn')?.addEventListener('click', () => {
+    state.speechVar.v13 = (state.speechVar.v13 + 1) % VAR_13_SETS.length;
+    renderTask13();
+    saveState();
+    showToast('Aufgabe 13 variiert');
+  });
+  document.getElementById('cycleVar14Btn')?.addEventListener('click', () => {
+    state.speechVar.v14 = (state.speechVar.v14 + 1) % VAR_14_SETS.length;
+    renderTask14();
+    saveState();
+    showToast('Aufgabe 14 variiert');
+  });
+  document.getElementById('cycleVar15Btn')?.addEventListener('click', () => {
+    state.speechVar.v15 = (state.speechVar.v15 + 1) % VAR_15_SETS.length;
+    renderTask15();
+    saveState();
+    showToast('Aufgabe 15 variiert');
+  });
+
+  // Extend EX_META for ex11..ex15
+  Object.assign(EX_META, {
+    ex11: {
+      total: 6,
+      tip: 'Aussage = Punkt (.), Frage = Fragezeichen (?), Ausruf = Ausrufezeichen (!). Suche danach ein passendes Redeverb statt „sagen“.',
+      hintEmpty: 'Tipp: Wähle bei jeder Sprechblase das passende Satzzeichen und trage ein passendes Verb für „sagen“ ein.',
+      hintWrong: 'Prüfe Satzende und Redeverb: Passt das Verb (z. B. fragen, rufen, erklären, jammern) zur Sprechblase?',
+      hintOk: 'Toll! Satzzeichen und Redeverben passen zu den Sprechblasen.'
+    },
+    ex12: {
+      total: 3,
+      tip: 'Der Redebegleitsatz sagt, wer und wie jemand spricht; die wörtliche Rede zeigt, was genau gesprochen wird.',
+      hintEmpty: 'Tipp: Beantworte a) und b) per Button und ergänze c) mit „wörtliche Rede“.',
+      hintWrong: 'Schau noch einmal auf die Berg- und Begleitsatz-Regel: Begleitsatz = wer/wie, wörtliche Rede = was.',
+      hintOk: 'Super! Die Fachbegriffe zur wörtlichen Rede sitzen.'
+    },
+    ex13: {
+      total: 3,
+      tip: 'Nach dem Redebegleitsatz steht ein Doppelpunkt (:), danach beginnt die wörtliche Rede mit „ und endet mit Satzzeichen + “.',
+      hintEmpty: 'Tipp: Schreibe jeden Satz vollständig mit Doppelpunkt, „…“ und passendem Satzzeichen am Ende.',
+      hintWrong: 'Achte auf Doppelpunkt nach dem Begleitsatz sowie auf „ am Anfang und ? / ! / . vor dem oberen Anführungszeichen “.',
+      hintOk: 'Klasse! Alle Rede- und Satzzeichen sind richtig gesetzt.'
+    },
+    ex14: {
+      total: 3,
+      tip: 'Suche nach fehlenden Anführungszeichen, falschen Satzzeichen (? vs. !) oder unpassenden Redeverben.',
+      hintEmpty: 'Tipp: Lies jeden Satz genau und schreibe die verbesserte Fassung in das Textfeld darunter.',
+      hintWrong: 'Vergleiche deinen korrigierten Satz mit der Lösung unten und prüfe jedes Satz- und Redezeichen.',
+      hintOk: 'Gut gemacht! Die Fehler sind erkannt und berichtigt.'
+    },
+    ex15: {
+      total: 4,
+      tip: 'Setze die Silben- oder Wortteile zusammen bzw. forme die Aussage in eine wörtliche Rede mit Redebegleitsatz um.',
+      hintEmpty: 'Tipp: Nutze den „Aufgaben variieren“-Button, um zwischen Purzelwörtern und Umformungen zu wechseln.',
+      hintWrong: 'Prüfe die Rechtschreibung der zusammengesetzten Wörter oder die Zeichensetzung bei der wörtlichen Rede.',
+      hintOk: 'Sehr gut bearbeitet! Vergleiche deine Formulierungen gerne mit den Beispielen.'
+    }
+  });
+
+  // Extend getExerciseStatus for ex11..ex15
+  const _origGetExerciseStatus = getExerciseStatus;
+  getExerciseStatus = function(exId) {
+    if (exId === 'ex11') {
+      const idx = state.speechVar.v11 % VAR_11_SETS.length;
+      const items = VAR_11_SETS[idx].items;
+      let filled = 0, ok = 0;
+      items.forEach(it => {
+        const pChosen = state.task11Choices[it.id];
+        if (pChosen) {
+          filled++;
+          if (pChosen === it.punct) ok++;
+        }
+        const ta = document.querySelector(`.gap-input[data-key="${it.id}_verb"]`);
+        const val = normalize(ta ? ta.value : '');
+        if (val) {
+          filled++;
+          const valid = (ta.dataset.answer || '').split('|').map(normalize);
+          if (valid.some(v => val.includes(v) || v.includes(val))) ok++;
+        }
+      });
+      const total = items.length * 2;
+      if (filled === 0) return { state: 'open', answered: 0, total, correct: 0, note: `0 von ${total} Feldern` };
+      if (state.evaluated) {
+        return { state: ok === total ? 'correct' : 'review', answered: filled, total, correct: ok, note: `${ok} von ${total} richtig` };
+      }
+      return { state: filled === total ? 'done' : 'partial', answered: filled, total, correct: ok, note: `${filled} von ${total} ausgefüllt` };
+    }
+
+    if (exId === 'ex12') {
+      const c1 = state.classifyAnswers['fb1'];
+      const c2 = state.classifyAnswers['fb2'];
+      const ta = document.querySelector('[data-key="fb_merksatz"]');
+      const tVal = normalize(ta ? ta.value : '');
+      let filled = 0, ok = 0;
+      if (c1) { filled++; if (c1 === 'begleitsatz') ok++; }
+      if (c2) { filled++; if (c2 === 'rede') ok++; }
+      if (tVal) {
+        filled++;
+        if (tVal.includes('wortliche rede') || tVal.includes('wortlichen rede')) ok++;
+      }
+      if (filled === 0) return { state: 'open', answered: 0, total: 3, correct: 0, note: '0 von 3 Teilen' };
+      if (state.evaluated) {
+        return { state: ok === 3 ? 'correct' : 'review', answered: filled, total: 3, correct: ok, note: `${ok} von 3 richtig` };
+      }
+      return { state: filled === 3 ? 'done' : 'partial', answered: filled, total: 3, correct: ok, note: `${filled} von 3 bearbeitet` };
+    }
+
+    if (exId === 'ex13') {
+      const idx = state.speechVar.v13 % VAR_13_SETS.length;
+      const items = VAR_13_SETS[idx].items;
+      let filled = 0, ok = 0;
+      items.forEach(it => {
+        const ta = document.querySelector(`.speech-input[data-key="${it.key}"]`);
+        const val = normalizeQuotes(ta ? ta.value : '');
+        if (val) {
+          filled++;
+          if (val === normalizeQuotes(it.ans)) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: items.length, correct: 0, note: `0 von ${items.length} Sätzen` };
+      if (state.evaluated) {
+        return { state: ok === items.length ? 'correct' : 'review', answered: filled, total: items.length, correct: ok, note: `${ok} von ${items.length} richtig` };
+      }
+      return { state: filled === items.length ? 'done' : 'partial', answered: filled, total: items.length, correct: ok, note: `${filled} von ${items.length} bearbeitet` };
+    }
+
+    if (exId === 'ex14') {
+      const idx = state.speechVar.v14 % VAR_14_SETS.length;
+      const items = VAR_14_SETS[idx].items;
+      let filled = 0, ok = 0;
+      items.forEach(it => {
+        const ta = document.querySelector(`.speech-input[data-key="${it.key}"]`);
+        const val = normalizeQuotes(ta ? ta.value : '');
+        if (val) {
+          filled++;
+          if (val === normalizeQuotes(it.ans)) ok++;
+        }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: items.length, correct: 0, note: `0 von ${items.length} Sätzen` };
+      if (state.evaluated) {
+        return { state: ok === items.length ? 'correct' : 'review', answered: filled, total: items.length, correct: ok, note: `${ok} von ${items.length} richtig` };
+      }
+      return { state: filled === items.length ? 'done' : 'partial', answered: filled, total: items.length, correct: ok, note: `${filled} von ${items.length} bearbeitet` };
+    }
+
+    if (exId === 'ex15') {
+      const idx = state.speechVar.v15 % VAR_15_SETS.length;
+      const items = VAR_15_SETS[idx].items;
+      let filled = 0;
+      items.forEach(it => {
+        const ta = document.querySelector(`[data-key="${it.key}"]`);
+        if (ta && ta.value.trim().length > 0) filled++;
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: items.length, correct: 0, note: `0 von ${items.length} Aufgaben` };
+      return { state: filled === items.length ? 'done' : 'partial', answered: filled, total: items.length, correct: filled, note: `${filled} von ${items.length} ausgefüllt` };
+    }
+
+    return _origGetExerciseStatus(exId);
+  };
+
+  // Render dynamic tasks initially and hook into save/load/reset
+  renderTask11();
+  renderTask12();
+  renderTask13();
+  renderTask14();
+  renderTask15();
 
   loadState();
 </script>
