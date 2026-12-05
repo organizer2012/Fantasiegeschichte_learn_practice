@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.19)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.20)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1518,7 +1518,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.19</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.20</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3939,13 +3939,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_19', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_20', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_19');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_20');
       if (!raw) {
         updateProgress();
         return;
@@ -4069,7 +4069,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_19');
+    localStorage.removeItem('fantasiegeschichten_v1_20');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -4903,8 +4903,8 @@
 
       // Seite 1: Bauplan ("So gehe ich vor", Bauplan-Tabelle, Adjektive)
       newPage();
-      drawParagraph('So gehe ich vor:', 'bold 23px sans-serif', '#5b21b6');
-      y += 4;
+      drawParagraph('So gehe ich vor:', 'bold 21px sans-serif', '#5b21b6', 0, 26);
+      y += 2;
       const steps = [
         { k: 'tpl_step1', t: 'Ich fülle den Bauplan aus.' },
         { k: 'tpl_step2', t: 'Ich sammle passende Adjektive.' },
@@ -4913,12 +4913,12 @@
       ];
       steps.forEach(s => {
         const mark = (filled && valOf(s.k)) ? '[X]' : '[  ]';
-        drawParagraph(`${mark}  ${s.t}`, '20px sans-serif', '#1f2937', 6, 30);
+        drawParagraph(`${mark}  ${s.t}`, '18.5px sans-serif', '#1f2937', 6, 25);
       });
-      y += 10;
-
-      drawParagraph('Bauplan für meine Fantasiegeschichte:', 'bold 23px sans-serif', '#5b21b6');
       y += 6;
+
+      drawParagraph('Bauplan für meine Fantasiegeschichte:', 'bold 21px sans-serif', '#5b21b6', 0, 26);
+      y += 4;
       const planRows = [
         { label: 'Überschrift:', k: 'tpl_titel' },
         { label: 'Wo und wann?:', k: 'tpl_wo_wann' },
@@ -4929,22 +4929,25 @@
         { label: 'Aktion?:', k: 'tpl_aktion' }
       ];
       planRows.forEach(r => {
-        ensureSpace(78);
-        drawParagraph(r.label, 'bold 20px sans-serif', '#111827', 0, 28);
+        ensureSpace(96);
+        drawParagraph(r.label, 'bold 19px sans-serif', '#111827', 0, 24);
         const v = filled ? valOf(r.k) : '';
         if (v) {
-          drawParagraph(v, '20px sans-serif', '#0f766e', 14, 28);
+          drawParagraph(v, '19px sans-serif', '#0f766e', 14, 24);
+          if (wrapCanvasText(ctx, v, contentW - 14).length < 2) {
+            drawWriteLines(1);
+          }
         } else {
-          drawWriteLines(1);
+          drawWriteLines(2);
         }
-        y += 6;
+        y += 2;
       });
 
-      ensureSpace(95);
-      drawParagraph('Passende Adjektive für meinen Text:', 'bold 22px sans-serif', '#5b21b6');
+      ensureSpace(85);
+      drawParagraph('Passende Adjektive für meinen Text:', 'bold 20px sans-serif', '#5b21b6', 0, 25);
       const adjVal = filled ? valOf('tpl_adj') : '';
       if (adjVal) {
-        drawParagraph(adjVal, '20px sans-serif', '#0f766e', 14, 28);
+        drawParagraph(adjVal, '19px sans-serif', '#0f766e', 14, 25);
       } else {
         drawWriteLines(2);
       }
