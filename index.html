@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.14)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.15)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1310,7 +1310,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.14</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.15</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -2258,6 +2258,7 @@
             <button type="button" class="seg-btn" data-val="falsch">✕ Falsch</button>
           </div>
           <div class="solution-box"><strong>Lösung:</strong> Falsch – Lumi überlegt, ob es ein Tier oder einer der Waldtrolle ist, von denen Zottel erzählt hatte.</div>
+        </div>
         </div>
       </div>
 
@@ -3461,13 +3462,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_14', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_15', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_14');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_15');
       if (!raw) {
         updateProgress();
         return;
@@ -3584,7 +3585,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_14');
+    localStorage.removeItem('fantasiegeschichten_v1_15');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -4271,8 +4272,10 @@
   function setCardCollapsed(exId, collapsed) {
     const card = document.getElementById('card-' + exId);
     if (!card) return;
-    state.collapsedCards[exId] = collapsed;
-    card.classList.toggle('collapsed', collapsed);
+    state.collapsedCards[exId] = Boolean(collapsed);
+    card.classList.toggle('collapsed', Boolean(collapsed));
+    const body = card.querySelector('.ex-card-body');
+    if (body) body.style.display = collapsed ? 'none' : '';
     const toggle = card.querySelector('.ex-card-toggle');
     if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed));
   }
@@ -4292,7 +4295,10 @@
   const collapseAllBtn = document.getElementById('collapseAllBtn');
   if (collapseAllBtn) {
     collapseAllBtn.addEventListener('click', () => {
-      Object.keys(EX_META).forEach(exId => setCardCollapsed(exId, true));
+      document.querySelectorAll('.ex-card').forEach(card => {
+        const exId = card.dataset.exId;
+        if (exId) setCardCollapsed(exId, true);
+      });
       saveState();
     });
   }
@@ -4300,7 +4306,10 @@
   const expandAllBtn = document.getElementById('expandAllBtn');
   if (expandAllBtn) {
     expandAllBtn.addEventListener('click', () => {
-      Object.keys(EX_META).forEach(exId => setCardCollapsed(exId, false));
+      document.querySelectorAll('.ex-card').forEach(card => {
+        const exId = card.dataset.exId;
+        if (exId) setCardCollapsed(exId, false);
+      });
       saveState();
     });
   }
