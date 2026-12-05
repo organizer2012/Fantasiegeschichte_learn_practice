@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.16)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.17)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1308,6 +1308,50 @@
     margin-bottom: 0;
   }
 
+
+  /* Point 1: Wörtliche Rede im Dialog & Erzählen (Lernen & Üben) */
+  .dialogue-switch-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .d-tab-btn {
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .d-tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: #ffffff;
+  }
+  .d-panel {
+    display: none;
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+  }
+  .d-panel.active {
+    display: block;
+  }
+  .ex16-card-block {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+
 </style>
 </head>
 <body>
@@ -1335,7 +1379,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.16</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.17</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1655,6 +1699,26 @@
             • <strong>Wörtliche Rede:</strong> Zeigt, <em>was genau</em> jemand sagt (z. B. <em>„Ich bin der beste Rechner der ganzen Klasse!“</em>).
           </div>
           <div class="step-item">
+            <strong>1. Dialoge zwischen Figuren (Wechselgespräche)</strong>
+            Bei einem Gespräch zwischen zwei oder mehreren Figuren (z. B. Held, Gegenspieler oder magischem Helfer) hilft ein <strong>Zeilenumbruch bei jedem Sprecherwechsel</strong>. So erkennt man sofort, wer gerade spricht – besonders, wenn Figuren abwechselnd fragen, antworten oder einander ins Wort fallen.
+          </div>
+          <div class="step-item">
+            <strong>2. Regie- &amp; Stimmungsangaben im Redebegleitsatz</strong>
+            Der Redebegleitsatz zeigt nicht nur <em>wer</em> spricht, sondern auch <em>wie</em> (Tonfall, Lautstärke, Gefühl, Bewegung): z. B. <em>flüsterte ängstlich, zischelte, donnerte, murmelte verschlafen, rief erleichtert</em>. So passt die Stimme zur Szene in deiner Fantasiegeschichte.
+          </div>
+          <div class="step-item">
+            <strong>3. Zeitform-Stimmigkeit im Erzählen (Präteritum vs. Rede)</strong>
+            In Fantasiegeschichten steht der erzählende Redebegleitsatz meist im <strong>Präteritum</strong> (1. Vergangenheit: <em>rief, fragte, antwortete, flüsterte</em>). In der wörtlichen Rede selbst darf die Figur aber auch im <strong>Präsens</strong>, <strong>Präteritum</strong> oder mit Zukunftsbezug sprechen – je nachdem, was sie gerade sagt (z. B. <em>„Ich habe den Schlüssel gefunden!“, rief Leni.</em>).
+          </div>
+          <div class="step-item">
+            <strong>4. Spannung &amp; Geheimnisse in Dialogen</strong>
+            Spannende Dialoge arbeiten mit <strong>Fragen</strong> (<em>„Wer hat das Tor geöffnet?“</em>), <strong>Warnungen</strong> (<em>„Tritt nicht auf die glühenden Steine!“</em>), <strong>Rätseln</strong> oder <strong>Zaubersprüchen</strong>. Statt langer Erklärungen treiben kurze, zugespitzte Sätze die Handlung voran.
+          </div>
+          <div class="step-item">
+            <strong>5. Sprechpausen &amp; Gedankensprünge</strong>
+            Mit <strong>Auslassungspunkten („…“)</strong> zeigst du Zögern, Nachdenken, eine Sprechpause oder ein Geheimnis, das noch nicht ganz ausgesprochen wird (z. B. <em>„Wenn wir jetzt den Kristall berühren, dann …“, flüsterte Mio.</em>).
+          </div>
+          <div class="step-item">
             <strong>Wortfeld „sagen“ (aus den Übungsblättern)</strong>
             <div class="verb-chips">
               <span class="verb-pill">jammern</span>
@@ -1807,7 +1871,7 @@
       <!-- Exercise Overview & Collapse/Filter Bar -->
       <div class="ex-overview-bar" id="exOverviewBar">
         <div class="ex-overview-top">
-          <span class="ex-status-summary" id="exOverviewStats">0 von 15 Aufgaben bearbeitet</span>
+          <span class="ex-status-summary" id="exOverviewStats">0 von 16 Aufgaben bearbeitet</span>
           <div class="ex-controls-row">
             <button type="button" class="mini-ctrl-btn" id="filterOpenBtn">🔍 Nur offene</button>
             <button type="button" class="mini-ctrl-btn" id="collapseAllBtn">▴ Alle zuklappen</button>
@@ -2434,6 +2498,30 @@
           </div>
           <div id="ex15DynamicContainer"></div>
           <div class="solution-box" id="sol-ex15"></div>
+        </div>
+      </div>
+
+
+      <!-- Task 16: Dialoge, Regie/Stimmung, Zeitform, Spannung & Sprechpausen (Punkt 1) -->
+      <div class="card ex-card state-open" data-ex-id="ex16" id="card-ex16">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 16: Dialoge, Stimmung, Zeitform, Spannung &amp; Sprechpausen</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex16">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex16">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var16Badge">Dialog-Szenario 1 · Geheimnisvolles Tor</span>
+            <button type="button" class="var-btn" id="cycleVar16Btn">🔀 Szenario variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Übe lebendige Dialoge für deine Fantasiegeschichte (Wechselgespräch, Stimmung, Präteritum-Begleitsatz, Spannung &amp; Sprechpausen):</p>
+          <div id="ex16DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex16"></div>
         </div>
       </div>
 
@@ -3527,6 +3615,19 @@
             }
           });
         }, 340);
+
+        const set16 = VAR_16_SETS[(sVar.v16 || 0) % VAR_16_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 16: Dialoge, Stimmung, Zeitform & Sprechpausen (${set16.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(set16.moodPrompt, '20px sans-serif', '#1f2937', 4, 28);
+          drawParagraph(set16.tensePrompt, '20px sans-serif', '#1f2937', 4, 28);
+          drawParagraph(set16.pausePrompt, '20px sans-serif', '#1f2937', 4, 28);
+          if (mode === 'solved') {
+            drawSolutionNote(`Lösung: 1) ${set16.moodHint} · 2) ${set16.tenseHint} · 3) ${set16.pauseExample}`);
+          } else {
+            drawWriteLines(2);
+          }
+        }, 340);
       }
 
       const totalPages = pages.length;
@@ -3595,13 +3696,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_16', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_17', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_16');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_17');
       if (!raw) {
         updateProgress();
         return;
@@ -3654,6 +3755,7 @@
       renderTask13();
       renderTask14();
       renderTask15();
+      renderTask16();
       if (data.ampel) {
         state.ampelStatus = data.ampel;
         document.querySelectorAll('.check-row').forEach(row => {
@@ -3701,13 +3803,14 @@
       item.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
     });
     state.ampelStatus = {};
-    state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 };
+    state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
     state.task11Choices = {};
     renderTask11();
     renderTask12();
     renderTask13();
     renderTask14();
     renderTask15();
+    renderTask16();
     state.collapsedCards = {};
     state.filterOpenOnly = false;
     state.evaluated = false;
@@ -3718,7 +3821,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_16');
+    localStorage.removeItem('fantasiegeschichten_v1_17');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -4356,7 +4459,7 @@
 
     const statsEl = document.getElementById('exOverviewStats');
     if (statsEl) {
-      statsEl.textContent = `${doneCount} von 15 erledigt · ${openCount} noch offen`;
+      statsEl.textContent = `${doneCount} von 16 erledigt · ${openCount} noch offen`;
     }
   }
 
@@ -4714,7 +4817,7 @@
   // =========================================================================
   // WÖRTLICHE REDE AUFGABEN 11–15 (MIT VARIATIONS-FUNKTION)
   // =========================================================================
-  state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 };
+  state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
   state.task11Choices = {};
 
   const VAR_11_SETS = [
@@ -5151,6 +5254,131 @@
   renderTask13();
   renderTask14();
   renderTask15();
+
+
+  // =========================================================================
+  // AUFGABE 16: DIALOGE, STIMMUNG, ZEITFORM, SPANNUNG & SPRECHPAUSEN (PUNKT 1)
+  // =========================================================================
+  state.speechVar.v16 = 0;
+
+  const VAR_16_SETS = [
+    {
+      badge: 'Dialog-Szenario 1 · Geheimnisvolles Tor',
+      moodPrompt: '1) Regie & Stimmung im Begleitsatz: Ergänze zu „…“, flüsterte die Waldfee ___ ein passendes Stimmungs-/Art-Wort (z. B. ängstlich / leise).',
+      moodAns: 'ängstlich|leise|vorsichtig|gespannt',
+      moodHint: 'ängstlich / leise',
+      tensePrompt: '2) Zeitform im Erzählen: Setze den Begleitsatz ins Präteritum (1. Vergangenheit): „Hörst du das Summen?“, ___ (fragen) der kleine Drache.',
+      tenseAns: 'fragte',
+      tenseHint: 'fragte',
+      pausePrompt: '3) Spannung & Sprechpause („…“): Schreibe einen spannenden Dialogsatz mit Auslassungspunkten („…“) und Redezeichen.',
+      pauseAns: '„Wenn wir jetzt den Schlüssel drehen, dann …“, flüsterte Taro.',
+      pauseExample: '„Wenn wir jetzt den Schlüssel drehen, dann …“, flüsterte Taro.'
+    },
+    {
+      badge: 'Dialog-Szenario 2 · Unterwasser-Rätsel',
+      moodPrompt: '1) Regie & Stimmung im Begleitsatz: Ergänze zu „…“, rief die Meerjungfrau ___ ein passendes Stimmungs-/Art-Wort (z. B. aufgeregt / laut).',
+      moodAns: 'aufgeregt|laut|freudig|überrascht',
+      moodHint: 'aufgeregt / laut',
+      tensePrompt: '2) Zeitform im Erzählen: Setze den Begleitsatz ins Präteritum (1. Vergangenheit): „Sieh nur den leuchtenden Kristall!“, ___ (rufen) Leni.',
+      tenseAns: 'rief',
+      tenseHint: 'rief',
+      pausePrompt: '3) Spannung & Sprechpause („…“): Schreibe einen spannenden Dialogsatz mit Frage oder Warnung und Redezeichen.',
+      pauseAns: '„Schwimm nicht zu nah heran, sonst …“, warnte der Wassergeist.',
+      pauseExample: '„Schwimm nicht zu nah heran, sonst …“, warnte der Wassergeist.'
+    }
+  ];
+
+  function renderTask16() {
+    const idx = (state.speechVar.v16 || 0) % VAR_16_SETS.length;
+    const setObj = VAR_16_SETS[idx];
+    const badge = document.getElementById('var16Badge');
+    const container = document.getElementById('ex16DynamicContainer');
+    const sol = document.getElementById('sol-ex16');
+    if (badge) badge.textContent = setObj.badge;
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = `
+      <div class="ex16-card-block">
+        <div><strong>${setObj.moodPrompt}</strong></div>
+        <textarea rows="2" class="gap-input track-progress" data-key="d16_mood" data-answer="${setObj.moodAns}" placeholder="z. B. ${setObj.moodHint}">${saved['d16_mood'] || ''}</textarea>
+      </div>
+      <div class="ex16-card-block">
+        <div><strong>${setObj.tensePrompt}</strong></div>
+        <textarea rows="2" class="gap-input track-progress" data-key="d16_tense" data-answer="${setObj.tenseAns}" placeholder="Präteritum-Verb eintragen...">${saved['d16_tense'] || ''}</textarea>
+      </div>
+      <div class="ex16-card-block" style="margin-bottom:0;">
+        <div><strong>${setObj.pausePrompt}</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="d16_pause" data-exact="${setObj.pauseAns}" placeholder="z. B. ${setObj.pauseExample}">${saved['d16_pause'] || ''}</textarea>
+      </div>
+    `;
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => {
+        updateProgress();
+        saveState();
+      });
+    });
+
+    if (sol) {
+      sol.innerHTML = `<strong>Lösung &amp; Beispiel:</strong> 1) <em>${setObj.moodHint}</em> · 2) <em>${setObj.tenseHint}</em> · 3) <em>${setObj.pauseExample}</em>`;
+    }
+  }
+
+  document.getElementById('cycleVar16Btn')?.addEventListener('click', () => {
+    state.speechVar.v16 = ((state.speechVar.v16 || 0) + 1) % VAR_16_SETS.length;
+    renderTask16();
+    saveState();
+    showToast('Aufgabe 16 variiert');
+  });
+
+  Object.assign(EX_META, {
+    ex16: {
+      total: 3,
+      tip: 'Begleitsätze stehen meist im Präteritum (fragte, rief, flüsterte); Stimmungsangaben zeigen wie gesprochen wird, und „…“ markiert Pausen/Spannung.',
+      hintEmpty: 'Tipp: Bearbeite alle drei Schritte (Stimmungsangabe, Präteritum-Verb und spannender Dialogsatz mit „…“).',
+      hintWrong: 'Prüfe die 1. Vergangenheit (Präteritum) beim Verb und die Redezeichen („…“) beim Dialogsatz.',
+      hintOk: 'Toll! Dialogstimmung, Zeitform und Spannungspause passen zusammen.'
+    }
+  });
+
+  const _prevGetExStatus16 = getExerciseStatus;
+  getExerciseStatus = function(exId) {
+    if (exId === 'ex16') {
+      const idx = (state.speechVar.v16 || 0) % VAR_16_SETS.length;
+      const setObj = VAR_16_SETS[idx];
+      const mEl = document.querySelector('[data-key="d16_mood"]');
+      const tEl = document.querySelector('[data-key="d16_tense"]');
+      const pEl = document.querySelector('[data-key="d16_pause"]');
+      let filled = 0, ok = 0;
+
+      if (mEl && mEl.value.trim()) {
+        filled++;
+        const allowed = setObj.moodAns.split('|').map(normalize);
+        if (allowed.includes(normalize(mEl.value)) || mEl.value.trim().length >= 3) ok++;
+      }
+      if (tEl && tEl.value.trim()) {
+        filled++;
+        const allowedT = setObj.tenseAns.split('|').map(normalize);
+        if (allowedT.includes(normalize(tEl.value))) ok++;
+      }
+      if (pEl && pEl.value.trim()) {
+        filled++;
+        if (normalizeQuotes(pEl.value) === normalizeQuotes(setObj.pauseAns)) ok++;
+      }
+
+      if (filled === 0) return { state: 'open', answered: 0, total: 3, correct: 0, note: '0 von 3 Teilen' };
+      if (state.evaluated) {
+        return { state: ok === 3 ? 'correct' : 'review', answered: filled, total: 3, correct: ok, note: `${ok} von 3 richtig` };
+      }
+      return { state: filled === 3 ? 'done' : 'partial', answered: filled, total: 3, correct: ok, note: `${filled} von 3 ausgefüllt` };
+    }
+    return _prevGetExStatus16(exId);
+  };
+
+  renderTask16();
 
   loadState();
 </script>
