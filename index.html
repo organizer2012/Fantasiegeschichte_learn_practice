@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.15)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.16)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1283,6 +1283,31 @@
     font-weight: 600;
   }
 
+
+  /* Cleaner PDF Download Groups in Side Drawer */
+  .pdf-group-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px;
+    margin-bottom: 10px;
+  }
+  .pdf-group-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary-dark);
+    margin: 0 0 6px 2px;
+  }
+  .pdf-group-card .drawer-nav-item {
+    margin-bottom: 6px;
+    background: var(--surface);
+  }
+  .pdf-group-card .drawer-nav-item:last-child {
+    margin-bottom: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -1310,7 +1335,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.15</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.16</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1339,31 +1364,43 @@
       </div>
 
       <div>
-        <div class="drawer-section-label">PDF-Download</div>
-        <button type="button" class="drawer-nav-item" id="pdfBlankBtn">
-          <span>📥 PDF: Arbeitsblatt (leer)</span>
-          <span>.pdf</span>
-        </button>
-        <button type="button" class="drawer-nav-item" id="pdfSolvedBtn">
-          <span>📥 PDF: Arbeitsblatt + Lösungen</span>
-          <span>.pdf</span>
-        </button>
-        <button type="button" class="drawer-nav-item" id="pdfLearnBtn">
-          <span>📥 PDF: Lernübersicht & Checkliste</span>
-          <span>.pdf</span>
-        </button>
-        <button type="button" class="drawer-nav-item" id="pdfStoryBtn">
-          <span>📥 PDF: Meine Fantasiegeschichte</span>
-          <span>.pdf</span>
-        </button>
-        <button type="button" class="drawer-nav-item" id="pdfTemplateBtn">
-          <span>📥 PDF: Schreibvorlage (leer)</span>
-          <span>.pdf</span>
-        </button>
-        <button type="button" class="drawer-nav-item" id="pdfTemplateFilledBtn">
-          <span>📥 PDF: Schreibvorlage (ausgefüllt)</span>
-          <span>.pdf</span>
-        </button>
+        <div class="drawer-section-label">PDF-Downloads (Übersicht)</div>
+
+        <div class="pdf-group-card">
+          <div class="pdf-group-label">1. Übungen &amp; Lösungen (Aufg. 1–15)</div>
+          <button type="button" class="drawer-nav-item" id="pdfBlankBtn">
+            <span>📝 Aufgabenblatt (leer)</span>
+            <span>.pdf</span>
+          </button>
+          <button type="button" class="drawer-nav-item" id="pdfSolvedBtn">
+            <span>✅ Aufgabenblatt + Lösungen</span>
+            <span>.pdf</span>
+          </button>
+        </div>
+
+        <div class="pdf-group-card">
+          <div class="pdf-group-label">2. Lernen &amp; Strategien</div>
+          <button type="button" class="drawer-nav-item" id="pdfLearnBtn">
+            <span>📖 Lernübersicht, Checkliste &amp; Rede</span>
+            <span>.pdf</span>
+          </button>
+        </div>
+
+        <div class="pdf-group-card">
+          <div class="pdf-group-label">3. Eigene Geschichte &amp; Vorlage</div>
+          <button type="button" class="drawer-nav-item" id="pdfTemplateBtn">
+            <span>📄 Schreibvorlage (leer · 4 S.)</span>
+            <span>.pdf</span>
+          </button>
+          <button type="button" class="drawer-nav-item" id="pdfTemplateFilledBtn">
+            <span>📋 Schreibvorlage (ausgefüllt)</span>
+            <span>.pdf</span>
+          </button>
+          <button type="button" class="drawer-nav-item" id="pdfStoryBtn">
+            <span>🪄 Meine fertige Geschichte</span>
+            <span>.pdf</span>
+          </button>
+        </div>
       </div>
 
       <div>
@@ -3188,6 +3225,7 @@
         ctx.fillStyle = color;
         const lines = wrapCanvasText(ctx, text, contentW - 44 - indent);
         for (const line of lines) {
+          ensureSpace(lineH + 8);
           ctx.fillText(line, marginX + 22 + indent, y);
           y += lineH;
         }
@@ -3196,6 +3234,7 @@
       function drawWriteLines(count = 3) {
         y += 6;
         for (let l = 0; l < count; l++) {
+          ensureSpace(40);
           ctx.strokeStyle = '#6b7280';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -3211,6 +3250,7 @@
         ctx.font = 'bold 20px sans-serif';
         const lines = wrapCanvasText(ctx, text, contentW - 64);
         const boxH = lines.length * 27 + 18;
+        ensureSpace(boxH + 14);
         ctx.fillStyle = '#ccfbf1';
         ctx.fillRect(marginX + 22, y - 6, contentW - 44, boxH);
         ctx.fillStyle = '#0d9488';
@@ -3248,12 +3288,14 @@
         }, 310);
 
         drawCardBlock(() => {
-          drawParagraph('3. Die wörtliche Rede & Satzzeichen', 'bold 24px sans-serif', '#5b21b6');
+          drawParagraph('3. Die wörtliche Rede, Satzzeichen & Wortfeld „sagen“', 'bold 24px sans-serif', '#5b21b6');
           y += 4;
           drawParagraph('• Vorangestellter Redebegleitsatz: Tommy sagt: „Ich will heute Klavier spielen.“', '20px sans-serif', '#1f2937', 8);
           drawParagraph('• Nachgestellter Redebegleitsatz: „Suchst du den verborgenen Schatz?“, fragt Aki. / „Ich liebe die Schatzsuche“, sagt Aki.', '20px sans-serif', '#1f2937', 8);
           drawParagraph('• Eingeschobener Redebegleitsatz [Externe Ergänzung]: „Komm schnell“, flüstert Mira, „der Drache wacht auf!“', '20px sans-serif', '#1f2937', 8);
-        }, 270);
+          drawParagraph('• Berg-Eselsbrücke: Von unten nach oben – Anfang „unten“, Ende „oben“; Satzzeichen (. ? !) vor dem oberen Anführungszeichen.', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• Wörter für „sagen“: rufen, fragen, flüstern, antworten, erklären, jammern, murmeln, prahlen, berichten, auffordern, behaupten, schimpfen.', '20px sans-serif', '#1f2937', 8);
+        }, 360);
 
         drawCardBlock(() => {
           drawParagraph('4. Bewertungsbogen & Überarbeitungs-Checkliste', 'bold 24px sans-serif', '#5b21b6');
@@ -3386,7 +3428,7 @@
           ];
           bpFields.forEach(f => {
             ensureSpace(75);
-            drawParagraph(f.label, 'bold 20px sans-serif', '#1f2937');
+            drawParagraph(f.label, 'bold 20px sans-serif', '#111827');
             if (mode === 'solved') {
               drawParagraph('Beispiel: ' + f.ex, '20px sans-serif', '#0f766e', 16, 30);
             } else {
@@ -3394,6 +3436,97 @@
             }
           });
         }, 560);
+
+        // Aufgaben 8-10 (Lektüre-Snacks)
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 8: Lektüre-Snacks – Genau lesen & Wortbedeutung', 'bold 23px sans-serif', '#111827');
+          drawParagraph('a) Welches neue Geräusch kennt Lumi noch nicht?  b) „versengtem“ im Text bedeutet: [ ] angebrannt  [ ] frisch  [ ] feucht', '20px sans-serif', '#1f2937');
+          drawParagraph('c) Woher kommt das kratzende Geräusch genau?', '20px sans-serif', '#1f2937');
+          if (mode === 'solved') {
+            drawSolutionNote('Lösung: a) Das hässliche Schaben – b) angebrannt – c) Von krallenbesetzten Pfoten, die beim Waschen der Schneckenhäuser über die Schale kratzen.');
+          } else {
+            drawWriteLines(2);
+          }
+        }, 260);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 9: Fehler im Satz berichtigen', 'bold 23px sans-serif', '#111827');
+          drawParagraph('„War das überhaupt ein Tier? Oder gar einer der ____________ (statt Waldwesen), von denen ____________ (statt Kette) ihr erzählt hatte?“', '20px sans-serif', '#1f2937');
+          drawSolutionNote('Lösung: 1. Waldtrolle (statt Waldwesen) – 2. Zottel (statt Kette)');
+        }, 180);
+
+        drawCardBlock(() => {
+          drawParagraph('Aufgabe 10: Richtig oder falsch zur Lektürestelle?', 'bold 23px sans-serif', '#111827');
+          drawParagraph('a) Lumi greift sofort eine Graugans an.   b) Das Wesen wäscht Schneckenhäuser.', '20px sans-serif', '#1f2937');
+          drawParagraph('c) Das Wesen hat einen buschigen, schwarz-weiß gestreiften Schwanz.   d) Lumi hält es für einen Dachs.', '20px sans-serif', '#1f2937');
+          drawSolutionNote('Lösung: a) falsch – b) richtig – c) richtig – d) falsch (sie denkt an Waldtrolle, von denen Zottel erzählt hat).');
+        }, 210);
+
+        // Neue Wörtliche-Rede-Aufgaben 11-15 (mit aktiver Variation)
+        const sVar = (typeof state !== 'undefined' && state.speechVar) ? state.speechVar : { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 };
+        const set11 = VAR_11_SETS[(sVar.v11 || 0) % VAR_11_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 11: Sprechblasen – Satzzeichen & Redeverb (${set11.badge})`, 'bold 23px sans-serif', '#111827');
+          set11.items.forEach(it => {
+            ensureSpace(70);
+            drawParagraph(`Sprechblase: „${it.bubble.replace(/[.!?]$/, '')} …“  [ ] .   [ ] ?   [ ] !   | Verb: ____________`, '20px sans-serif', '#1f2937', 4, 30);
+          });
+          if (mode === 'solved') {
+            drawSolutionNote('Lösung: ' + set11.items.map(it => `${it.punct} (${it.verbHint})`).join(' · '));
+          }
+        }, 320);
+
+        const set12 = VAR_12_SETS[(sVar.v12 || 0) % VAR_12_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 12: Fachbegriffe zur wörtlichen Rede (${set12.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(set12.html.replace(/<[^>]+>/g, ''), 'italic 20px sans-serif', '#374151');
+          drawParagraph('a) Wer und wie spricht? [ ] Redebegleitsatz  [ ] Wörtliche Rede   b) Was genau wird gesagt? [ ] Redebegleitsatz  [ ] Wörtliche Rede', '20px sans-serif', '#1f2937');
+          drawParagraph('c) Merksatz: In der _________________________ erfährt der Leser, was genau jemand sagt.', '20px sans-serif', '#1f2937');
+          drawSolutionNote('Lösung: a) Redebegleitsatz – b) Wörtliche Rede – c) wörtlichen Rede');
+        }, 250);
+
+        const set13 = VAR_13_SETS[(sVar.v13 || 0) % VAR_13_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 13: Satz- und Redezeichen einsetzen (${set13.badge})`, 'bold 23px sans-serif', '#111827');
+          set13.items.forEach(it => {
+            ensureSpace(75);
+            drawParagraph(it.prompt, '20px sans-serif', '#1f2937', 4, 28);
+            if (mode === 'solved') {
+              drawParagraph('-> ' + it.ans, 'bold 20px sans-serif', '#0f766e', 16, 30);
+            } else {
+              drawWriteLines(1);
+            }
+          });
+        }, 320);
+
+        const set14 = VAR_14_SETS[(sVar.v14 || 0) % VAR_14_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 14: Fehler finden & Sätze richtig aufschreiben (${set14.badge})`, 'bold 23px sans-serif', '#111827');
+          set14.items.forEach(it => {
+            ensureSpace(80);
+            drawParagraph(it.wrong, '20px sans-serif', '#1f2937', 4, 28);
+            if (mode === 'solved') {
+              drawParagraph('-> ' + it.ans + ' (' + it.note + ')', 'bold 19px sans-serif', '#0f766e', 16, 28);
+            } else {
+              drawWriteLines(1);
+            }
+          });
+        }, 340);
+
+        const set15 = VAR_15_SETS[(sVar.v15 || 0) % VAR_15_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 15: Wortfeld „sagen“ & wörtliche Rede (${set15.badge})`, 'bold 23px sans-serif', '#111827');
+          set15.items.forEach(it => {
+            ensureSpace(75);
+            const label = it.scrambled ? `Purzelwort: ${it.scrambled} -> ________________` : it.prompt;
+            drawParagraph(label, '20px sans-serif', '#1f2937', 4, 28);
+            if (mode === 'solved') {
+              drawParagraph('-> ' + it.example, 'bold 19px sans-serif', '#0f766e', 16, 28);
+            } else {
+              drawWriteLines(1);
+            }
+          });
+        }, 340);
       }
 
       const totalPages = pages.length;
@@ -3417,8 +3550,8 @@
 
       const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
       const filenames = {
-        blank: 'Fantasiegeschichten_Arbeitsblatt.pdf',
-        solved: 'Fantasiegeschichten_Loesungen.pdf',
+        blank: 'Fantasiegeschichten_Aufgaben_1_bis_15.pdf',
+        solved: 'Fantasiegeschichten_Loesungen_1_bis_15.pdf',
         learn: 'Fantasiegeschichten_Lernuebersicht.pdf'
       };
       const filename = filenames[mode] || 'Fantasiegeschichten.pdf';
@@ -3462,13 +3595,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_15', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_16', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_15');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_16');
       if (!raw) {
         updateProgress();
         return;
@@ -3585,7 +3718,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_15');
+    localStorage.removeItem('fantasiegeschichten_v1_16');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
