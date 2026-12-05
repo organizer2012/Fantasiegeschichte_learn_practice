@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.17)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.18)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1352,6 +1352,98 @@
     background: var(--surface);
   }
 
+
+  /* Learn Mode Toolbar, Collapsible Cards & "Ergänzung" Badges */
+  .learn-overview-bar {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .learn-overview-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .card.learn-card {
+    padding: 0;
+    overflow: hidden;
+  }
+  .learn-card-toggle {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 14px 15px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    color: inherit;
+    font-family: inherit;
+  }
+  .learn-card-toggle:active {
+    background: var(--surface-soft);
+  }
+  .learn-head-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .learn-head-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+  }
+  .learn-summary-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .learn-chevron {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .card.learn-card.collapsed .learn-chevron {
+    transform: rotate(-90deg);
+  }
+  .learn-card-body {
+    padding: 0 16px 16px;
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+  }
+  .card.learn-card.collapsed .learn-card-body {
+    display: none;
+  }
+  .ergaenzung-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
 </style>
 </head>
 <body>
@@ -1379,7 +1471,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.17</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.18</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1463,11 +1555,28 @@
     <!-- VIEW 1: LEARN MODE -->
     <section id="view-learn" class="view-section active">
 
-      <!-- Card 1: Bauplan für Fantasiegeschichten -->
-      <div class="card">
-        <div class="step-pill">Aufbau & Struktur</div>
-        <h2 class="card-title">Der Bauplan für Fantasiegeschichten</h2>
-        <p>Eine gute Fantasiegeschichte führt den Leser Schritt für Schritt durch eine magische Welt. Dieser Bauplan hilft dir, deine Geschichte logisch aufzubauen:</p>
+      <!-- Learn Overview & Collapse/Expand Bar -->
+      <div class="learn-overview-bar" id="learnOverviewBar">
+        <span class="learn-overview-title">📖 6 Lernblöcke · Gezielt auf- &amp; zuklappen</span>
+        <div class="ex-controls-row">
+          <button type="button" class="mini-ctrl-btn" id="collapseAllLearnBtn">▴ Alle zuklappen</button>
+          <button type="button" class="mini-ctrl-btn" id="expandAllLearnBtn">▾ Alle aufklappen</button>
+        </div>
+      </div>
+
+<div class="card learn-card" data-lc-id="lc1" id="card-lc1">
+        <button type="button" class="learn-card-toggle" aria-expanded="true">
+          <div class="learn-head-main">
+            <div class="step-pill" style="margin-bottom:4px;">Aufbau & Struktur</div>
+            <h2 class="card-title">Der Bauplan für Fantasiegeschichten</h2>
+            <div class="learn-head-meta">
+              <span class="learn-summary-note">7 Schritte · Überschrift, Ort, Held, Problem, Gegner, Ding, Aktion</span>
+            </div>
+          </div>
+          <span class="learn-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="learn-card-body">
+          <p>Eine gute Fantasiegeschichte führt den Leser Schritt für Schritt durch eine magische Welt. Dieser Bauplan hilft dir, deine Geschichte logisch aufzubauen:</p>
         <div class="four-steps">
           <div class="step-item">
             <strong>1. Start (Überschrift)</strong>
@@ -1498,13 +1607,22 @@
             Welche Aktion findet statt? Wie besiegt oder überlistet der Held seinen Gegenspieler?
           </div>
         </div>
+        </div>
       </div>
 
-      <!-- Card 2: Der rote Faden & Wortschatz -->
-      <div class="card">
-        <div class="step-pill">Der rote Faden</div>
-        <h2 class="card-title">Spannungsbogen & passende Wörter</h2>
-        <p style="font-size:0.93rem;">Wie ein roter Faden zieht sich die Handlung vom <strong>Textanfang</strong> über die <strong>spannende Stelle</strong> bis zum <strong>Textende</strong>:</p>
+<div class="card learn-card" data-lc-id="lc2" id="card-lc2">
+        <button type="button" class="learn-card-toggle" aria-expanded="true">
+          <div class="learn-head-main">
+            <div class="step-pill" style="margin-bottom:4px;">Der rote Faden<span class="ergaenzung-badge">Ergänzung</span></div>
+            <h2 class="card-title">Spannungsbogen & passende Wörter</h2>
+            <div class="learn-head-meta">
+              <span class="learn-summary-note">Textanfang -> Spannende Stelle -> Textende · Adjektive & Präteritum</span>
+            </div>
+          </div>
+          <span class="learn-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="learn-card-body">
+          <p style="font-size:0.93rem;">Wie ein roter Faden zieht sich die Handlung vom <strong>Textanfang</strong> über die <strong>spannende Stelle</strong> bis zum <strong>Textende</strong>:</p>
         <div class="arc-bar">
           <div class="arc-stage">
             <strong>1. Textanfang</strong>
@@ -1541,13 +1659,22 @@
           <span class="ext-inline-tag">Externe Ergänzung</span>
           <strong>Spannung erzeugen & Satzanfänge abwechseln:</strong> Vermeide es, jeden Satz mit <em>„Und dann …“</em> zu beginnen. Nutze spannende Satzanfänge wie <em>Plötzlich …, Auf einmal …, Vorsichtig …, Blitzschnell …</em> und beschreibe Gefühle (z. B. <em>Ihr Herz klopfte bis zum Hals</em>), damit der Leser mitfiebert!
         </div>
+        </div>
       </div>
 
-      <!-- Card 3: Ideenkiste für Fantasieerzählungen -->
-      <div class="card">
-        <div class="step-pill">Ideenkiste</div>
-        <h2 class="card-title">Ideenkiste für Fantasieerzählungen</h2>
-        <p style="margin-top:4px;font-size:0.93rem;">Hier findest du Bausteine als Inspiration für deine eigene Geschichte:</p>
+<div class="card learn-card" data-lc-id="lc3" id="card-lc3">
+        <button type="button" class="learn-card-toggle" aria-expanded="true">
+          <div class="learn-head-main">
+            <div class="step-pill" style="margin-bottom:4px;">Ideenkiste<span class="ergaenzung-badge">Ergänzung</span></div>
+            <h2 class="card-title">Ideenkiste für Fantasieerzählungen</h2>
+            <div class="learn-head-meta">
+              <span class="learn-summary-note">Figuren, Orte, Zauberhafte Dinge, Aktionen & Stimmung/Sinneswörter</span>
+            </div>
+          </div>
+          <span class="learn-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="learn-card-body">
+          <p style="margin-top:4px;font-size:0.93rem;">Hier findest du Bausteine als Inspiration für deine eigene Geschichte:</p>
 
         <div class="idea-group-title">🧙 Figuren (Helden & Gegenspieler)</div>
         <div class="needs-chips">
@@ -1622,13 +1749,22 @@
           <span class="chip teal">klopfendes Herz · Mut &amp; Staunen</span>
           <span class="chip teal">plötzlich · vorsichtig · blitzschnell</span>
         </div>
+        </div>
       </div>
 
-      <!-- Card 3b: Lektüre-Analyse & Sinnesbeschreibungen (Lektüre-Snacks: Lumi im Funklerwald) -->
-      <div class="card">
-        <div class="step-pill">Lesewerkstatt &amp; Figuren/Orte beschreiben</div>
-        <h2 class="card-title">Lektüre-Snacks: Figuren, Orte &amp; Sinneswörter</h2>
-        <p style="font-size:0.93rem;">Am Beispiel der Lektüre-Snacks (<em>Lumi im Funklerwald</em>) siehst du, wie man Orte und geheimnisvolle Wesen lebendig beschreibt – mit allen Sinnen, genauen Beobachtungen und genauen Wörtern:</p>
+<div class="card learn-card" data-lc-id="lc4" id="card-lc4">
+        <button type="button" class="learn-card-toggle" aria-expanded="true">
+          <div class="learn-head-main">
+            <div class="step-pill" style="margin-bottom:4px;">Lesewerkstatt &amp; Figuren/Orte beschreiben<span class="ergaenzung-badge">Ergänzung</span></div>
+            <h2 class="card-title">Lektüre-Snacks: Figuren, Orte &amp; Sinneswörter</h2>
+            <div class="learn-head-meta">
+              <span class="learn-summary-note">Lumi im Funklerwald · Hören, Riechen, Aussehen & Wortbedeutung</span>
+            </div>
+          </div>
+          <span class="learn-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="learn-card-body">
+          <p style="font-size:0.93rem;">Am Beispiel der Lektüre-Snacks (<em>Lumi im Funklerwald</em>) siehst du, wie man Orte und geheimnisvolle Wesen lebendig beschreibt – mit allen Sinnen, genauen Beobachtungen und genauen Wörtern:</p>
 
         <div class="four-steps">
           <div class="step-item">
@@ -1648,13 +1784,22 @@
             Wörter können in einer Geschichte eine besondere Bedeutung haben: <em>„versengtem“</em> im Text bedeutet hier <strong>angebrannt</strong> (nicht *frisch* oder *feucht*). Außerdem hilft genaues Nachlesen, Fehler in Aussagen zu entdecken (z. B. <em>Waldwesen</em> → <em>Waldtrolle</em>; <em>Kette</em> → <em>Zottel</em>).
           </div>
         </div>
+        </div>
       </div>
 
-      <!-- Card 4: Die wörtliche Rede -->
-      <div class="card">
-        <div class="step-pill">Sprachliche Gestaltung</div>
-        <h2 class="card-title">Die wörtliche Rede & Satzzeichen</h2>
-        <p style="font-size:0.93rem;">Was jemand in einer Geschichte spricht, nennt man <strong>wörtliche Rede</strong>. Vor der wörtlichen Rede stehen Anführungszeichen unten (<strong>„</strong>), danach oben (<strong>“</strong>). Ein <strong>Redebegleitsatz</strong> gibt an, wer spricht.</p>
+<div class="card learn-card" data-lc-id="lc5" id="card-lc5">
+        <button type="button" class="learn-card-toggle" aria-expanded="true">
+          <div class="learn-head-main">
+            <div class="step-pill" style="margin-bottom:4px;">Sprachliche Gestaltung<span class="ergaenzung-badge">Ergänzung</span></div>
+            <h2 class="card-title">Die wörtliche Rede & Satzzeichen</h2>
+            <div class="learn-head-meta">
+              <span class="learn-summary-note">Vorangestellt, nachgestellt, eingeschoben · Dialoge, Pausen & Wortfeld „sagen“</span>
+            </div>
+          </div>
+          <span class="learn-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="learn-card-body">
+          <p style="font-size:0.93rem;">Was jemand in einer Geschichte spricht, nennt man <strong>wörtliche Rede</strong>. Vor der wörtlichen Rede stehen Anführungszeichen unten (<strong>„</strong>), danach oben (<strong>“</strong>). Ein <strong>Redebegleitsatz</strong> gibt an, wer spricht.</p>
 
         <div class="four-steps">
           <div class="step-item">
@@ -1759,13 +1904,22 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
 
-      <!-- Card 5: Text überarbeiten & Bewertungsbogen -->
-      <div class="card">
-        <div class="step-pill">Überarbeiten & Checkliste</div>
-        <h2 class="card-title">Text überarbeiten & Bewertungsbogen</h2>
-        <p style="font-size:0.93rem;">Wenn du deine Geschichte fertig geschrieben hast, schaust du sie noch einmal genau an: <strong>Streichen</strong>, was nicht passt, und <strong>ergänzen</strong>, was fehlt.</p>
+<div class="card learn-card" data-lc-id="lc6" id="card-lc6">
+        <button type="button" class="learn-card-toggle" aria-expanded="true">
+          <div class="learn-head-main">
+            <div class="step-pill" style="margin-bottom:4px;">Überarbeiten & Checkliste</div>
+            <h2 class="card-title">Text überarbeiten & Bewertungsbogen</h2>
+            <div class="learn-head-meta">
+              <span class="learn-summary-note">Ampel-Selbsteinschätzung (Rot / Gelb / Grün) & persönliches Lernziel</span>
+            </div>
+          </div>
+          <span class="learn-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="learn-card-body">
+          <p style="font-size:0.93rem;">Wenn du deine Geschichte fertig geschrieben hast, schaust du sie noch einmal genau an: <strong>Streichen</strong>, was nicht passt, und <strong>ergänzen</strong>, was fehlt.</p>
 
         <div class="ampel-legend">
           <span><i class="dot dot-red"></i> <strong>Rot:</strong> Darauf achte ich noch</span>
@@ -1854,6 +2008,7 @@
         <div style="margin-top:12px;">
           <label for="goalInput" style="font-weight:700;font-size:0.93rem;display:block;">🎯 Für meine nächste Fantasiegeschichte nehme ich mir vor, dass ich …</label>
           <textarea id="goalInput" class="open-input" style="min-height:64px;" placeholder="Schreibe hier dein persönliches Lernziel auf..."></textarea>
+        </div>
         </div>
       </div>
 
@@ -3684,6 +3839,7 @@
       speechVar: state.speechVar,
       task11Choices: state.task11Choices,
       collapsed: state.collapsedCards,
+      collapsedLearn: state.collapsedLearnCards,
       filterOpenOnly: state.filterOpenOnly,
       goal: document.getElementById('goalInput').value
     };
@@ -3696,13 +3852,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_17', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_18', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_17');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_18');
       if (!raw) {
         updateProgress();
         return;
@@ -3766,6 +3922,9 @@
       if (data.collapsed) {
         Object.keys(data.collapsed).forEach(k => setCardCollapsed(k, Boolean(data.collapsed[k])));
       }
+      if (data.collapsedLearn) {
+        Object.keys(data.collapsedLearn).forEach(k => setLearnCardCollapsed(k, Boolean(data.collapsedLearn[k])));
+      }
       if (data.filterOpenOnly) {
         state.filterOpenOnly = true;
         const fBtn = document.getElementById('filterOpenBtn');
@@ -3812,6 +3971,8 @@
     renderTask15();
     renderTask16();
     state.collapsedCards = {};
+    state.collapsedLearnCards = {};
+    document.querySelectorAll('.learn-card').forEach(c => { c.classList.remove('collapsed'); const b = c.querySelector('.learn-card-body'); if (b) b.style.display = ''; const t = c.querySelector('.learn-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
     state.filterOpenOnly = false;
     state.evaluated = false;
     document.querySelectorAll('.ex-card').forEach(c => { c.classList.remove('collapsed', 'filtered-hidden'); const t = c.querySelector('.ex-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
@@ -3821,7 +3982,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_17');
+    localStorage.removeItem('fantasiegeschichten_v1_18');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -4078,6 +4239,8 @@
   // EXERCISE OVERVIEW: COLLAPSIBLE CARDS, STATUS DETECTION & CONTEXT HINTS
   // =========================================================================
   state.collapsedCards = {};
+    state.collapsedLearnCards = {};
+    document.querySelectorAll('.learn-card').forEach(c => { c.classList.remove('collapsed'); const b = c.querySelector('.learn-card-body'); if (b) b.style.display = ''; const t = c.querySelector('.learn-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
   state.filterOpenOnly = false;
   state.evaluated = false;
 
@@ -5379,6 +5542,50 @@
   };
 
   renderTask16();
+
+
+  // =========================================================================
+  // LEARN MODE: COLLAPSIBLE CARDS & PERSISTENCE
+  // =========================================================================
+  state.collapsedLearnCards = {};
+
+  function setLearnCardCollapsed(lcId, collapsed) {
+    const card = document.getElementById('card-' + lcId);
+    if (!card) return;
+    const isCollapsed = Boolean(collapsed);
+    state.collapsedLearnCards[lcId] = isCollapsed;
+    card.classList.toggle('collapsed', isCollapsed);
+    const body = card.querySelector('.learn-card-body');
+    if (body) body.style.display = isCollapsed ? 'none' : '';
+    const toggle = card.querySelector('.learn-card-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', String(!isCollapsed));
+  }
+
+  document.querySelectorAll('.learn-card').forEach(card => {
+    const lcId = card.dataset.lcId;
+    const toggle = card.querySelector('.learn-card-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const next = !card.classList.contains('collapsed');
+        setLearnCardCollapsed(lcId, next);
+        saveState();
+      });
+    }
+  });
+
+  document.getElementById('collapseAllLearnBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.learn-card').forEach(card => {
+      if (card.dataset.lcId) setLearnCardCollapsed(card.dataset.lcId, true);
+    });
+    saveState();
+  });
+
+  document.getElementById('expandAllLearnBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.learn-card').forEach(card => {
+      if (card.dataset.lcId) setLearnCardCollapsed(card.dataset.lcId, false);
+    });
+    saveState();
+  });
 
   loadState();
 </script>
