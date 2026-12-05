@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.21)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.22)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1518,7 +1518,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.21</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.22</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1550,7 +1550,7 @@
         <div class="drawer-section-label">PDF-Downloads (Übersicht)</div>
 
         <div class="pdf-group-card">
-          <div class="pdf-group-label">1. Übungen &amp; Lösungen (Aufg. 1–15)</div>
+          <div class="pdf-group-label">1. Übungen &amp; Lösungen (Aufg. 1–21)</div>
           <button type="button" class="drawer-nav-item" id="pdfBlankBtn">
             <span>📝 Aufgabenblatt (leer)</span>
             <span>.pdf</span>
@@ -2073,7 +2073,7 @@
       <!-- Exercise Overview & Collapse/Filter Bar -->
       <div class="ex-overview-bar" id="exOverviewBar">
         <div class="ex-overview-top">
-          <span class="ex-status-summary" id="exOverviewStats">0 von 16 Aufgaben bearbeitet</span>
+          <span class="ex-status-summary" id="exOverviewStats">0 von 21 Aufgaben bearbeitet</span>
           <div class="ex-controls-row">
             <button type="button" class="mini-ctrl-btn" id="filterOpenBtn">🔍 Nur offene</button>
             <button type="button" class="mini-ctrl-btn" id="collapseAllBtn">▴ Alle zuklappen</button>
@@ -2724,6 +2724,122 @@
           <p style="margin-top:0;font-size:0.93rem;">Übe lebendige Dialoge für deine Fantasiegeschichte (Wechselgespräch, Stimmung, Präteritum-Begleitsatz, Spannung &amp; Sprechpausen):</p>
           <div id="ex16DynamicContainer"></div>
           <div class="solution-box" id="sol-ex16"></div>
+        </div>
+      </div>
+
+
+      <!-- Task 17: Begleitsatz umstellen (Voran- <-> Nachgestellt <-> Eingeschoben) -->
+      <div class="card ex-card state-open" data-ex-id="ex17" id="card-ex17">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 17: Begleitsatz umstellen (Voran- ↔ Nachgestellt ↔ Eingeschoben) <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex17">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex17">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var17Badge">Satz-Set 1 · Geheimer Schlüssel</span>
+            <button type="button" class="var-btn" id="cycleVar17Btn">🔀 Satz variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Bringe denselben Dialogsatz in verschiedene Stellungen und passe Doppelpunkt, Komma sowie Anführungszeichen passend an:</p>
+          <div id="ex17DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex17"></div>
+        </div>
+      </div>
+
+      <!-- Task 18: „sagen“ durch treffende Verben ersetzen (Stimmungs-Match) -->
+      <div class="card ex-card state-open" data-ex-id="ex18" id="card-ex18">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 18: „sagen“ durch treffende Verben ersetzen (Stimmungs-Match) <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex18">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex18">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var18Badge">Szene 1 · Geheimer Eingang</span>
+            <button type="button" class="var-btn" id="cycleVar18Btn">🔀 Szene variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Wähle zu jeder Fantasie-Szene ein passendes Redeverb aus dem Wortfeld und begründe kurz, warum es passt:</p>
+          <div id="ex18DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex18"></div>
+        </div>
+      </div>
+
+      <!-- Task 19: Dialoge lebendiger gestalten („statt ‚und dann sagte er‘“) -->
+      <div class="card ex-card state-open" data-ex-id="ex19" id="card-ex19">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 19: Dialoge lebendiger gestalten („statt ‚und dann sagte er‘“) <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex19">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex19">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var19Badge">Dialog 1 · Zaubertrank-Küche</span>
+            <button type="button" class="var-btn" id="cycleVar19Btn">🔀 Dialog variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Ersetze das eintönige <em>„und dann sagte er/sie“</em> durch abwechslungsreiche Redeverben im Präteritum und kurze Handlungs- oder Stimmungsdetails:</p>
+          <div id="ex19DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex19"></div>
+        </div>
+      </div>
+
+      <!-- Task 20: Zwei-Figuren-Minidialog vervollständigen -->
+      <div class="card ex-card state-open" data-ex-id="ex20" id="card-ex20">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 20: Zwei-Figuren-Minidialog vervollständigen <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex20">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex20">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var20Badge">Minidialog 1 · Waldfee &amp; Waldtroll</span>
+            <button type="button" class="var-btn" id="cycleVar20Btn">🔀 Figuren variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Setze die vorgegebenen Sprechblasen und Halbsätze zu einem kurzen Wechselgespräch mit vollständigen Rede- und Satzzeichen zusammen:</p>
+          <div id="ex20DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex20"></div>
+        </div>
+      </div>
+
+      <!-- Task 21: Fehlersuche im Fantasie-Dialog -->
+      <div class="card ex-card state-open" data-ex-id="ex21" id="card-ex21">
+        <button type="button" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 21: Fehlersuche im Fantasie-Dialog <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex21">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex21">Noch nicht bearbeitet</span>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ex-card-body">
+          <div class="var-toolbar">
+            <span class="var-badge" id="var21Badge">Stolperfallen-Set 1 · Drachenhöhle</span>
+            <button type="button" class="var-btn" id="cycleVar21Btn">🔀 Stolperfallen variieren</button>
+          </div>
+          <p style="margin-top:0;font-size:0.93rem;">Korrigiere die typischen Stolperfallen (vertauschte Anführungszeichen unten/oben, Satzzeichen nach statt vor dem oberen Anführungszeichen, fehlender Doppelpunkt):</p>
+          <div id="ex21DynamicContainer"></div>
+          <div class="solution-box" id="sol-ex21"></div>
         </div>
       </div>
 
@@ -3870,6 +3986,48 @@
             drawWriteLines(2);
           }
         }, 340);
+
+        const set17 = VAR_17_SETS[(sVar.v17 || 0) % VAR_17_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 17: Begleitsatz umstellen (${set17.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(set17.given.replace(/<[^>]+>/g, ''), 'italic 20px sans-serif', '#374151', 4, 28);
+          drawParagraph(set17.afterPrompt, '20px sans-serif', '#1f2937', 4, 28);
+          if (mode === 'solved') { drawParagraph('-> ' + set17.afterAns, 'bold 19px sans-serif', '#0f766e', 16, 28); } else { drawWriteLines(1); }
+          drawParagraph(set17.midPrompt, '20px sans-serif', '#1f2937', 4, 28);
+          if (mode === 'solved') { drawParagraph('-> ' + set17.midAns, 'bold 19px sans-serif', '#0f766e', 16, 28); } else { drawWriteLines(1); }
+        }, 340);
+
+        const set18 = VAR_18_SETS[(sVar.v18 || 0) % VAR_18_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 18: „sagen“ ersetzen – Stimmungs-Match (${set18.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph('Szene: ' + set18.scene, '20px sans-serif', '#1f2937', 4, 28);
+          drawParagraph('Auswahl: ' + set18.options.map(o => '[ ] ' + o.label).join('   ') + '   | Begründung:', '20px sans-serif', '#1f2937', 4, 28);
+          if (mode === 'solved') { drawSolutionNote(`Lösung: ${set18.correctVerb} – ${set18.reasonHint}`); } else { drawWriteLines(1); }
+        }, 260);
+
+        const set19 = VAR_19_SETS[(sVar.v19 || 0) % VAR_19_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 19: Dialoge lebendiger gestalten (${set19.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph('Trockener Dialog: ' + set19.dry, 'italic 20px sans-serif', '#374151', 4, 28);
+          if (mode === 'solved') { drawSolutionNote('Beispiel: ' + set19.example); } else { drawWriteLines(2); }
+        }, 260);
+
+        const set20 = VAR_20_SETS[(sVar.v20 || 0) % VAR_20_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 20: Zwei-Figuren-Minidialog vervollständigen (${set20.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(set20.clues.replace(/<br>/g, ' | ').replace(/<[^>]+>/g, ''), '20px sans-serif', '#1f2937', 4, 28);
+          if (mode === 'solved') { drawSolutionNote(`${set20.line1Ans} / ${set20.line2Ans}`); } else { drawWriteLines(2); }
+        }, 260);
+
+        const set21 = VAR_21_SETS[(sVar.v21 || 0) % VAR_21_SETS.length];
+        drawCardBlock(() => {
+          drawParagraph(`Aufgabe 21: Fehlersuche im Fantasie-Dialog (${set21.badge})`, 'bold 23px sans-serif', '#111827');
+          set21.items.forEach(it => {
+            ensureSpace(75);
+            drawParagraph(it.wrong, '20px sans-serif', '#1f2937', 4, 28);
+            if (mode === 'solved') { drawParagraph('-> ' + it.ans + ' (' + it.note + ')', 'bold 19px sans-serif', '#0f766e', 16, 28); } else { drawWriteLines(1); }
+          });
+        }, 340);
       }
 
       const totalPages = pages.length;
@@ -3893,8 +4051,8 @@
 
       const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
       const filenames = {
-        blank: 'Fantasiegeschichten_Aufgaben_1_bis_15.pdf',
-        solved: 'Fantasiegeschichten_Loesungen_1_bis_15.pdf',
+        blank: 'Fantasiegeschichten_Aufgaben_1_bis_21.pdf',
+        solved: 'Fantasiegeschichten_Loesungen_1_bis_21.pdf',
         learn: 'Fantasiegeschichten_Lernuebersicht.pdf'
       };
       const filename = filenames[mode] || 'Fantasiegeschichten.pdf';
@@ -3925,6 +4083,7 @@
       ampel: state.ampelStatus,
       speechVar: state.speechVar,
       task11Choices: state.task11Choices,
+      task18VerbChoice: state.task18VerbChoice,
       collapsed: state.collapsedCards,
       collapsedLearn: state.collapsedLearnCards,
       filterOpenOnly: state.filterOpenOnly,
@@ -3939,13 +4098,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_21', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_22', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_21');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_22');
       if (!raw) {
         updateProgress();
         return;
@@ -3993,12 +4152,20 @@
       if (data.task11Choices) {
         state.task11Choices = data.task11Choices;
       }
+      if (data.task18VerbChoice) {
+        state.task18VerbChoice = data.task18VerbChoice;
+      }
       renderTask11();
       renderTask12();
       renderTask13();
       renderTask14();
       renderTask15();
       renderTask16();
+      renderTask17();
+      renderTask18();
+      renderTask19();
+      renderTask20();
+      renderTask21();
       if (data.ampel) {
         state.ampelStatus = data.ampel;
         document.querySelectorAll('.check-row').forEach(row => {
@@ -4051,12 +4218,18 @@
     state.ampelStatus = {};
     state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
     state.task11Choices = {};
+    state.task18VerbChoice = {};
     renderTask11();
     renderTask12();
     renderTask13();
     renderTask14();
     renderTask15();
     renderTask16();
+    renderTask17();
+    renderTask18();
+    renderTask19();
+    renderTask20();
+    renderTask21();
     state.collapsedCards = {};
     state.collapsedLearnCards = {};
     document.querySelectorAll('.learn-card').forEach(c => { c.classList.remove('collapsed'); const b = c.querySelector('.learn-card-body'); if (b) b.style.display = ''; const t = c.querySelector('.learn-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
@@ -4069,7 +4242,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_21');
+    localStorage.removeItem('fantasiegeschichten_v1_22');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -4709,7 +4882,7 @@
 
     const statsEl = document.getElementById('exOverviewStats');
     if (statsEl) {
-      statsEl.textContent = `${doneCount} von 16 erledigt · ${openCount} noch offen`;
+      statsEl.textContent = `${doneCount} von 21 erledigt · ${openCount} noch offen`;
     }
   }
 
@@ -5090,6 +5263,7 @@
   // =========================================================================
   state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
   state.task11Choices = {};
+    state.task18VerbChoice = {};
 
   const VAR_11_SETS = [
     {
@@ -5709,6 +5883,396 @@
       });
     });
   });
+
+
+  // =========================================================================
+  // AUFGABEN 17–21: VERTIEFENDE ÜBUNGSFORMEN ZUR WÖRTLICHEN REDE (VARIIERBAR)
+  // =========================================================================
+  Object.assign(state.speechVar, { v17: 0, v18: 0, v19: 0, v20: 0, v21: 0 });
+  state.task18VerbChoice = {};
+
+  const VAR_17_SETS = [
+    {
+      badge: 'Satz-Set 1 · Geheimer Schlüssel',
+      given: 'Vorangestellt: <em>Mira flüsterte: „Wir müssen den goldenen Schlüssel vor Mitternacht finden!“</em>',
+      afterPrompt: 'a) Stelle den Redebegleitsatz nach hinten (nachgestellt):',
+      afterAns: '„Wir müssen den goldenen Schlüssel vor Mitternacht finden!“, flüsterte Mira.',
+      midPrompt: 'b) Schiebe den Redebegleitsatz in die Mitte ein (eingeschoben):',
+      midAns: '„Wir müssen den goldenen Schlüssel“, flüsterte Mira, „vor Mitternacht finden!“'
+    },
+    {
+      badge: 'Satz-Set 2 · Leuchtender Kristall',
+      given: 'Nachgestellt: <em>„Darf ich den leuchtenden Kristall berühren?“, fragte Taro.</em>',
+      afterPrompt: 'a) Stelle den Redebegleitsatz nach vorne (vorangestellt):',
+      afterAns: 'Taro fragte: „Darf ich den leuchtenden Kristall berühren?“',
+      midPrompt: 'b) Schiebe den Redebegleitsatz in die Mitte ein (eingeschoben):',
+      midAns: '„Darf ich“, fragte Taro, „den leuchtenden Kristall berühren?“'
+    }
+  ];
+
+  const VAR_18_SETS = [
+    {
+      badge: 'Szene 1 · Geheimer Eingang',
+      scene: 'Hinter einem dichten Moosvorhang entdecken Leni und Kian plötzlich eine verborgene Steintür. Ein kalter Luftzug weht heraus.',
+      options: [
+        { val: 'flüsterte', label: 'flüsterte' },
+        { val: 'jubelte', label: 'jubelte' },
+        { val: 'prahlt', label: 'prahlt' }
+      ],
+      correctVerb: 'flüsterte',
+      reasonHint: 'Weil der Ort geheimnisvoll und unheimlich ist und sie niemanden wecken wollen.'
+    },
+    {
+      badge: 'Szene 2 · Streit um einen Zaubergegenstand',
+      scene: 'Der riesige Waldtroll reißt den glitzernden Zauberstab an sich und will ihn nicht mehr hergeben.',
+      options: [
+        { val: 'murmelte', label: 'murmelte' },
+        { val: 'brüllte', label: 'brüllte' },
+        { val: 'scherzte', label: 'scherzte' }
+      ],
+      correctVerb: 'brüllte',
+      reasonHint: 'Weil der Waldtroll wütend ist und sich lautstark im Streit durchsetzen möchte.'
+    }
+  ];
+
+  const VAR_19_SETS = [
+    {
+      badge: 'Dialog 1 · Zaubertrank-Küche',
+      dry: '„Der Trank kocht über“, sagte Mia. „Ich hole schnell Wasser“, sagte Leo. „Beeil dich“, sagte Mia.',
+      example: '„Der Trank kocht über!“, kreischte Mia erschrocken. „Ich hole schnell Wasser“, rief Leo und rannte zum Brunnen. „Beeil dich!“, drängelte Mia.'
+    },
+    {
+      badge: 'Dialog 2 · Brücke über den Nebelfluss',
+      dry: '„Die Brücke wackelt“, sagte Tom. „Gehen wir ganz langsam“, sagte Ida. „Pass auf den Stein auf“, sagte Tom.',
+      example: '„Die Brücke wackelt!“, stöhnte Tom und hielt sich am Seil fest. „Gehen wir ganz langsam“, flüsterte Ida vorsichtig. „Pass auf den glatten Stein auf!“, warnte Tom.'
+    }
+  ];
+
+  const VAR_20_SETS = [
+    {
+      badge: 'Minidialog 1 · Waldfee & Waldtroll',
+      clues: 'Sprechblase 1 (Waldfee, fragend): <em>Wo hast du den Kristall versteckt</em><br>Sprechblase 2 (Waldtroll, brummend): <em>Den gebe ich nur frei, wenn du mein Rätsel löst</em>',
+      line1Ans: '„Wo hast du den Kristall versteckt?“, fragte die Waldfee.',
+      line2Ans: 'Der Waldtroll brummte: „Den gebe ich nur frei, wenn du mein Rätsel löst!“'
+    },
+    {
+      badge: 'Minidialog 2 · Meerjungfrau & Wassergeist',
+      clues: 'Sprechblase 1 (Meerjungfrau, aufgeregt): <em>Schau mal, die Schatztruhe leuchtet</em><br>Sprechblase 2 (Wassergeist, warnend): <em>Öffne sie noch nicht</em>',
+      line1Ans: '„Schau mal, die Schatztruhe leuchtet!“, rief die Meerjungfrau aufgeregt.',
+      line2Ans: 'Der Wassergeist warnte: „Öffne sie noch nicht!“'
+    }
+  ];
+
+  const VAR_21_SETS = [
+    {
+      badge: 'Stolperfallen-Set 1 · Drachenhöhle',
+      items: [
+        { key: 'f21_1', wrong: '1) Leni flüsterte “Hier drin ist es stockdunkel.”', ans: 'Leni flüsterte: „Hier drin ist es stockdunkel.“', note: 'Doppelpunkt nach Begleitsatz + Anführungszeichen unten („) am Anfang und oben (“) am Ende.' },
+        { key: 'f21_2', wrong: '2) „Schläft der Drache noch“?, fragte Ben leise.', ans: '„Schläft der Drache noch?“, fragte Ben leise.', note: 'Das Fragezeichen (?) steht vor dem oberen Anführungszeichen (“), das Komma danach.' },
+        { key: 'f21_3', wrong: '3) Der Drache brüllte: „Wer stört meinen Schlaf“!', ans: 'Der Drache brüllte: „Wer stört meinen Schlaf!“', note: 'Das Ausrufezeichen (!) gehört vor das obere Anführungszeichen (“).' }
+      ]
+    },
+    {
+      badge: 'Stolperfallen-Set 2 · Zauberwald',
+      items: [
+        { key: 'f21_1', wrong: '1) Der Zauberer rief „Halt, bleib sofort stehen!“', ans: 'Der Zauberer rief: „Halt, bleib sofort stehen!“', note: 'Nach dem vorangestellten Redebegleitsatz fehlt der Doppelpunkt (:).' },
+        { key: 'f21_2', wrong: '2) “Ich habe keine Angst vor dir!”, antwortete die Ritterin.', ans: '„Ich habe keine Angst vor dir!“, antwortete die Ritterin.', note: 'Am Anfang der wörtlichen Rede stehen Anführungszeichen unten („).' },
+        { key: 'f21_3', wrong: '3) „Kennst du den geheimen Weg“, erkundigte sich Finn?', ans: '„Kennst du den geheimen Weg?“, erkundigte sich Finn.', note: 'Das Fragezeichen (?) gehört in die wörtliche Rede vor „, der Punkt ans Satzende.' }
+      ]
+    }
+  ];
+
+  function renderTask17() {
+    const idx = (state.speechVar.v17 || 0) % VAR_17_SETS.length;
+    const setObj = VAR_17_SETS[idx];
+    document.getElementById('var17Badge').textContent = setObj.badge;
+    const container = document.getElementById('ex17DynamicContainer');
+    const sol = document.getElementById('sol-ex17');
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = `
+      <div class="scenario-box">${setObj.given}</div>
+      <div class="sub-question">
+        <div><strong>${setObj.afterPrompt}</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="u17_after" data-exact="${setObj.afterAns}" placeholder="Umgeformten Satz aufschreiben...">${saved['u17_after'] || ''}</textarea>
+      </div>
+      <div class="sub-question">
+        <div><strong>${setObj.midPrompt}</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="u17_mid" data-exact="${setObj.midAns}" placeholder="Eingeschobenen Satz aufschreiben...">${saved['u17_mid'] || ''}</textarea>
+      </div>
+    `;
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => { updateProgress(); saveState(); });
+    });
+
+    if (sol) {
+      sol.innerHTML = `<strong>Lösung:</strong><br>• a) <em>${setObj.afterAns}</em><br>• b) <em>${setObj.midAns}</em>`;
+    }
+  }
+
+  function renderTask18() {
+    const idx = (state.speechVar.v18 || 0) % VAR_18_SETS.length;
+    const setObj = VAR_18_SETS[idx];
+    document.getElementById('var18Badge').textContent = setObj.badge;
+    const container = document.getElementById('ex18DynamicContainer');
+    const sol = document.getElementById('sol-ex18');
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+    const chosenVerb = state.task18VerbChoice[idx] || '';
+
+    container.innerHTML = `
+      <div class="scenario-box"><strong>Szene:</strong> ${setObj.scene}</div>
+      <div class="sub-question">
+        <div><strong>a) Welches Redeverb passt hier am besten statt „sagte“?</strong></div>
+        <div class="seg-group three" style="margin-top:8px;">
+          ${setObj.options.map(opt => `<button type="button" class="seg-btn t18-vbtn ${chosenVerb === opt.val ? 'active' : ''}" data-vval="${opt.val}">${opt.label}</button>`).join('')}
+        </div>
+      </div>
+      <div class="sub-question">
+        <div><strong>b) Begründe kurz, warum dieses Verb zur Stimmung der Szene passt:</strong></div>
+        <textarea rows="2" class="open-input track-progress" data-key="m18_reason" placeholder="Weil ...">${saved['m18_reason'] || ''}</textarea>
+      </div>
+    `;
+
+    container.querySelectorAll('.t18-vbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.task18VerbChoice[idx] = btn.dataset.vval;
+        container.querySelectorAll('.t18-vbtn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateProgress();
+        saveState();
+      });
+    });
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => { updateProgress(); saveState(); });
+    });
+
+    if (sol) {
+      sol.innerHTML = `<strong>Lösung:</strong> Passendes Verb: <strong>${setObj.correctVerb}</strong>. <em>Begründung:</em> ${setObj.reasonHint}`;
+    }
+  }
+
+  function renderTask19() {
+    const idx = (state.speechVar.v19 || 0) % VAR_19_SETS.length;
+    const setObj = VAR_19_SETS[idx];
+    document.getElementById('var19Badge').textContent = setObj.badge;
+    const container = document.getElementById('ex19DynamicContainer');
+    const sol = document.getElementById('sol-ex19');
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = `
+      <div class="scenario-box"><strong>Trockener Dialog:</strong><br><em>${setObj.dry}</em></div>
+      <textarea class="open-input track-progress" data-key="d19_rewrite" style="min-height:95px;" placeholder="Schreibe den Dialog mit treffenden Redeverben und Handlungs-/Stimmungsdetails um...">${saved['d19_rewrite'] || ''}</textarea>
+    `;
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => { updateProgress(); saveState(); });
+    });
+
+    if (sol) {
+      sol.innerHTML = `<strong>Beispiel für einen lebendigen Dialog:</strong><br><em>${setObj.example}</em>`;
+    }
+  }
+
+  function renderTask20() {
+    const idx = (state.speechVar.v20 || 0) % VAR_20_SETS.length;
+    const setObj = VAR_20_SETS[idx];
+    document.getElementById('var20Badge').textContent = setObj.badge;
+    const container = document.getElementById('ex20DynamicContainer');
+    const sol = document.getElementById('sol-ex20');
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = `
+      <div class="scenario-box">${setObj.clues}</div>
+      <div class="sub-question">
+        <div><strong>1. Sprecherwechsel (mit nachgestelltem Begleitsatz):</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="md20_1" data-exact="${setObj.line1Ans}" placeholder="Ersten Dialogsatz mit Redezeichen schreiben...">${saved['md20_1'] || ''}</textarea>
+      </div>
+      <div class="sub-question">
+        <div><strong>2. Sprecherwechsel (mit vorangestelltem Begleitsatz):</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="md20_2" data-exact="${setObj.line2Ans}" placeholder="Zweiten Dialogsatz mit Redezeichen schreiben...">${saved['md20_2'] || ''}</textarea>
+      </div>
+    `;
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => { updateProgress(); saveState(); });
+    });
+
+    if (sol) {
+      sol.innerHTML = `<strong>Musterdialog:</strong><br>${setObj.line1Ans}<br>${setObj.line2Ans}`;
+    }
+  }
+
+  function renderTask21() {
+    const idx = (state.speechVar.v21 || 0) % VAR_21_SETS.length;
+    const setObj = VAR_21_SETS[idx];
+    document.getElementById('var21Badge').textContent = setObj.badge;
+    const container = document.getElementById('ex21DynamicContainer');
+    const sol = document.getElementById('sol-ex21');
+    if (!container) return;
+
+    const saved = {};
+    container.querySelectorAll('textarea').forEach(ta => { saved[ta.dataset.key] = ta.value; });
+
+    container.innerHTML = setObj.items.map(it => `
+      <div class="sub-question">
+        <div><strong>${it.wrong}</strong></div>
+        <textarea rows="2" class="speech-input track-progress" data-key="${it.key}" data-exact="${it.ans}" placeholder="Korrigierten Satz aufschreiben...">${saved[it.key] || ''}</textarea>
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.track-progress').forEach(el => {
+      el.addEventListener('input', () => { updateProgress(); saveState(); });
+    });
+
+    if (sol) {
+      sol.innerHTML = '<strong>Lösung &amp; Erklärung:</strong><br>' + setObj.items.map(it => `• <em>${it.ans}</em> (${it.note})`).join('<br>');
+    }
+  }
+
+  document.getElementById('cycleVar17Btn')?.addEventListener('click', () => {
+    state.speechVar.v17 = ((state.speechVar.v17 || 0) + 1) % VAR_17_SETS.length;
+    renderTask17(); saveState(); showToast('Aufgabe 17 variiert');
+  });
+  document.getElementById('cycleVar18Btn')?.addEventListener('click', () => {
+    state.speechVar.v18 = ((state.speechVar.v18 || 0) + 1) % VAR_18_SETS.length;
+    renderTask18(); saveState(); showToast('Aufgabe 18 variiert');
+  });
+  document.getElementById('cycleVar19Btn')?.addEventListener('click', () => {
+    state.speechVar.v19 = ((state.speechVar.v19 || 0) + 1) % VAR_19_SETS.length;
+    renderTask19(); saveState(); showToast('Aufgabe 19 variiert');
+  });
+  document.getElementById('cycleVar20Btn')?.addEventListener('click', () => {
+    state.speechVar.v20 = ((state.speechVar.v20 || 0) + 1) % VAR_20_SETS.length;
+    renderTask20(); saveState(); showToast('Aufgabe 20 variiert');
+  });
+  document.getElementById('cycleVar21Btn')?.addEventListener('click', () => {
+    state.speechVar.v21 = ((state.speechVar.v21 || 0) + 1) % VAR_21_SETS.length;
+    renderTask21(); saveState(); showToast('Aufgabe 21 variiert');
+  });
+
+  Object.assign(EX_META, {
+    ex17: {
+      total: 2,
+      tip: 'Nachgestellt: „…“, Begleitsatz + Punkt. Eingeschoben: „…“, Begleitsatz, „…“ (zwei Kommas!).',
+      hintEmpty: 'Tipp: Schreibe denselben Dialogsatz einmal mit nachgestelltem und einmal mit eingeschobenem Redebegleitsatz.',
+      hintWrong: 'Prüfe die Kommas rund um den eingeschobenen Begleitsatz und die Anführungszeichen unten/oben.',
+      hintOk: 'Super! Alle drei Begleitsatz-Stellungen sitzen.'
+    },
+    ex18: {
+      total: 2,
+      tip: 'Achte auf die Stimmung der Szene: Geheimnisvoll/leise -> flüsterte; Wut/Streit -> brüllte.',
+      hintEmpty: 'Tipp: Wähle ein passendes Verb per Button und begründe kurz deine Wahl.',
+      hintWrong: 'Schau noch einmal auf die Stimmung in der Szene (leise/geheimnisvoll vs. laut/wütend).',
+      hintOk: 'Klasse! Verb und Begründung passen zur Stimmung der Szene.'
+    },
+    ex19: {
+      total: 1,
+      tip: 'Ersetze jedes „sagte“ durch ein treffendes Verb (kreischte, rief, drängelte, stöhnte, warnte) und ergänze eine kurze Bewegung oder Stimmung.',
+      hintEmpty: 'Tipp: Formuliere den trockenen Dialog mit abwechslungsreichen Redeverben im Präteritum um.',
+      hintWrong: 'Prüfe, ob „sagte“ vollständig ersetzt wurde und alle Redezeichen („…“) gesetzt sind.',
+      hintOk: 'Deine lebendige Dialogfassung ist eingetragen – vergleiche mit dem Beispiel!'
+    },
+    ex20: {
+      total: 2,
+      tip: 'Achte beim Sprecherwechsel auf Doppelpunkt, Anführungszeichen unten/oben und das passende Satzzeichen (? / ! / .).',
+      hintEmpty: 'Tipp: Schreibe beide Dialogsätze vollständig mit Redebegleitsatz und Redezeichen auf.',
+      hintWrong: 'Prüfe Doppelpunkt nach vorangestelltem Begleitsatz und Komma nach nachgestelltem Begleitsatz.',
+      hintOk: 'Toll! Dein Zwei-Figuren-Minidialog ist vollständig und richtig gezeichnet.'
+    },
+    ex21: {
+      total: 3,
+      tip: 'Merke: Vorangestellt -> Doppelpunkt + „…“. Satzzeichen (? / ! / .) stehen immer VOR dem oberen Anführungszeichen (“).',
+      hintEmpty: 'Tipp: Lies jeden Satz genau und berichtige die vertauschten oder verschobenen Zeichen.',
+      hintWrong: 'Schau besonders darauf, ob das ? oder ! vor statt hinter dem oberen Anführungszeichen (“) steht.',
+      hintOk: 'Alle Stolperfallen im Fantasie-Dialog erfolgreich korrigiert!'
+    }
+  });
+
+  const _prevGetExStatus21 = getExerciseStatus;
+  getExerciseStatus = function(exId) {
+    if (exId === 'ex17') {
+      const idx = (state.speechVar.v17 || 0) % VAR_17_SETS.length;
+      const setObj = VAR_17_SETS[idx];
+      const aEl = document.querySelector('[data-key="u17_after"]');
+      const mEl = document.querySelector('[data-key="u17_mid"]');
+      let filled = 0, ok = 0;
+      if (aEl && aEl.value.trim()) { filled++; if (normalizeQuotes(aEl.value) === normalizeQuotes(setObj.afterAns)) ok++; }
+      if (mEl && mEl.value.trim()) { filled++; if (normalizeQuotes(mEl.value) === normalizeQuotes(setObj.midAns)) ok++; }
+      if (filled === 0) return { state: 'open', answered: 0, total: 2, correct: 0, note: '0 von 2 Umstellungen' };
+      if (state.evaluated) return { state: ok === 2 ? 'correct' : 'review', answered: filled, total: 2, correct: ok, note: `${ok} von 2 richtig` };
+      return { state: filled === 2 ? 'done' : 'partial', answered: filled, total: 2, correct: ok, note: `${filled} von 2 ausgefüllt` };
+    }
+
+    if (exId === 'ex18') {
+      const idx = (state.speechVar.v18 || 0) % VAR_18_SETS.length;
+      const setObj = VAR_18_SETS[idx];
+      const chosen = state.task18VerbChoice[idx] || '';
+      const rEl = document.querySelector('[data-key="m18_reason"]');
+      let filled = 0, ok = 0;
+      if (chosen) { filled++; if (chosen === setObj.correctVerb) ok++; }
+      if (rEl && rEl.value.trim()) { filled++; if (rEl.value.trim().length >= 8) ok++; }
+      if (filled === 0) return { state: 'open', answered: 0, total: 2, correct: 0, note: '0 von 2 Teilen' };
+      if (state.evaluated) return { state: ok === 2 ? 'correct' : 'review', answered: filled, total: 2, correct: ok, note: `${ok} von 2 richtig` };
+      return { state: filled === 2 ? 'done' : 'partial', answered: filled, total: 2, correct: ok, note: `${filled} von 2 bearbeitet` };
+    }
+
+    if (exId === 'ex19') {
+      const el = document.querySelector('[data-key="d19_rewrite"]');
+      const len = el ? el.value.trim().length : 0;
+      if (len === 0) return { state: 'open', answered: 0, total: 1, correct: 0, note: 'Noch kein Dialog' };
+      if (len < 25) return { state: 'partial', answered: 1, total: 1, correct: 0, note: 'Begonnen (noch kurz)' };
+      return { state: 'done', answered: 1, total: 1, correct: 1, note: 'Dialog überarbeitet' };
+    }
+
+    if (exId === 'ex20') {
+      const idx = (state.speechVar.v20 || 0) % VAR_20_SETS.length;
+      const setObj = VAR_20_SETS[idx];
+      const l1 = document.querySelector('[data-key="md20_1"]');
+      const l2 = document.querySelector('[data-key="md20_2"]');
+      let filled = 0, ok = 0;
+      if (l1 && l1.value.trim()) { filled++; if (normalizeQuotes(l1.value) === normalizeQuotes(setObj.line1Ans)) ok++; }
+      if (l2 && l2.value.trim()) { filled++; if (normalizeQuotes(l2.value) === normalizeQuotes(setObj.line2Ans)) ok++; }
+      if (filled === 0) return { state: 'open', answered: 0, total: 2, correct: 0, note: '0 von 2 Dialogsätzen' };
+      if (state.evaluated) return { state: ok === 2 ? 'correct' : 'review', answered: filled, total: 2, correct: ok, note: `${ok} von 2 richtig` };
+      return { state: filled === 2 ? 'done' : 'partial', answered: filled, total: 2, correct: ok, note: `${filled} von 2 ausgefüllt` };
+    }
+
+    if (exId === 'ex21') {
+      const idx = (state.speechVar.v21 || 0) % VAR_21_SETS.length;
+      const items = VAR_21_SETS[idx].items;
+      let filled = 0, ok = 0;
+      items.forEach(it => {
+        const ta = document.querySelector(`[data-key="${it.key}"]`);
+        const val = normalizeQuotes(ta ? ta.value : '');
+        if (val) { filled++; if (val === normalizeQuotes(it.ans)) ok++; }
+      });
+      if (filled === 0) return { state: 'open', answered: 0, total: items.length, correct: 0, note: `0 von ${items.length} Sätzen` };
+      if (state.evaluated) return { state: ok === items.length ? 'correct' : 'review', answered: filled, total: items.length, correct: ok, note: `${ok} von ${items.length} richtig` };
+      return { state: filled === items.length ? 'done' : 'partial', answered: filled, total: items.length, correct: ok, note: `${filled} von ${items.length} bearbeitet` };
+    }
+
+    return _prevGetExStatus21(exId);
+  };
+
+  renderTask17();
+  renderTask18();
+  renderTask19();
+  renderTask20();
+  renderTask21();
 
   loadState();
 </script>
