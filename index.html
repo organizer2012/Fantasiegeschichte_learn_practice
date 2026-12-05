@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.18)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.19)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1444,6 +1444,53 @@
     vertical-align: middle;
   }
 
+
+  /* External Source Categories & Quick Filter in Resources View */
+  .res-cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0 14px;
+  }
+  .res-cat-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .res-cat-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: #ffffff;
+  }
+  .res-group-block {
+    margin-bottom: 16px;
+  }
+  .res-group-block.hidden-cat {
+    display: none;
+  }
+  .res-group-heading {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .res-meta-tag {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
 </style>
 </head>
 <body>
@@ -1471,7 +1518,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.18</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.19</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -2685,24 +2732,64 @@
     <!-- VIEW 3: EXTERNAL RESOURCES -->
     <section id="view-resources" class="view-section">
       <div class="card">
-        <div class="ext-banner">Externe Quellen & Ergänzungen</div>
-        <h2 class="card-title">Weiterführende Lern- & Übungsangebote</h2>
-        <p style="font-size:0.93rem;">Diese externen Angebote ergänzen deine Unterrichtsmaterialien mit interaktiven Übungen zu wörtlicher Rede, Präteritum und Aufsatzplanung:</p>
+        <div class="ext-banner">Externe Quellen &amp; Ergänzungen · Wörtliche Rede</div>
+        <h2 class="card-title">Lern- &amp; Übungsquellen zur wörtlichen Rede</h2>
+        <p style="font-size:0.93rem;">Gezielte externe Angebote für den Grundschulalltag – sortiert nach Lernzweck (wörtliche Rede, Dialoge &amp; Spannung sowie Wörterbuch/Verben):</p>
 
-        <a class="ext-link-card" href="https://www.grundschulkoenig.de/deutsch/4-klasse/schreibplan/" target="_blank" rel="noopener">
-          <strong>Grundschulkönig – Fantasiegeschichten schreiben (4. Klasse)</strong>
-          <span>Kostenlose Arbeitsblätter, Reizwortgeschichten und Tipps für spannende Satzanfänge und Höhepunkte.</span>
-        </a>
+        <div class="res-cat-tabs" role="tablist" aria-label="Quellenkategorien filtern">
+          <button type="button" class="res-cat-btn active" data-res-cat="all">Alle (3 Kategorien)</button>
+          <button type="button" class="res-cat-btn" data-res-cat="grammatik">✏️ Schreib- &amp; Grammatikportale</button>
+          <button type="button" class="res-cat-btn" data-res-cat="werkstatt">🪄 Schreibwerkstätten &amp; Dialoge</button>
+          <button type="button" class="res-cat-btn" data-res-cat="woerterbuch">📚 Wörterbücher &amp; Konjugation</button>
+        </div>
 
-        <a class="ext-link-card" href="https://www.schlaukopf.de/grundschule/klasse4/deutsch/" target="_blank" rel="noopener">
-          <strong>Schlaukopf – Interaktive Deutsch-Übungen (Wörtliche Rede & Präteritum)</strong>
-          <span>Online-Quizze zum Üben der 1. Vergangenheit (Präteritum) und der Zeichensetzung bei der wörtlichen Rede.</span>
-        </a>
+        <!-- Kategorie 1: Didaktische Schreib- und Grammatikportale für die Grundschule -->
+        <div class="res-group-block" data-res-group="grammatik">
+          <h3 class="res-group-heading">1. Didaktische Schreib- und Grammatikportale für die Grundschule</h3>
+          <p style="margin:0 0 8px;font-size:0.87rem;color:var(--text-muted);">Übungen zu wörtlicher Rede, Redebegleitsätzen, Satzzeichen und Wortfeldern für „sagen“.</p>
 
-        <a class="ext-link-card" href="https://www.planet-schule.de" target="_blank" rel="noopener">
-          <strong>Planet Schule (WDR / SWR) – Geschichten erzählen & überarbeiten</strong>
-          <span>Anschauliche Lernfilme und Schreibwerkstatt-Impulse zum Aufbau spannender Erzählungen.</span>
-        </a>
+          <a class="ext-link-card" href="https://www.grundschulkoenig.de/deutsch/4-klasse/schreibplan/" target="_blank" rel="noopener">
+            <strong>Grundschulkönig – Schreibplan &amp; Aufsatzaufbau (4. Klasse)</strong>
+            <span>Strukturhilfen für Einleitung, Hauptteil mit Höhepunkt und Schluss sowie Tipps für lebendiges Erzählen.</span>
+            <span class="res-meta-tag">Fokus: Aufbau, Spannung &amp; Erzählen</span>
+          </a>
+
+          <a class="ext-link-card" href="https://www.schlaukopf.de/grundschule/klasse4/deutsch/" target="_blank" rel="noopener">
+            <strong>Schlaukopf – Interaktive Übungen (Wörtliche Rede, Satzzeichen &amp; Zeitformen)</strong>
+            <span>Aufgabenformate zum Einsetzen von Redezeichen, Redebegleitsätzen und Verben in der 1. Vergangenheit (Präteritum).</span>
+            <span class="res-meta-tag">Fokus: Wörtliche Rede &amp; Präteritum</span>
+          </a>
+        </div>
+
+        <!-- Kategorie 2: Schreibwerkstätten & Erzähl-Impulse -->
+        <div class="res-group-block" data-res-group="werkstatt">
+          <h3 class="res-group-heading">2. Schreibwerkstätten &amp; Erzähl-Impulse</h3>
+          <p style="margin:0 0 8px;font-size:0.87rem;color:var(--text-muted);">Anregungen für lebendige Dialoge, Figurenrede, Sprechpausen und Spannungsaufbau in Fantasiegeschichten.</p>
+
+          <a class="ext-link-card" href="https://www.planet-schule.de" target="_blank" rel="noopener">
+            <strong>Planet Schule (WDR / SWR) – Geschichten erzählen, Dialoge &amp; Überarbeiten</strong>
+            <span>Medien- und Schreibwerkstatt-Impulse, wie Figuren lebendig sprechen, Spannungsbögen entstehen und Texte überarbeitet werden.</span>
+            <span class="res-meta-tag">Fokus: Figurenrede, Dialoge &amp; Spannung</span>
+          </a>
+        </div>
+
+        <!-- Kategorie 3: Wörterbücher / Wortfeld- und Konjugationshilfen -->
+        <div class="res-group-block" data-res-group="woerterbuch">
+          <h3 class="res-group-heading">3. Wörterbücher / Wortfeld- und Konjugationshilfen</h3>
+          <p style="margin:0 0 8px;font-size:0.87rem;color:var(--text-muted);">Nachschlagehilfen für Redeverben („sagen“), Grundformen (Infinitiv), Präteritum-Formen und Rechtschreibung.</p>
+
+          <a class="ext-link-card" href="https://www.duden.de" target="_blank" rel="noopener">
+            <strong>Duden Online – Rechtschreibung, Wortbedeutung &amp; Verbformen</strong>
+            <span>Nachschlagen von Grundformen, Präteritum- und Konjugationsformen sowie passenden Verben aus dem Wortfeld „sagen“.</span>
+            <span class="res-meta-tag">Fokus: Redeverben, Grundformen &amp; Rechtschreibung</span>
+          </a>
+
+          <a class="ext-link-card" href="https://www.dwds.de" target="_blank" rel="noopener">
+            <strong>DWDS – Digitales Wörterbuch der deutschen Sprache</strong>
+            <span>Übersichtliche Formen- und Bedeutungsübersichten für starke/unregelmäßige Verben und präzise Wortwahl.</span>
+            <span class="res-meta-tag">Fokus: Konjugation &amp; Präteritum-Stammformen</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -3852,13 +3939,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_18', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_19', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_18');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_19');
       if (!raw) {
         updateProgress();
         return;
@@ -3982,7 +4069,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_18');
+    localStorage.removeItem('fantasiegeschichten_v1_19');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -5585,6 +5672,21 @@
       if (card.dataset.lcId) setLearnCardCollapsed(card.dataset.lcId, false);
     });
     saveState();
+  });
+
+
+  // =========================================================================
+  // EXTERNAL RESOURCES: CATEGORY FILTER TABS
+  // =========================================================================
+  document.querySelectorAll('.res-cat-btn[data-res-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.resCat;
+      document.querySelectorAll('.res-cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.res-group-block[data-res-group]').forEach(grp => {
+        const show = cat === 'all' || grp.dataset.resGroup === cat;
+        grp.classList.toggle('hidden-cat', !show);
+      });
+    });
   });
 
   loadState();
