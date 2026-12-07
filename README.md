@@ -5,7 +5,7 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 ## Funktionen
 
 - Lernübersichten zu Geschichtenaufbau, Spannungsbogen, Wortschatz, wörtlicher Rede und Textüberarbeitung
-- Interaktive Übungen mit Lösungen und Fortschrittsanzeige
+- Interaktive Übungen mit Lösungen und Fortschrittsanzeige, darunter Begleitsatzstellungen, passende Redeverben, lebendigere Dialoge, Zwei-Figuren-Minidialoge und Fehlersuche
 - Bauplan und Schreibbereich für eine eigene Fantasiegeschichte mit Vorschau
 - Schreibvorlage zum strukturierten Verfassen einer Geschichte
 - PDF-Downloads für Arbeitsblätter, Lernübersicht, Geschichte und Schreibvorlagen

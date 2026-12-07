@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.22 — Neue Übungen zur wörtlichen Rede
+
+- Die Übungsübersicht umfasst jetzt 21 Aufgaben. Neu sind Übungen zum Umstellen von Begleitsätzen, zum passenden Einsatz von Redeverben, zum lebendigeren Gestalten von Dialogen, zum Vervollständigen von Zwei-Figuren-Minidialogen und zur Fehlersuche.
+- Die PDF-Downloads für Aufgaben und Lösungen enthalten jetzt Aufgaben 1 bis 21.
+
 ## v1.13 — Drei Schreibseiten im PDF
 
 - Die Schreibvorlagen-PDFs enthalten jetzt drei Schreibseiten; der Hinweis zum Freilassen von Zeilen steht gut sichtbar oberhalb der Schreiblinien.
