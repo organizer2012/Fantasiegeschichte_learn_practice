@@ -1,5 +1,42 @@
 # Changelog
 
+## v1.22 — Fünf neue Dialogübungen
+
+- Fünf zusätzliche Übungen erweitern das Angebot auf 21 Aufgaben. Sie behandeln Redebegleitsätze, passende Verben statt „sagen“, lebendige Dialoge, Minidialoge und typische Fehler bei der wörtlichen Rede.
+- Die PDF-Übersicht umfasst nun alle 21 Übungen.
+
+## v1.21 — Mehr Platz in der Schreibvorlage
+
+- Die PDF-Schreibvorlage bietet besser lesbare Schreibbereiche mit mehr Abstand zwischen den Zeilen und den einzelnen Bauplanpunkten.
+
+## v1.20 — Verbesserte Schreibvorlagen-PDF
+
+- Die ausgefüllte Schreibvorlage passt ihre Schreibzeilen an die Länge der eingetragenen Antworten an.
+
+## v1.19 — Lernangebote zur wörtlichen Rede
+
+- Neue externe Lern- und Übungsangebote zu wörtlicher Rede, Dialogen und passenden Verben lassen sich nach Themenbereichen filtern.
+
+## v1.18 — Lernkarten ein- und ausklappen
+
+- Die Lernübersicht bietet Schaltflächen, um alle Lernkarten gesammelt ein- oder auszuklappen.
+
+## v1.17 — Übung zu lebendigen Dialogen
+
+- Eine neue variierbare Übung verbindet Dialoge, Stimmung, Zeitformen, Spannung und Sprechpausen.
+
+## v1.16 — PDF-Downloads thematisch gruppiert
+
+- Die PDF-Downloads sind jetzt nach Übungen und Lösungen, Lernen und Schreibvorlagen geordnet.
+
+## v1.15 — Zuverlässigeres Einklappen von Übungen
+
+- Das gemeinsame Ein- und Ausklappen der Übungsaufgaben funktioniert auch für neu hinzugefügte Aufgaben.
+
+## v1.14 — Fünf neue Übungen zur wörtlichen Rede
+
+- Neue Übungen trainieren Satzzeichen, Redebegleitsätze, passende Redeverben, das Wortfeld „sagen“ und die wörtliche Rede.
+
 ## v1.13 — Drei Schreibseiten im PDF
 
 - Die Schreibvorlagen-PDFs enthalten jetzt drei Schreibseiten; der Hinweis zum Freilassen von Zeilen steht gut sichtbar oberhalb der Schreiblinien.
