@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.23 — Neuer Aufgabenblock mit vier Varianten
+
+- Ein neuer Aufgabenblock bietet vier Fantasiegeschichten zum Untersuchen und Weiterschreiben – mit Aufgaben zu Figuren, Adjektiven, wörtlicher Rede, Bauplan und eigener Meinung sowie einblendbaren Musterlösungen.
+- Die ausgewählte Variante lässt sich als PDF herunterladen.
+
 ## v1.22 — Fünf neue Dialogübungen
 
 - Fünf zusätzliche Übungen erweitern das Angebot auf 21 Aufgaben. Sie behandeln Redebegleitsätze, passende Verben statt „sagen“, lebendige Dialoge, Minidialoge und typische Fehler bei der wörtlichen Rede.
