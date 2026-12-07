@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.22)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.23)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1491,6 +1491,30 @@
     color: var(--secondary);
   }
 
+
+  /* Standalone 4-Variant Worksheet Block (#story-worksheet-block) */
+  .swb-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .swb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1.5px solid var(--border);padding-bottom:10px;margin-bottom:12px}
+  .swb-title{margin:0;font-size:1.12rem;font-weight:800;color:var(--primary-dark)}
+  .swb-var-bar{display:flex;flex-wrap:wrap;gap:6px}
+  .swb-var-btn{border:1.5px solid var(--border);background:var(--surface-soft);color:var(--text);border-radius:999px;padding:6px 11px;font-size:0.8rem;font-weight:700;cursor:pointer;min-height:34px}
+  .swb-var-btn.active{background:var(--primary);border-color:var(--primary-dark);color:#fff}
+  .swb-story-box{background:var(--surface-soft);border:1.5px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .swb-story-heading{font-weight:800;font-size:1rem;margin:0 0 6px;color:var(--primary-dark)}
+  .swb-task{border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--surface)}
+  .swb-task-title{font-weight:700;margin:0 0 6px;color:var(--text)}
+  .swb-hint{font-size:0.84rem;color:var(--text-muted);margin-bottom:8px}
+  .swb-gap-text{line-height:2.15;font-size:0.95rem}
+  .swb-line-input{border:1.5px solid var(--border);border-bottom:2px solid var(--primary);background:var(--surface-soft);border-radius:8px;padding:6px 9px;font-family:inherit;font-size:0.95rem;min-width:110px;color:var(--text)}
+  .swb-textarea{width:100%;min-height:68px;border:1.5px solid var(--border);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.95rem;resize:vertical;box-sizing:border-box;background:var(--surface);color:var(--text)}
+  .swb-plan-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:640px){.swb-plan-grid{grid-template-columns:1fr 1fr}}
+  .swb-plan-item{background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+  .swb-plan-item label{display:block;font-size:0.82rem;font-weight:700;color:var(--primary-dark);margin-bottom:4px}
+  .swb-sol{display:none;margin-top:8px;padding:9px 12px;background:var(--secondary-light);border-left:4px solid var(--secondary);border-radius:8px;font-size:0.88rem;color:#134e4a}
+  .swb-sol.visible{display:block}
+  .swb-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -1518,7 +1542,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.22</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.23</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1557,6 +1581,10 @@
           </button>
           <button type="button" class="drawer-nav-item" id="pdfSolvedBtn">
             <span>✅ Aufgabenblatt + Lösungen</span>
+            <span>.pdf</span>
+          </button>
+          <button type="button" class="drawer-nav-item" id="pdfSwbBtn">
+            <span>🧩 4-Varianten-Block (akt. Var.)</span>
             <span>.pdf</span>
           </button>
         </div>
@@ -2843,6 +2871,87 @@
         </div>
       </div>
 
+
+      <!-- Eigenständiger Aufgabenblock mit 4 Varianten (ohne Wochentagsbezug) -->
+      <section id="story-worksheet-block" style="margin-top:16px;">
+        <div class="swb-card">
+          <div class="swb-head">
+            <h2 class="swb-title" id="swbBlockTitle">Aufgabenblock: Fantasiegeschichte untersuchen &amp; weiterschreiben <span class="ergaenzung-badge">4 Varianten</span></h2>
+            <div class="swb-var-bar" role="group" aria-label="Varianten auswählen">
+              <button type="button" class="swb-var-btn active" data-swb-var="0">Variante 1: Der unbekannte Dieb</button>
+              <button type="button" class="swb-var-btn" data-swb-var="1">Variante 2: Der verschwundene Stern</button>
+              <button type="button" class="swb-var-btn" data-swb-var="2">Variante 3: Das flüsternde Baumhaus</button>
+              <button type="button" class="swb-var-btn" data-swb-var="3">Variante 4: Die geheimnisvolle Flöte</button>
+            </div>
+          </div>
+
+          <div class="swb-story-box">
+            <div class="swb-story-heading" id="swbStoryHeading"></div>
+            <div id="swbStoryPartA"></div>
+          </div>
+
+          <!-- Teilaufgabe 1: Figur beschreiben -->
+          <div class="swb-task">
+            <div class="swb-task-title" id="swbQ1Title"></div>
+            <div class="swb-hint" id="swbQ1Hint"></div>
+            <textarea class="swb-textarea track-progress" data-key="swb_a1" id="swbA1" placeholder="Aussehen und Eigenschaften aufschreiben..."></textarea>
+            <div class="swb-sol" id="swbSol1"></div>
+          </div>
+
+          <!-- Teilaufgabe 2: Lückentext mit Adjektiven -->
+          <div class="swb-task">
+            <div class="swb-task-title">2. Setze passende Adjektive in die Geschichte ein!</div>
+            <div class="swb-hint" id="swbQ2Hint"></div>
+            <div class="swb-gap-text" id="swbGapContainer"></div>
+            <div class="swb-sol" id="swbSol2"></div>
+          </div>
+
+          <!-- Teilaufgabe 3: Wörtliche Rede ergänzen -->
+          <div class="swb-task">
+            <div class="swb-task-title">3. Wörtliche Rede mit den richtigen Zeichen aufschreiben</div>
+            <div class="swb-hint">Achte nach dem Redebegleitsatz auf den Doppelpunkt (:) sowie auf Anführungszeichen unten („) und oben (“) mit passendem Satzzeichen.</div>
+            <div id="swbStoryPartB" style="margin-bottom:8px;"></div>
+            <div style="margin-bottom:8px;">
+              <label for="swbA3a" style="font-weight:600;display:block;" id="swbSpeechPrompt1"></label>
+              <textarea rows="2" class="swb-textarea track-progress" data-key="swb_a3a" id="swbA3a" style="min-height:48px;" placeholder="z. B. … rief: „…!“"></textarea>
+            </div>
+            <div>
+              <label for="swbA3b" style="font-weight:600;display:block;" id="swbSpeechPrompt2"></label>
+              <textarea rows="2" class="swb-textarea track-progress" data-key="swb_a3b" id="swbA3b" style="min-height:48px;" placeholder="z. B. … schrie: „…!“"></textarea>
+            </div>
+            <div class="swb-sol" id="swbSol3"></div>
+          </div>
+
+          <!-- Teilaufgabe 4: Auflösung & Bauplan ausfüllen -->
+          <div class="swb-task">
+            <div class="swb-task-title">4. Passt die Geschichte zu unserem Bauplan? Fülle den Bauplan aus!</div>
+            <div id="swbStoryPartC" style="margin-bottom:10px;"></div>
+            <div class="swb-plan-grid">
+              <div class="swb-plan-item"><label for="swbBpOrt">Magischer Ort:</label><textarea rows="2" class="swb-textarea track-progress" data-key="swb_bp_ort" id="swbBpOrt" style="min-height:44px;"></textarea></div>
+              <div class="swb-plan-item"><label for="swbBpHeld">Hauptfigur:</label><textarea rows="2" class="swb-textarea track-progress" data-key="swb_bp_held" id="swbBpHeld" style="min-height:44px;"></textarea></div>
+              <div class="swb-plan-item"><label for="swbBpGegner">Gegenspieler:</label><textarea rows="2" class="swb-textarea track-progress" data-key="swb_bp_gegner" id="swbBpGegner" style="min-height:44px;"></textarea></div>
+              <div class="swb-plan-item"><label for="swbBpProblem">Problem:</label><textarea rows="2" class="swb-textarea track-progress" data-key="swb_bp_problem" id="swbBpProblem" style="min-height:44px;"></textarea></div>
+              <div class="swb-plan-item"><label for="swbBpDing">Magischer Gegenstand:</label><textarea rows="2" class="swb-textarea track-progress" data-key="swb_bp_ding" id="swbBpDing" style="min-height:44px;"></textarea></div>
+              <div class="swb-plan-item"><label for="swbBpAktion">Aktion:</label><textarea rows="2" class="swb-textarea track-progress" data-key="swb_bp_aktion" id="swbBpAktion" style="min-height:44px;"></textarea></div>
+            </div>
+            <div class="swb-sol" id="swbSol4"></div>
+          </div>
+
+          <!-- Teilaufgabe 5: Eigene Begründung -->
+          <div class="swb-task" style="margin-bottom:0;">
+            <div class="swb-task-title">5. Meine Meinung zur Geschichte</div>
+            <div style="font-weight:600;margin-bottom:4px;">Die Geschichte ist interessant, weil …</div>
+            <textarea rows="2" class="swb-textarea track-progress" data-key="swb_a5" id="swbA5" style="min-height:52px;" placeholder="… ich finde, dass …"></textarea>
+            <div class="swb-sol" id="swbSol5"></div>
+          </div>
+
+          <div class="swb-actions">
+            <button type="button" class="btn btn-secondary" id="swbToggleSolBtn">👁️ Musterlösungen ein-/ausblenden</button>
+            <button type="button" class="btn btn-outline" id="swbPdfBtn">📥 Block als PDF</button>
+          </div>
+        </div>
+      </section>
+
     </section>
 
     <!-- VIEW 3: EXTERNAL RESOURCES -->
@@ -4084,6 +4193,7 @@
       speechVar: state.speechVar,
       task11Choices: state.task11Choices,
       task18VerbChoice: state.task18VerbChoice,
+      swbVariantIdx: state.swbVariantIdx,
       collapsed: state.collapsedCards,
       collapsedLearn: state.collapsedLearnCards,
       filterOpenOnly: state.filterOpenOnly,
@@ -4098,13 +4208,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_22', JSON.stringify(data));
+      localStorage.setItem('fantasiegeschichten_v1_23', JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_22');
+      const raw = localStorage.getItem('fantasiegeschichten_v1_23');
       if (!raw) {
         updateProgress();
         return;
@@ -4155,6 +4265,9 @@
       if (data.task18VerbChoice) {
         state.task18VerbChoice = data.task18VerbChoice;
       }
+      if (typeof data.swbVariantIdx === 'number') {
+        state.swbVariantIdx = data.swbVariantIdx;
+      }
       renderTask11();
       renderTask12();
       renderTask13();
@@ -4166,6 +4279,7 @@
       renderTask19();
       renderTask20();
       renderTask21();
+      swbRenderVariant(state.swbVariantIdx || 0);
       if (data.ampel) {
         state.ampelStatus = data.ampel;
         document.querySelectorAll('.check-row').forEach(row => {
@@ -4219,6 +4333,7 @@
     state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
     state.task11Choices = {};
     state.task18VerbChoice = {};
+    state.swbVariantIdx = 0;
     renderTask11();
     renderTask12();
     renderTask13();
@@ -4230,6 +4345,7 @@
     renderTask19();
     renderTask20();
     renderTask21();
+    swbRenderVariant(0);
     state.collapsedCards = {};
     state.collapsedLearnCards = {};
     document.querySelectorAll('.learn-card').forEach(c => { c.classList.remove('collapsed'); const b = c.querySelector('.learn-card-body'); if (b) b.style.display = ''; const t = c.querySelector('.learn-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
@@ -4242,7 +4358,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_22');
+    localStorage.removeItem('fantasiegeschichten_v1_23');
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -5264,6 +5380,7 @@
   state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
   state.task11Choices = {};
     state.task18VerbChoice = {};
+    state.swbVariantIdx = 0;
 
   const VAR_11_SETS = [
     {
@@ -5890,6 +6007,7 @@
   // =========================================================================
   Object.assign(state.speechVar, { v17: 0, v18: 0, v19: 0, v20: 0, v21: 0 });
   state.task18VerbChoice = {};
+    state.swbVariantIdx = 0;
 
   const VAR_17_SETS = [
     {
@@ -6273,6 +6391,363 @@
   renderTask19();
   renderTask20();
   renderTask21();
+
+
+  // =========================================================================
+  // EIGENER AUFGABENBLOCK (4 VARIANTEN OHNE WOCHENTAGE) + PDF-EXPORT
+  // =========================================================================
+  const SWB_VARIANTS = [
+    {
+      heading: "Der unbekannte Dieb",
+      partA: "Vor langer Zeit gab es zwischen zwei hohen Bergen ein bezauberndes und duftendes Blumendorf. Die Blumen leuchteten in allen Farben. In diesem Dorf wohnte eine Fee namens Elara. Sie sah wunderschön aus.",
+      q1Title: "1. Wie sah die Fee aus? Beschreibe das Aussehen der Fee (Größe, Haare, Kleidung) und ihre Eigenschaften.",
+      q1Hint: "Tipp: schlau, freundlich, hilfsbereit …",
+      sol1: "Elara war klein, hatte blau-lila Haare, ein rosanes Kleid und Sandalen; sie war schlau, freundlich und hilfsbereit.",
+      q2Hint: "Tipp: Eigene Adjektive verwenden oder diese: klein, groß, fantastisch, geheimnisvoll, schwer",
+      gapSegments: [
+        "Elara wohnte in einem ", " Haus, in einem Pilzhaus mit ",
+        " Park. In ihrem Garten gab es ganz viele ",
+        " Blumenbäume. Unter einem ", " Stein in ihrem Garten war ein ",
+        " Kristall. Jede Fee im Blumendorf hatte einen Kristall versteckt. Er gab den Feen Lebensenergie."
+      ],
+      gapPlaceholders: ["kleinen", "großen", "fantastischen", "schweren", "geheimnisvollen"],
+      sol2: "z. B. kleinen, großen, fantastischen, schweren, geheimnisvollen (alle passenden Adjektive sind richtig).",
+      partB: "Eines Tages kam ein seltsamer Postbote zu Elara. Doch der Mann war kein echter Postbote, sondern ein gemeiner Dieb. Er hatte es auf ihren Kristall im Garten abgesehen. Doch er ließ nicht locker, rannte blitzschnell in den Garten und suchte nach dem Kristall. Elara hatte schreckliche Angst, ihre Lebensenergie zu verlieren.",
+      speechPrompt1: "Als Elara den Dieb erkannte, schrie sie:",
+      speechPrompt2: "Im Garten rief der Fiesling:",
+      sol3: "Elara schrie: „Halt, lass meinen Kristall in Ruhe!“ · Der Fiesling rief: „Endlich gehört der Kristall mir!“",
+      partC: "Der unbekannte Dieb wollte auch unendlich leben. Plötzlich fand er den magischen Kristall unter dem Stein und wollte damit verschwinden. Endlich dachte Elara an ihren magischen Zauberstab, holte ihn aus ihrem Kleid und sprach: „Dibidus Dadidus! Erstarre und verschwinde!“ Da hatte sich der Dieb zu früh gefreut und verschwand im Nichts. In Elaras Garten im Blumendorf kehrte wieder Ruhe ein.",
+      planSol: {
+        ort: "Blumendorf (zwischen zwei hohen Bergen)",
+        held: "Fee Elara",
+        gegner: "Der unbekannte Dieb / Fiesling",
+        problem: "Der Dieb will Elaras Kristall mit Lebensenergie stehlen.",
+        ding: "Magischer Zauberstab & Kristall",
+        aktion: "Elara spricht den Zauberspruch, der Dieb verschwindet und es kehrt Ruhe ein."
+      },
+      sol5: "Individuelle Begründung (z. B. weil der Zauberstab am Ende alles rettet und der Ort magisch beschrieben ist)."
+    },
+    {
+      heading: "Der verschwundene Stern",
+      partA: "Hoch über den Wolken lag ein glitzerndes Sternendorf. Überall funkelten kleine Lichter. Dort lebte der Sternenwächter Leo. Er wirkte freundlich und wachsam.",
+      q1Title: "1. Wie sah der Sternenwächter aus? Beschreibe Aussehen (Umhang, Mütze, Laterne) und Eigenschaften.",
+      q1Hint: "Tipp: mutig, aufmerksam, hilfsbereit …",
+      sol1: "Leo trug einen blauen Umhang, eine Zipfelmütze und eine Laterne; er war mutig, aufmerksam und hilfsbereit.",
+      q2Hint: "Tipp: Eigene Adjektive verwenden oder diese: weich, hoch, golden, alt, hell",
+      gapSegments: [
+        "Leo wohnte in einem ", " Turm, in einer Sternwarte mit ",
+        " Dach. Neben seinem Haus wuchsen ",
+        " Mondbäume. In einer ", " Truhe auf dem Dach lag ein ",
+        " Stern. Jeder Wächter im Dorf hütete einen Stern. Er spendete Nachtlicht."
+      ],
+      gapPlaceholders: ["hohen", "alten", "goldenen", "weichen", "hellen"],
+      sol2: "z. B. hohen, alten, goldenen, weichen, hellen (alle passenden Adjektive sind richtig).",
+      partB: "Eines Abends schlich ein Schattenwesen zur Sternwarte. Es sah aus wie ein Nebelgeist, wollte aber den hellen Stern stehlen. Leo bemerkte das raschelnde Laub und eilte nach oben.",
+      speechPrompt1: "Leo rief dem Schattenwesen zu:",
+      speechPrompt2: "Das Schattenwesen flüsterte:",
+      sol3: "Leo rief: „Bleib sofort stehen und leg den Stern zurück!“ · Das Schattenwesen flüsterte: „Nur eine Nacht wollte ich das Licht behalten!“",
+      partC: "Das Schattenwesen griff nach dem funkelnden Stern. Da hob Leo seinen gläsernen Spiegel, fing einen Sonnenstrahl ein und richtete ihn auf den Nebel. Das Schattenwesen löste sich auf, der Stern leuchtete wieder hell und im Sternendorf kehrte Frieden ein.",
+      planSol: {
+        ort: "Sternendorf über den Wolken / Sternwarte",
+        held: "Sternenwächter Leo",
+        gegner: "Schattenwesen / Nebelgeist",
+        problem: "Ein Schattenwesen will den leuchtenden Stern stehlen.",
+        ding: "Gläserner Spiegel & Stern",
+        aktion: "Leo lenkt einen Lichtstrahl auf das Schattenwesen und rettet den Stern."
+      },
+      sol5: "Individuelle Begründung (z. B. weil die Idee mit dem Spiegel spannend ist und das Licht gerettet wird)."
+    },
+    {
+      heading: "Das flüsternde Baumhaus",
+      partA: "Tief im alten Eichenwald stand ein gemütliches Baumhaus. Zwischen den Blättern pfiff leise der Wind. Dort wohnte die Waldläuferin Mira. Sie sah sportlich und fröhlich aus.",
+      q1Title: "1. Wie sah die Waldläuferin aus? Beschreibe Aussehen (Stiefel, Rucksack, Haare) und Eigenschaften.",
+      q1Hint: "Tipp: neugierig, geschickt, tapfer …",
+      sol1: "Mira trug feste Stiefel, einen grünen Rucksack und geflochtene Zöpfe; sie war neugierig, geschickt und tapfer.",
+      q2Hint: "Tipp: Eigene Adjektive verwenden oder diese: breit, tief, grün, knorrig, still",
+      gapSegments: [
+        "Mira wohnte in einem ", " Baumhaus, in einer Krone mit ",
+        " Ästen. Um die Lichtung standen ",
+        " Tannen. In einer ", " Wurzelhöhle lag ein ",
+        " Kompass. Jedes Waldkind kannte den Kompass. Er zeigte den richtigen Weg."
+      ],
+      gapPlaceholders: ["breiten", "knorrigen", "grünen", "tiefen", "stillen"],
+      sol2: "z. B. breiten, knorrigen, grünen, tiefen, stillen (alle passenden Adjektive sind richtig).",
+      partB: "Plötzlich hörte Mira seltsame Schritte unter der Leiter. Ein listiger Fuchs versuchte, den magischen Kompass aus der Höhle zu ziehen.",
+      speechPrompt1: "Mira rief von oben herab:",
+      speechPrompt2: "Der listige Fuchs bellte:",
+      sol3: "Mira rief: „Lass den Kompass liegen, der gehört in den Wald!“ · Der listige Fuchs bellte: „Ich will nur den Weg zur Beerenwiese finden!“",
+      partC: "Der Fuchs wollte mit dem Kompass weglaufen. Mira kletterte blitzschnell hinab, zeigte ihm den Weg zur Beerenwiese und gab ihm eine Handvoll süßer Himbeeren. Der Fuchs freute sich, der Kompass blieb sicher und der Wald war wieder ruhig.",
+      planSol: {
+        ort: "Baumhaus im alten Eichenwald",
+        held: "Waldläuferin Mira",
+        gegner: "Listiger Fuchs",
+        problem: "Der Fuchs will den magischen Kompass aus der Wurzelhöhle holen.",
+        ding: "Magischer Kompass",
+        aktion: "Mira hilft dem Fuchs zur Beerenwiese und sichert den Kompass."
+      },
+      sol5: "Individuelle Begründung (z. B. weil der Konflikt friedlich und klug gelöst wird)."
+    },
+    {
+      heading: "Die geheimnisvolle Flöte",
+      partA: "Am Rand eines kristallklaren Sees lag ein kleines Fischerdorf. Das Wasser glitzerte in der Sonne. Dort lebte der Musikant Ben. Er sah freundlich und abenteuerlustig aus.",
+      q1Title: "1. Wie sah der Musikant aus? Beschreibe Aussehen (Hemd, Hut, Flöte) und Eigenschaften.",
+      q1Hint: "Tipp: fröhlich, einfallsreich, mutig …",
+      sol1: "Ben trug ein weites Hemd, einen Strohhut und eine Holzflöte; er war fröhlich, einfallsreich und mutig.",
+      q2Hint: "Tipp: Eigene Adjektive verwenden oder diese: klar, rund, silbern, alt, ruhig",
+      gapSegments: [
+        "Ben wohnte in einem ", " Haus, in einer Hütte mit ",
+        " Steg. Am Ufer wuchsen ",
+        " Schilfhalme. In einer ", " Muschel am Grund lag eine ",
+        " Flöte. Jeder Bewohner im Dorf kannte ihren Klang. Sie beruhigte wilde Wellen."
+      ],
+      gapPlaceholders: ["ruhigen", "alten", "silbernen", "klaren", "runden"],
+      sol2: "z. B. ruhigen, alten, silbernen, klaren, runden (alle passenden Adjektive sind richtig).",
+      partB: "Auf dem See zog plötzlich ein Sturm auf. Eine mürrische Seeschlange wollte die Flöte an sich reißen, weil sie den Klang selbst behalten wollte.",
+      speechPrompt1: "Ben hielt die Flöte fest und rief:",
+      speechPrompt2: "Die Seeschlange zischte:",
+      sol3: "Ben rief: „Ich spiele für alle, damit der Sturm sich legt!“ · Die Seeschlange zischte: „Auch ich möchte die Melodie hören!“",
+      partC: "Ben spielte ein sanftes Lied auf der geheimnisvollen Flöte. Die Wellen glätteten sich, die Seeschlange lauschte ruhig und schwamm zufrieden davon. Alle im Dorf atmeten erleichtert auf.",
+      planSol: {
+        ort: "Fischerdorf am kristallklaren See",
+        held: "Musikant Ben",
+        gegner: "Mürrische Seeschlange",
+        problem: "Ein Sturm zieht auf und die Seeschlange will die Flöte.",
+        ding: "Geheimnisvolle Flöte",
+        aktion: "Ben spielt ein ruhiges Lied und beruhigt See und Schlange."
+      },
+      sol5: "Individuelle Begründung (z. B. weil Musik den Streit löst und der See wieder ruhig wird)."
+    }
+  ];
+
+  state.swbVariantIdx = 0;
+
+  function swbRenderVariant(idx) {
+    state.swbVariantIdx = idx % SWB_VARIANTS.length;
+    const v = SWB_VARIANTS[state.swbVariantIdx];
+
+    document.querySelectorAll('.swb-var-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === state.swbVariantIdx);
+    });
+
+    const gapEl = document.getElementById('swbGapContainer');
+    const savedGaps = {};
+    if (gapEl) {
+      gapEl.querySelectorAll('input').forEach(inp => { savedGaps[inp.dataset.swbGap] = inp.value; });
+    }
+
+    document.getElementById('swbStoryHeading').textContent = v.heading;
+    document.getElementById('swbStoryPartA').textContent = v.partA;
+    document.getElementById('swbQ1Title').textContent = v.q1Title;
+    document.getElementById('swbQ1Hint').textContent = v.q1Hint;
+    document.getElementById('swbQ2Hint').textContent = v.q2Hint;
+
+    if (gapEl) {
+      let gapHtml = '';
+      for (let i = 0; i < v.gapPlaceholders.length; i++) {
+        const valAttr = savedGaps[i] ? ` value="${savedGaps[i].replace(/"/g, '&quot;')}"` : '';
+        gapHtml += v.gapSegments[i] + `<input type="text" class="swb-line-input" data-swb-gap="${i}" placeholder="${v.gapPlaceholders[i]}"${valAttr} />`;
+      }
+      gapHtml += v.gapSegments[v.gapPlaceholders.length] || '';
+      gapEl.innerHTML = gapHtml;
+      gapEl.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', () => { updateProgress(); saveState(); });
+      });
+    }
+
+    document.getElementById('swbStoryPartB').textContent = v.partB;
+    document.getElementById('swbSpeechPrompt1').textContent = v.speechPrompt1;
+    document.getElementById('swbSpeechPrompt2').textContent = v.speechPrompt2;
+    document.getElementById('swbStoryPartC').textContent = v.partC;
+
+    document.getElementById('swbSol1').innerHTML = `<strong>Musterlösung:</strong> ${v.sol1}`;
+    document.getElementById('swbSol2').innerHTML = `<strong>Musterlösung:</strong> ${v.sol2}`;
+    document.getElementById('swbSol3').innerHTML = `<strong>Musterlösung:</strong> ${v.sol3}`;
+    document.getElementById('swbSol4').innerHTML =
+      `<strong>Musterlösung Bauplan:</strong> Ort: ${v.planSol.ort} · Hauptfigur: ${v.planSol.held} · ` +
+      `Gegenspieler: ${v.planSol.gegner} · Problem: ${v.planSol.problem} · ` +
+      `Magischer Gegenstand: ${v.planSol.ding} · Aktion: ${v.planSol.aktion}`;
+    document.getElementById('swbSol5').innerHTML = `<strong>Hinweis:</strong> ${v.sol5}`;
+  }
+
+  document.querySelectorAll('.swb-var-btn[data-swb-var]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      swbRenderVariant(Number(btn.dataset.swbVar));
+      saveState();
+      showToast(`Variante ${Number(btn.dataset.swbVar) + 1} aktiv`);
+    });
+  });
+
+  document.getElementById('swbToggleSolBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('#story-worksheet-block .swb-sol').forEach(el => {
+      el.classList.toggle('visible');
+    });
+  });
+
+  function exportSwbBlockPdf() {
+    closeDrawer();
+    showToast('Aufgabenblock-PDF wird erstellt...');
+    setTimeout(() => {
+      const v = SWB_VARIANTS[state.swbVariantIdx || 0];
+      const W = 1240;
+      const H = 1754;
+      const marginX = 90;
+      const marginTop = 95;
+      const marginBottom = 105;
+      const contentW = W - marginX * 2;
+      const maxY = H - marginBottom;
+
+      const pages = [];
+      let ctx = null;
+      let y = marginTop;
+
+      function newPage() {
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const context = c.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, W, H);
+        pages.push({ canvas: c, ctx: context });
+        ctx = context;
+        y = marginTop;
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText(`Fantasiegeschichte – ${v.heading}`, marginX, y);
+        ctx.font = '19px sans-serif';
+        ctx.fillStyle = '#374151';
+        ctx.fillText('Name: ________________________   Datum: ____________', marginX, y + 34);
+        y += 50;
+        ctx.strokeStyle = '#7c3aed';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(marginX, y);
+        ctx.lineTo(W - marginX, y);
+        ctx.stroke();
+        y += 30;
+      }
+
+      function ensureSpace(needed) {
+        if (y + needed > maxY) newPage();
+      }
+
+      function drawText(txt, font, color, indent = 0, lh = 29) {
+        ctx.font = font;
+        ctx.fillStyle = color;
+        const lines = wrapCanvasText(ctx, txt, contentW - indent);
+        for (const l of lines) {
+          ensureSpace(lh + 6);
+          ctx.fillText(l, marginX + indent, y);
+          y += lh;
+        }
+      }
+
+      function drawLines(count = 2) {
+        y += 4;
+        for (let i = 0; i < count; i++) {
+          ensureSpace(36);
+          ctx.strokeStyle = '#6b7280';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(marginX, y + 18);
+          ctx.lineTo(W - marginX, y + 18);
+          ctx.stroke();
+          y += 36;
+        }
+      }
+
+      function gVal(id) {
+        return (document.getElementById(id)?.value || '').trim();
+      }
+
+      newPage();
+      drawText(v.partA, '20px sans-serif', '#1f2937', 0, 30);
+      y += 10;
+
+      drawText(v.q1Title, 'bold 21px sans-serif', '#5b21b6', 0, 28);
+      drawText(v.q1Hint, 'italic 18px sans-serif', '#4b5563', 6, 26);
+      if (gVal('swbA1')) drawText(gVal('swbA1'), '20px sans-serif', '#0f766e', 10, 28);
+      else drawLines(2);
+      y += 12;
+
+      drawText('2. Setze passende Adjektive in die Geschichte ein!', 'bold 21px sans-serif', '#5b21b6', 0, 28);
+      drawText(v.q2Hint, 'italic 18px sans-serif', '#4b5563', 6, 26);
+      const gapInputs = Array.from(document.querySelectorAll('#swbGapContainer input'));
+      let filledGapSentence = '';
+      for (let i = 0; i < v.gapPlaceholders.length; i++) {
+        const u = (gapInputs[i]?.value || '').trim();
+        filledGapSentence += v.gapSegments[i] + (u ? `[${u}]` : '____________');
+      }
+      filledGapSentence += v.gapSegments[v.gapPlaceholders.length] || '';
+      drawText(filledGapSentence, '20px sans-serif', '#1f2937', 6, 32);
+      y += 12;
+
+      drawText('3. Wörtliche Rede mit den richtigen Zeichen aufschreiben', 'bold 21px sans-serif', '#5b21b6', 0, 28);
+      drawText(v.partB, '19.5px sans-serif', '#1f2937', 6, 28);
+      y += 4;
+      drawText(v.speechPrompt1, 'bold 19.5px sans-serif', '#111827', 6, 28);
+      if (gVal('swbA3a')) drawText(gVal('swbA3a'), '20px sans-serif', '#0f766e', 14, 28);
+      else drawLines(1);
+      drawText(v.speechPrompt2, 'bold 19.5px sans-serif', '#111827', 6, 28);
+      if (gVal('swbA3b')) drawText(gVal('swbA3b'), '20px sans-serif', '#0f766e', 14, 28);
+      else drawLines(1);
+      y += 12;
+
+      drawText('4. Passt die Geschichte zu unserem Bauplan? Fülle den Bauplan aus!', 'bold 21px sans-serif', '#5b21b6', 0, 28);
+      drawText(v.partC, '19.5px sans-serif', '#1f2937', 6, 28);
+      y += 6;
+      const bpPairs = [
+        ['Magischer Ort:', gVal('swbBpOrt')],
+        ['Hauptfigur:', gVal('swbBpHeld')],
+        ['Gegenspieler:', gVal('swbBpGegner')],
+        ['Problem:', gVal('swbBpProblem')],
+        ['Magischer Gegenstand:', gVal('swbBpDing')],
+        ['Aktion:', gVal('swbBpAktion')]
+      ];
+      bpPairs.forEach(([lbl, val]) => {
+        ensureSpace(58);
+        drawText(`${lbl} ${val || '________________________________________'}`, '19.5px sans-serif', val ? '#0f766e' : '#111827', 8, 30);
+      });
+      y += 10;
+
+      drawText('5. Meine Meinung zur Geschichte', 'bold 21px sans-serif', '#5b21b6', 0, 28);
+      const a5 = gVal('swbA5');
+      drawText(`Die Geschichte ist interessant, weil ${a5 || '______________________________________'}`, '20px sans-serif', a5 ? '#0f766e' : '#111827', 6, 30);
+
+      const totalPages = pages.length;
+      pages.forEach((p, idx) => {
+        const c = p.ctx;
+        c.strokeStyle = '#e5e7eb';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(marginX, H - 72);
+        c.lineTo(W - marginX, H - 72);
+        c.stroke();
+        c.fillStyle = '#4b5563';
+        c.font = '18px sans-serif';
+        c.fillText('Deutsch: Fantasiegeschichten – Aufgabenblock (4 Varianten)', marginX, H - 44);
+        const pLbl = `Seite ${idx + 1} von ${totalPages}`;
+        c.fillText(pLbl, W - marginX - c.measureText(pLbl).width, H - 44);
+      });
+
+      const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
+      const slug = v.heading.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '_').replace(/^_|_$/g, '');
+      const filename = `Fantasiegeschichte_Block_${slug}.pdf`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`Download gestartet: ${filename}`);
+    }, 60);
+  }
+
+  document.getElementById('swbPdfBtn')?.addEventListener('click', exportSwbBlockPdf);
+  document.getElementById('pdfSwbBtn')?.addEventListener('click', exportSwbBlockPdf);
+
+  swbRenderVariant(0);
 
   loadState();
 </script>
