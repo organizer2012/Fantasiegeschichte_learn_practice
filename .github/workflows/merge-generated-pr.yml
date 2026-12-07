@@ -1,0 +1,66 @@
+name: Merge generated PR after Pages build
+
+on:
+  workflow_run:
+    workflows:
+      - Validate Pages build
+    types:
+      - completed
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (startsWith(github.event.workflow_run.head_branch, 'docs/auto-update-') ||
+      startsWith(github.event.workflow_run.head_branch, 'drive-import-'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable auto-merge for the tested pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr_number="$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state open \
+            --base main \
+            --limit 100 \
+            --json number,headRefName,headRefOid,headRepository \
+            | jq -r --arg branch "$HEAD_BRANCH" \
+              --arg sha "$HEAD_SHA" \
+              --arg repo "$GITHUB_REPOSITORY" \
+              '.[] | select(.headRefName == $branch and .headRefOid == $sha and .headRepository.nameWithOwner == $repo) | .number' \
+            | head -n 1)"
+
+          if [[ -z "$pr_number" ]]; then
+            echo "No open automated PR matches the successfully built commit."
+            exit 0
+          fi
+
+          changed_files="$(gh pr view "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --json files \
+            --jq '.files[].path')"
+
+          while IFS= read -r path; do
+            case "$HEAD_BRANCH:$path" in
+              docs/auto-update-*:"README.md" | docs/auto-update-*:"CHANGELOG.md" | drive-import-*:"index.html")
+                ;;
+              *)
+                echo "Refusing to merge unexpected changed file: $path"
+                exit 1
+                ;;
+            esac
+          done <<< "$changed_files"
+
+          gh pr merge "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --auto \
+            --squash \
+            --delete-branch

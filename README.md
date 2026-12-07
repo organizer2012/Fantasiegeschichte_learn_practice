@@ -4,11 +4,12 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 
 ## Funktionen
 
-- Lernübersichten zu Geschichtenaufbau, Spannungsbogen, Wortschatz, wörtlicher Rede und Textüberarbeitung
-- Interaktive Übungen mit Lösungen und Fortschrittsanzeige, darunter Begleitsatzstellungen, passende Redeverben, lebendigere Dialoge, Zwei-Figuren-Minidialoge und Fehlersuche
+- Lernübersichten zu Geschichtenaufbau, Spannungsbogen, Wortschatz, wörtlicher Rede, Dialogen und Textüberarbeitung; Lernkarten lassen sich einzeln oder gesammelt ein- und ausklappen
+- 21 interaktive Übungen zu Fantasiegeschichten und wörtlicher Rede, darunter Dialoge, passende Redeverben und Satzzeichen; mit Lösungen, variierenden Beispielen und Fortschrittsanzeige
 - Bauplan und Schreibbereich für eine eigene Fantasiegeschichte mit Vorschau
 - Schreibvorlage zum strukturierten Verfassen einer Geschichte
-- PDF-Downloads für Arbeitsblätter, Lernübersicht, Geschichte und Schreibvorlagen
+- Thematisch gruppierte PDF-Downloads für Übungen und Lösungen, Lernmaterial, eigene Geschichte und Schreibvorlagen
+- Weiterführende Lern- und Übungsangebote, filterbar nach Schreib- und Grammatikportalen, Schreibwerkstätten sowie Wörterbüchern
 - Speichert Eingaben lokal im Browser; die Anwendung benötigt kein Konto
 
 ## Verwenden
@@ -17,7 +18,7 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 
 ## Dokumentation aktuell halten
 
-Wenn eine Änderung an `index.html` auf `main` landet, aktualisiert der Workflow **Keep Fantasiegeschichte documentation in sync** die README und den Changelog und öffnet dafür einen separaten Pull Request. Prüfe diesen PR auf inhaltliche Richtigkeit und merge ihn bei Bedarf selbst; der Workflow merged nicht automatisch.
+Wenn eine Änderung an `index.html` auf `main` landet, aktualisiert der Workflow **Keep Fantasiegeschichte documentation in sync** die README und den Changelog und öffnet dafür einen separaten Pull Request. Ein weiterer Workflow baut den PR mit demselben Jekyll-Builder wie GitHub Pages. Nach erfolgreichem Build wird Auto-Merge für automatisch erstellte Dokumentations- und Drive-Import-PRs aktiviert; GitHub merged den PR und schließt ihn, sobald alle erforderlichen Prüfungen erfolgreich sind.
 
 Der Workflow verwendet das Repository-Secret `COPILOT_GITHUB_TOKEN` zur Anmeldung bei Copilot CLI. Der Token muss Copilot Requests erlauben. Für Branch und Pull Request verwendet der Workflow das GitHub-Actions-Token mit den nötigen Repository-Berechtigungen. Fehlt das Secret oder ist der Token ungültig, schlägt der Workflow mit einer Fehlermeldung fehl.
 

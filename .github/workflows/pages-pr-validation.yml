@@ -1,0 +1,33 @@
+name: Validate Pages build
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - index.html
+      - README.md
+      - CHANGELOG.md
+      - _config.yml
+      - Gemfile
+      - Gemfile.lock
+      - .github/workflows/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Build with the GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+        env:
+          JEKYLL_ENV: production
