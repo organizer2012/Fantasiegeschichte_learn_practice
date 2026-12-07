@@ -5,10 +5,10 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 ## Funktionen
 
 - Lernübersichten zu Geschichtenaufbau, Spannungsbogen, Wortschatz, wörtlicher Rede, Dialogen und Textüberarbeitung; Lernkarten lassen sich einzeln oder gesammelt ein- und ausklappen
-- 21 interaktive Übungen zu Fantasiegeschichten und wörtlicher Rede, darunter Dialoge, passende Redeverben und Satzzeichen; mit Lösungen, variierenden Beispielen und Fortschrittsanzeige
+- 25 interaktive Übungen zu Fantasiegeschichten und wörtlicher Rede, darunter Dialoge, passende Redeverben und Satzzeichen; mit Lösungen, variierenden Beispielen und Fortschrittsanzeige
 - Bauplan und Schreibbereich für eine eigene Fantasiegeschichte mit Vorschau
 - Schreibvorlage zum strukturierten Verfassen einer Geschichte
-- Eigenständiger Aufgabenblock mit vier variierbaren Fantasiegeschichten: Figuren beschreiben, Adjektive ergänzen, wörtliche Rede üben, Bauplan ausfüllen und eine eigene Meinung formulieren; mit einblendbaren Musterlösungen und PDF-Export der gewählten Variante
+- Vier eigene Übungen zu Fantasiegeschichten: Figuren beschreiben, Adjektive ergänzen, wörtliche Rede üben, Bauplan ausfüllen und eine eigene Meinung formulieren; mit Musterlösungen und Fortschrittsanzeige
 - Thematisch gruppierte PDF-Downloads für Übungen und Lösungen, Lernmaterial, eigene Geschichte und Schreibvorlagen
 - Weiterführende Lern- und Übungsangebote, filterbar nach Schreib- und Grammatikportalen, Schreibwerkstätten sowie Wörterbüchern
 - Speichert Eingaben lokal im Browser; die Anwendung benötigt kein Konto

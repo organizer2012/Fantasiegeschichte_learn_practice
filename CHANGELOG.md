@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.24 — Vier neue Aufgaben zu Fantasiegeschichten
+
+- Die Aufgaben 22 bis 25 bieten vier eigenständige Fantasiegeschichten zum Untersuchen und Weiterarbeiten: Figuren beschreiben, Adjektive ergänzen, wörtliche Rede üben, Bauplan ausfüllen und eine eigene Meinung formulieren.
+- Die Übungsübersicht weist jetzt 25 Aufgaben aus, und die PDF-Übersicht enthält die Aufgaben und Lösungen 1 bis 25.
+
 ## v1.23 — Neuer Aufgabenblock mit vier Varianten
 
 - Ein neuer Aufgabenblock bietet vier Fantasiegeschichten zum Untersuchen und Weiterschreiben – mit Aufgaben zu Figuren, Adjektiven, wörtlicher Rede, Bauplan und eigener Meinung sowie einblendbaren Musterlösungen.
