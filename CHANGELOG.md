@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.25 — Verständlichere Hinweise zu den Aufgaben
+
+- Die vier Fantasiegeschichten-Aufgaben enthalten konkretere Tipps und Eingabehinweise, damit die Teilaufgaben leichter bearbeitet werden können.
+
 ## v1.24 — Vier neue Aufgaben zu Fantasiegeschichten
 
 - Die Aufgaben 22 bis 25 bieten vier eigenständige Fantasiegeschichten zum Untersuchen und Weiterarbeiten: Figuren beschreiben, Adjektive ergänzen, wörtliche Rede üben, Bauplan ausfüllen und eine eigene Meinung formulieren.
