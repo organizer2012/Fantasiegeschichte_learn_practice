@@ -19,7 +19,7 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 
 ## Dokumentation aktuell halten
 
-Wenn eine Änderung an `index.html` auf `main` landet, aktualisiert der Workflow **Keep Fantasiegeschichte documentation in sync** die README und den Changelog und öffnet dafür einen separaten Pull Request. Ein weiterer Workflow baut den PR mit demselben Jekyll-Builder wie GitHub Pages. Nach erfolgreichem Build wird Auto-Merge für automatisch erstellte Dokumentations- und Drive-Import-PRs aktiviert; GitHub merged den PR und schließt ihn, sobald alle erforderlichen Prüfungen erfolgreich sind.
+Wenn eine Änderung an `index.html` auf `main` landet, aktualisiert der Workflow **Keep Fantasiegeschichte documentation in sync** die README und den Changelog und öffnet dafür einen separaten Pull Request. Ein vertrauenswürdiger Workflow aus `main` baut den exakten PR-Commit mit demselben Jekyll-Builder wie GitHub Pages. Nach erfolgreichem Build werden automatisch erstellte Dokumentations- und Drive-Import-PRs direkt gemergt und geschlossen, sofern Commit, Branch und geänderte Dateien den Erwartungen entsprechen.
 
 Der Workflow verwendet das Repository-Secret `COPILOT_GITHUB_TOKEN` zur Anmeldung bei Copilot CLI. Der Token muss Copilot Requests erlauben. Für Branch und Pull Request verwendet der Workflow das GitHub-Actions-Token mit den nötigen Repository-Berechtigungen. Fehlt das Secret oder ist der Token ungültig, schlägt der Workflow mit einer Fehlermeldung fehl.
 

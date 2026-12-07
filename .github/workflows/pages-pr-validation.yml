@@ -1,7 +1,7 @@
 name: Validate Pages build
 
 on:
-  pull_request:
+  pull_request_target:
     branches:
       - main
     paths:
@@ -13,16 +13,51 @@ on:
       - Gemfile.lock
       - .github/workflows/**
   workflow_dispatch:
+    inputs:
+      pr_branch:
+        description: Branch of the pull request to validate
+        required: true
+        type: string
+      pr_sha:
+        description: Exact pull request commit to validate
+        required: true
+        type: string
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      head_branch: ${{ steps.pr.outputs.head_branch }}
+      head_sha: ${{ steps.pr.outputs.head_sha }}
     steps:
-      - name: Check out pull request
+      - name: Select pull request commit
+        id: pr
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BRANCH: ${{ inputs.pr_branch }}
+          PR_SHA: ${{ inputs.pr_sha }}
+          EVENT_PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          EVENT_PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == "pull_request_target" ]]; then
+            echo "head_branch=$EVENT_PR_BRANCH" >> "$GITHUB_OUTPUT"
+            echo "head_sha=$EVENT_PR_SHA" >> "$GITHUB_OUTPUT"
+          else
+            echo "head_branch=$PR_BRANCH" >> "$GITHUB_OUTPUT"
+            echo "head_sha=$PR_SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out the exact pull request commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.head_sha }}
+          persist-credentials: false
 
       - name: Build with the GitHub Pages Jekyll builder
         uses: actions/jekyll-build-pages@v1
@@ -31,3 +66,63 @@ jobs:
           destination: ./_site
         env:
           JEKYLL_ENV: production
+
+  merge:
+    needs: build
+    if: >-
+      needs.build.result == 'success' &&
+      ((github.event_name == 'pull_request_target' &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      github.event_name == 'workflow_dispatch') &&
+      (startsWith(needs.build.outputs.head_branch, 'docs/auto-update-') ||
+      startsWith(needs.build.outputs.head_branch, 'drive-import-'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the exact validated pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ needs.build.outputs.head_branch }}
+          HEAD_SHA: ${{ needs.build.outputs.head_sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          pr_number="$(gh pr list \
+            --repo "$REPOSITORY" \
+            --state open \
+            --base main \
+            --head "$HEAD_BRANCH" \
+            --limit 100 \
+            --json number,headRefName,headRefOid,headRepository \
+            | jq -r --arg branch "$HEAD_BRANCH" \
+              --arg sha "$HEAD_SHA" \
+              --arg repo "$REPOSITORY" \
+              '.[] | select(.headRefName == $branch and .headRefOid == $sha and .headRepository.nameWithOwner == $repo) | .number' \
+            | head -n 1)"
+
+          if [[ -z "$pr_number" ]]; then
+            echo "No open same-repository PR matches the validated commit."
+            exit 1
+          fi
+
+          changed_files="$(gh pr view "$pr_number" \
+            --repo "$REPOSITORY" \
+            --json files \
+            --jq '.files[].path')"
+
+          while IFS= read -r path; do
+            case "$HEAD_BRANCH:$path" in
+              docs/auto-update-*:"README.md" | docs/auto-update-*:"CHANGELOG.md" | drive-import-*:"index.html")
+                ;;
+              *)
+                echo "Refusing to merge unexpected changed file: $path"
+                exit 1
+                ;;
+            esac
+          done <<< "$changed_files"
+
+          gh pr merge "$pr_number" \
+            --repo "$REPOSITORY" \
+            --squash \
+            --delete-branch

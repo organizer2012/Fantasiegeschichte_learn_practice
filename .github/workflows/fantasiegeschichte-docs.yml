@@ -90,4 +90,6 @@ jobs:
             --body "README.md und CHANGELOG.md wurden anhand der Änderung an index.html aktualisiert. Der PR wird mit dem GitHub-Pages-Jekyll-Builder geprüft und nach erfolgreichem Build automatisch gemergt."
           gh workflow run pages-pr-validation.yml \
             --repo "$GITHUB_REPOSITORY" \
-            --ref "$DOC_BRANCH"
+            --ref main \
+            -f "pr_branch=$DOC_BRANCH" \
+            -f "pr_sha=$(git rev-parse HEAD)"
