@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.28 — Zuverlässigerer Start
+
+- Die Aufgaben werden beim Öffnen der Anwendung jetzt durch eine abgesicherte Initialisierung geladen.
+
 ## v1.26 — Abgestimmte Lern- und PDF-Materialien
 
 - Der Bauplan, die Ideenkiste, das Wortfeld „sagen“ und die Überarbeitungs-Checkliste sind in Lernübersicht, Schreibvorlage und den passenden PDFs aufeinander abgestimmt.
