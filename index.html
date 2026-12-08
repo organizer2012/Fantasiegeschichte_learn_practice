@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.25)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.26)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1542,7 +1542,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.25</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.26</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1648,36 +1648,7 @@
         </button>
         <div class="learn-card-body">
           <p>Eine gute Fantasiegeschichte führt den Leser Schritt für Schritt durch eine magische Welt. Dieser Bauplan hilft dir, deine Geschichte logisch aufzubauen:</p>
-        <div class="four-steps">
-          <div class="step-item">
-            <strong>1. Start (Überschrift)</strong>
-            Finde eine spannende Überschrift, die neugierig macht, aber noch nicht das Ende verrät.
-          </div>
-          <div class="step-item">
-            <strong>2. Wo? Wann? (Magischer Ort)</strong>
-            Wo beginnt die Geschichte? Wie sieht es dort aus? Was riecht, hört oder fühlt man?
-          </div>
-          <div class="step-item">
-            <strong>3. Wer? (Hauptperson / Held)</strong>
-            Wie heißt die Hauptperson? Wie sieht sie aus und welche besonderen Fähigkeiten hat sie?
-          </div>
-          <div class="step-item">
-            <strong>4. Welches Problem?</strong>
-            Was möchte die Hauptperson erreichen? Welches Problem hat sie und warum?
-          </div>
-          <div class="step-item">
-            <strong>5. Welcher Gegenspieler?</strong>
-            Wer ist der „Feind“? Wie sieht er aus, was will er und warum stört er die Hauptperson?
-          </div>
-          <div class="step-item">
-            <strong>6. Magisches Ding?</strong>
-            Welchen magischen Gegenstand braucht die Hauptperson und wie hilft er ihr?
-          </div>
-          <div class="step-item">
-            <strong>7. Aktion! (Spannende Stelle & Lösung)</strong>
-            Welche Aktion findet statt? Wie besiegt oder überlistet der Held seinen Gegenspieler?
-          </div>
-        </div>
+        <div class="four-steps" id="lc1BauplanSteps"></div>
         </div>
       </div>
 
@@ -1747,79 +1718,7 @@
         <div class="learn-card-body">
           <p style="margin-top:4px;font-size:0.93rem;">Hier findest du Bausteine als Inspiration für deine eigene Geschichte:</p>
 
-        <div class="idea-group-title">🧙 Figuren (Helden & Gegenspieler)</div>
-        <div class="needs-chips">
-          <span class="chip">Hexe</span>
-          <span class="chip">Vampir</span>
-          <span class="chip">Drache</span>
-          <span class="chip">Prinz / Prinzessin</span>
-          <span class="chip">König / Königin</span>
-          <span class="chip">Monster</span>
-          <span class="chip">Fee / Waldfee</span>
-          <span class="chip">Riese</span>
-          <span class="chip">Wassergeist</span>
-          <span class="chip">Meerjungfrau</span>
-          <span class="chip">Frosch</span>
-          <span class="chip">Einhorn</span>
-          <span class="chip">Ritter / Ritterin</span>
-          <span class="chip">Roboter</span>
-          <span class="chip">Elfen</span>
-          <span class="chip">Waldtroll</span>
-        </div>
-
-        <div class="idea-group-title">🏰 Magische Orte</div>
-        <div class="needs-chips">
-          <span class="chip teal">Zauberwald</span>
-          <span class="chip teal">Meer</span>
-          <span class="chip teal">Zauberwelt</span>
-          <span class="chip teal">Unterwasserwelt</span>
-          <span class="chip teal">Palast</span>
-          <span class="chip teal">Schloss</span>
-          <span class="chip teal">Feenwald</span>
-          <span class="chip teal">Mond</span>
-          <span class="chip teal">Weltall</span>
-          <span class="chip teal">Sonne</span>
-          <span class="chip teal">Unterwelt</span>
-          <span class="chip teal">Berge</span>
-        </div>
-
-        <div class="idea-group-title">🪄 Zauberhafte Dinge</div>
-        <div class="needs-chips">
-          <span class="chip amber">Zauberkessel</span>
-          <span class="chip amber">Zauberstab</span>
-          <span class="chip amber">Zauberhut</span>
-          <span class="chip amber">Glaskugel</span>
-          <span class="chip amber">Krone</span>
-          <span class="chip amber">Flügel</span>
-          <span class="chip amber">Schlüssel</span>
-          <span class="chip amber">Goldkugel</span>
-          <span class="chip amber">Schatzkiste</span>
-          <span class="chip amber">Dreizack</span>
-          <span class="chip amber">Kristall</span>
-        </div>
-
-        <div class="idea-group-title">💥 Aktionen</div>
-        <div class="needs-chips">
-          <span class="chip">unsichtbar machen</span>
-          <span class="chip">verwandeln</span>
-          <span class="chip">verkleinern / vergrößern</span>
-          <span class="chip">ein Rätsel lösen</span>
-          <span class="chip">ein Kampf</span>
-          <span class="chip">ein Wettkampf</span>
-          <span class="chip">eine Schatzsuche</span>
-          <span class="chip">Rettung</span>
-          <span class="chip">überlisten</span>
-        </div>
-
-        <div class="idea-group-title">✨ 4. Stimmung, Sinneswörter &amp; Schauplatz-Details</div>
-        <div class="needs-chips">
-          <span class="chip teal">geheimnisvoll &amp; neblig</span>
-          <span class="chip teal">glitzernd &amp; schillernd</span>
-          <span class="chip teal">düster &amp; knarrend</span>
-          <span class="chip teal">duftend nach Moos &amp; Blüten</span>
-          <span class="chip teal">klopfendes Herz · Mut &amp; Staunen</span>
-          <span class="chip teal">plötzlich · vorsichtig · blitzschnell</span>
-        </div>
+        <div id="lc3IdeenkisteContainer"></div>
         </div>
       </div>
 
@@ -1936,43 +1835,7 @@
           </div>
           <div class="step-item">
             <strong>Wortfeld „sagen“ (aus den Übungsblättern)</strong>
-            <div class="verb-chips">
-              <span class="verb-pill">jammern</span>
-              <span class="verb-pill">murmeln</span>
-              <span class="verb-pill">befehlen</span>
-              <span class="verb-pill">antworten</span>
-              <span class="verb-pill">erklären</span>
-              <span class="verb-pill">flüstern</span>
-              <span class="verb-pill">jubeln</span>
-              <span class="verb-pill">fragen</span>
-              <span class="verb-pill">scherzen</span>
-              <span class="verb-pill">wünschen</span>
-              <span class="verb-pill">bitten</span>
-              <span class="verb-pill">erzählen</span>
-              <span class="verb-pill">rufen</span>
-              <span class="verb-pill">kreischen</span>
-              <span class="verb-pill">tratschen</span>
-              <span class="verb-pill">denken</span>
-              <span class="verb-pill">meinen</span>
-              <span class="verb-pill">versichern</span>
-              <span class="verb-pill">drohen</span>
-              <span class="verb-pill">schimpfen</span>
-              <span class="verb-pill">klären</span>
-              <span class="verb-pill">mitteilen</span>
-              <span class="verb-pill">bemerken</span>
-              <span class="verb-pill">meckern</span>
-              <span class="verb-pill">behaupten</span>
-              <span class="verb-pill">brüllen</span>
-              <span class="verb-pill">stöhnen</span>
-              <span class="verb-pill">drängeln</span>
-              <span class="verb-pill">tuscheln</span>
-              <span class="verb-pill">berichten</span>
-              <span class="verb-pill">prahlen</span>
-              <span class="verb-pill">auffordern</span>
-              <span class="verb-pill">erkundigen</span>
-              <span class="verb-pill">vorschlagen</span>
-              <span class="verb-pill">überlegen</span>
-            </div>
+            <div class="verb-chips" id="lc5WortfeldChips"></div></div>
           </div>
         </div>
         </div>
@@ -1998,83 +1861,7 @@
           <span><i class="dot dot-green"></i> <strong>Grün:</strong> Habe ich sicher umgesetzt</span>
         </div>
 
-        <div class="checklist-group-title">1. Bauplan der Fantasiegeschichte</div>
-        <div class="check-row" data-check="c1">
-          <div class="check-text">Ich habe eine passende Überschrift gefunden und den magischen Ort genau beschrieben (sehen, riechen, fühlen).</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-        <div class="check-row" data-check="c2">
-          <div class="check-text">Mein Held steht im Mittelpunkt und der Leser kann sich ihn und seinen Gegenspieler gut vorstellen.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-        <div class="check-row" data-check="c3">
-          <div class="check-text">Das Problem ist klar, mein magischer Gegenstand spielt eine wichtige Rolle und es gibt eine spannende Stelle.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-        <div class="check-row" data-check="c4">
-          <div class="check-text">Der Textanfang und das Textende passen gut zusammen.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-
-        <div class="checklist-group-title">2. Sprachliche Gestaltung & Überarbeitung</div>
-        <div class="check-row" data-check="c5">
-          <div class="check-text">Ich habe einen fantastischen Wortschatz und viele passende Adjektive verwendet.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-        <div class="check-row" data-check="c6">
-          <div class="check-text">Ich habe die wörtliche Rede mit allen Rede- und Satzzeichen sowie abwechslungsreichen Verben (schrie, rief, fragte …) richtig eingesetzt.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-        <div class="check-row" data-check="c7">
-          <div class="check-text">Ich habe die Satzanfänge abgewechselt und meine Sätze sind verständlich und vollständig.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-        <div class="check-row" data-check="c8">
-          <div class="check-text">Ich habe die Verben überprüft und richtig in die 1. Vergangenheit (Präteritum) gesetzt.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
-
-        <div class="checklist-group-title">3. Äußere Form</div>
-        <div class="check-row" data-check="c9">
-          <div class="check-text">Meine Geschichte ist gut lesbar und übersichtlich geschrieben.</div>
-          <div class="ampel-btns">
-            <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
-            <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
-            <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
-          </div>
-        </div>
+        <div id="lc6ChecklistContainer"></div>
 
         <div style="margin-top:12px;">
           <label for="goalInput" style="font-weight:700;font-size:0.93rem;display:block;">🎯 Für meine nächste Fantasiegeschichte nehme ich mir vor, dass ich …</label>
@@ -3121,24 +2908,7 @@
         <h2 class="card-title">Ich verfasse eine Fantasiegeschichte</h2>
 
         <div class="idea-group-title">So gehe ich vor:</div>
-        <div class="template-check-table">
-          <label class="template-check-row">
-            <span>Ich fülle den Bauplan aus.</span>
-            <input type="checkbox" class="track-progress" data-key="tpl_step1">
-          </label>
-          <label class="template-check-row">
-            <span>Ich sammle passende Adjektive.</span>
-            <input type="checkbox" class="track-progress" data-key="tpl_step2">
-          </label>
-          <label class="template-check-row">
-            <span>Ich lese mir die Schreibgeheimnisse/Kriterien genau durch.</span>
-            <input type="checkbox" class="track-progress" data-key="tpl_step3">
-          </label>
-          <label class="template-check-row">
-            <span>Ich schlage in meinem Deutsch-Merkheft und meinem Wörterbuch nach, wenn ich Fragen habe (wörtliche Rede, Präteritum, …).</span>
-            <input type="checkbox" class="track-progress" data-key="tpl_step4">
-          </label>
-        </div>
+        <div class="template-check-table" id="tplWorkflowSteps"></div>
 
         <div class="idea-group-title">Bauplan für meine Fantasiegeschichte:</div>
         <table class="template-grid-table">
@@ -3263,6 +3033,244 @@
     ampelStatus: {}
   };
 
+  // =========================================================================
+  // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
+  // =========================================================================
+  const APP_CONFIG = {
+    version: 'v1.26',
+    storageKey: 'fantasiegeschichten_v1_26',
+    pdfFilenames: {
+      blank: 'Fantasiegeschichten_Aufgaben_1_bis_25.pdf',
+      solved: 'Fantasiegeschichten_Loesungen_1_bis_25.pdf',
+      learn: 'Fantasiegeschichten_Lernuebersicht.pdf',
+      story: 'Meine_Fantasiegeschichte.pdf',
+      templateBlank: 'Fantasiegeschichte_Schreibvorlage_3S.pdf',
+      templateFilled: 'Fantasiegeschichte_Schreibvorlage_ausgefuellt_3S.pdf'
+    },
+    viewLabels: {
+      learn: 'Lernmodus & Checkliste',
+      exercises: 'Übungen & Bauplan',
+      resources: 'Externe Quellen',
+      story: 'Eigene Geschichte schreiben',
+      template: 'Schreibvorlage (Bauplan & Blatt)'
+    }
+  };
+
+  const CONTENT_REGISTRY = {
+    bauplanSteps: [
+      {
+        num: 1,
+        learnTitle: '1. Start (Überschrift)',
+        learnDesc: 'Finde eine spannende Überschrift, die neugierig macht, aber noch nicht das Ende verrät.',
+        pdfLearn: '• 1. Start (Überschrift): Macht neugierig, verrät noch nicht das Ende.',
+        task7Label: 'Überschrift:',
+        task7Example: 'Asterida und die magischen Wurzeln',
+        tplLabel: 'Überschrift:',
+        tplKey: 'tpl_titel'
+      },
+      {
+        num: 2,
+        learnTitle: '2. Wo? Wann? (Magischer Ort)',
+        learnDesc: 'Wo beginnt die Geschichte? Wie sieht es dort aus? Was riecht, hört oder fühlt man?',
+        pdfLearn: '• 2. Wo? Wann?: Magischer Ort – wie sieht es aus, was riecht, hört oder fühlt man?',
+        task7Label: 'Wo? Wann? (Magischer Ort):',
+        task7Example: 'In der magischen Blumenwelt (duftend, bunt, geheimnisvoll)',
+        tplLabel: 'Wo und wann?:',
+        tplKey: 'tpl_wo_wann'
+      },
+      {
+        num: 3,
+        learnTitle: '3. Wer? (Hauptperson / Held)',
+        learnDesc: 'Wie heißt die Hauptperson? Wie sieht sie aus und welche besonderen Fähigkeiten hat sie?',
+        pdfLearn: '• 3. Wer?: Hauptperson / Held – Name, Aussehen und besondere Fähigkeiten.',
+        task7Label: 'Wer? (Hauptperson / Held):',
+        task7Example: 'Blumenfee Asterida (kann seltene Zauberblumen züchten)',
+        tplLabel: 'Wer?:',
+        tplKey: 'tpl_wer'
+      },
+      {
+        num: 4,
+        learnTitle: '4. Welches Problem?',
+        learnDesc: 'Was möchte die Hauptperson erreichen? Welches Problem hat sie und warum?',
+        pdfLearn: '• 4. Welches Problem?: Was will die Hauptperson und welches Hindernis hat sie?',
+        task7Label: 'Welches Problem?:',
+        task7Example: 'Sie benötigt magische Wurzeln, doch der Moorgeist vernascht sie',
+        tplLabel: 'Problem?:',
+        tplKey: 'tpl_problem'
+      },
+      {
+        num: 5,
+        learnTitle: '5. Welcher Gegenspieler?',
+        learnDesc: 'Wer ist der „Feind“? Wie sieht er aus, was will er und warum stört er die Hauptperson?',
+        pdfLearn: '• 5. Welcher Gegenspieler?: Wer ist der „Feind“, was will er und warum stört er?',
+        task7Label: 'Gegenspieler?:',
+        task7Example: 'Der gefräßige Moorgeist',
+        tplLabel: 'Gegenspieler/in?:',
+        tplKey: 'tpl_gegner'
+      },
+      {
+        num: 6,
+        learnTitle: '6. Magisches Ding?',
+        learnDesc: 'Welchen magischen Gegenstand braucht die Hauptperson und wie hilft er ihr?',
+        pdfLearn: '• 6. Magisches Ding?: Welcher Gegenstand hilft der Hauptperson?',
+        task7Label: 'Magisches Ding?:',
+        task7Example: 'Ein alter Zauberkessel',
+        tplLabel: 'Magisches Ding?:',
+        tplKey: 'tpl_ding'
+      },
+      {
+        num: 7,
+        learnTitle: '7. Aktion! (Spannende Stelle & Lösung)',
+        learnDesc: 'Welche Aktion findet statt? Wie besiegt oder überlistet der Held seinen Gegenspieler?',
+        pdfLearn: '• 7. Aktion!: Spannende Stelle – wie besiegt oder überlistet der Held den Gegenspieler?',
+        task7Label: 'Aktion! (Problemlösung):',
+        task7Example: 'Zauberspruch: „Asterio, Asteria, der Duft ist da!“ – lockt den Moorgeist weg',
+        tplLabel: 'Aktion?:',
+        tplKey: 'tpl_aktion'
+      }
+    ],
+
+    templateWorkflowSteps: [
+      { key: 'tpl_step1', text: 'Ich fülle den Bauplan aus.' },
+      { key: 'tpl_step2', text: 'Ich sammle passende Adjektive.' },
+      { key: 'tpl_step3', text: 'Ich lese mir die Schreibgeheimnisse/Kriterien genau durch.' },
+      { key: 'tpl_step4', text: 'Ich schlage in meinem Deutsch-Merkheft und meinem Wörterbuch nach, wenn ich Fragen habe (wörtliche Rede, Präteritum, …).' }
+    ],
+
+    ideenkistePools: [
+      {
+        id: 'figuren',
+        title: '🧙 Figuren (Helden & Gegenspieler)',
+        chipClass: '',
+        items: ['Hexe', 'Vampir', 'Drache', 'Prinz / Prinzessin', 'König / Königin', 'Monster', 'Fee / Waldfee', 'Riese', 'Wassergeist', 'Meerjungfrau', 'Frosch', 'Einhorn', 'Ritter / Ritterin', 'Roboter', 'Elfen', 'Waldtroll']
+      },
+      {
+        id: 'orte',
+        title: '🏰 Magische Orte',
+        chipClass: 'teal',
+        items: ['Zauberwald', 'Meer', 'Zauberwelt', 'Unterwasserwelt', 'Palast', 'Schloss', 'Feenwald', 'Mond', 'Weltall', 'Sonne', 'Unterwelt', 'Berge']
+      },
+      {
+        id: 'dinge',
+        title: '🪄 Zauberhafte Dinge',
+        chipClass: 'amber',
+        items: ['Zauberkessel', 'Zauberstab', 'Zauberhut', 'Glaskugel', 'Krone', 'Flügel', 'Schlüssel', 'Goldkugel', 'Schatzkiste', 'Dreizack', 'Kristall']
+      },
+      {
+        id: 'aktionen',
+        title: '💥 Aktionen',
+        chipClass: '',
+        items: ['unsichtbar machen', 'verwandeln', 'verkleinern / vergrößern', 'ein Rätsel lösen', 'ein Kampf', 'ein Wettkampf', 'eine Schatzsuche', 'Rettung', 'überlisten']
+      },
+      {
+        id: 'stimmung',
+        title: '✨ 4. Stimmung, Sinneswörter & Schauplatz-Details',
+        chipClass: 'teal',
+        items: ['geheimnisvoll & neblig', 'glitzernd & schillernd', 'düster & knarrend', 'duftend nach Moos & Blüten', 'klopfendes Herz · Mut & Staunen', 'plötzlich · vorsichtig · blitzschnell']
+      }
+    ],
+
+    wortfeldSagen: [
+      'jammern', 'murmeln', 'befehlen', 'antworten', 'erklären', 'flüstern', 'jubeln',
+      'fragen', 'scherzen', 'wünschen', 'bitten', 'erzählen', 'rufen', 'kreischen',
+      'tratschen', 'denken', 'meinen', 'versichern', 'drohen', 'schimpfen', 'klären',
+      'mitteilen', 'bemerken', 'meckern', 'behaupten', 'brüllen', 'stöhnen', 'drängeln',
+      'tuscheln', 'berichten', 'prahlen', 'auffordern', 'erkundigen', 'vorschlagen', 'überlegen'
+    ],
+
+    bewertungsCheckliste: [
+      {
+        groupTitle: '1. Bauplan der Fantasiegeschichte',
+        items: [
+          { key: 'c1', text: 'Ich habe eine passende Überschrift gefunden und den magischen Ort genau beschrieben (sehen, riechen, fühlen).', inPdf: true },
+          { key: 'c2', text: 'Mein Held steht im Mittelpunkt und der Leser kann sich ihn und seinen Gegenspieler gut vorstellen.', inPdf: true },
+          { key: 'c3', text: 'Das Problem ist klar, mein magischer Gegenstand spielt eine wichtige Rolle und es gibt eine spannende Stelle.', inPdf: true },
+          { key: 'c4', text: 'Der Textanfang und das Textende passen gut zusammen.', inPdf: false }
+        ]
+      },
+      {
+        groupTitle: '2. Sprachliche Gestaltung & Überarbeitung',
+        items: [
+          { key: 'c5', text: 'Ich habe einen fantastischen Wortschatz und viele passende Adjektive verwendet.', inPdf: true },
+          { key: 'c6', text: 'Ich habe die wörtliche Rede mit allen Rede- und Satzzeichen sowie abwechslungsreichen Verben (schrie, rief, fragte …) richtig eingesetzt.', inPdf: true },
+          { key: 'c7', text: 'Ich habe die Satzanfänge abgewechselt und meine Sätze sind verständlich und vollständig.', inPdf: false },
+          { key: 'c8', text: 'Ich habe die Verben überprüft und richtig in die 1. Vergangenheit (Präteritum) gesetzt.', inPdf: true }
+        ]
+      },
+      {
+        groupTitle: '3. Äußere Form',
+        items: [
+          { key: 'c9', text: 'Meine Geschichte ist gut lesbar und übersichtlich geschrieben.', inPdf: false }
+        ]
+      }
+    ]
+  };
+
+  function syncContentFromRegistry() {
+    // 1. Bauplan-Schritte in Lernkarte 1 synchronisieren
+    const lc1El = document.getElementById('lc1BauplanSteps');
+    if (lc1El) {
+      lc1El.innerHTML = CONTENT_REGISTRY.bauplanSteps.map(step => `
+        <div class="step-item">
+          <strong>${step.learnTitle}</strong>
+          ${step.learnDesc}
+        </div>
+      `).join('');
+    }
+
+    // 2. Ideenkiste-Pools in Lernkarte 3 synchronisieren
+    const lc3El = document.getElementById('lc3IdeenkisteContainer');
+    if (lc3El) {
+      lc3El.innerHTML = CONTENT_REGISTRY.ideenkistePools.map(pool => `
+        <div class="idea-group-title">${pool.title}</div>
+        <div class="needs-chips">
+          ${pool.items.map(item => `<span class="chip${pool.chipClass ? ' ' + pool.chipClass : ''}">${item}</span>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    // 3. Wortfeld „sagen“ in Lernkarte 5 synchronisieren
+    const lc5El = document.getElementById('lc5WortfeldChips');
+    if (lc5El) {
+      lc5El.innerHTML = CONTENT_REGISTRY.wortfeldSagen
+        .map(v => `<span class="verb-pill">${v}</span>`)
+        .join('');
+    }
+
+    // 4. Bewertungsbogen-Checkliste in Lernkarte 6 synchronisieren
+    const lc6El = document.getElementById('lc6ChecklistContainer');
+    if (lc6El) {
+      lc6El.innerHTML = CONTENT_REGISTRY.bewertungsCheckliste.map(grp => `
+        <div class="checklist-group-title">${grp.groupTitle}</div>
+        ${grp.items.map(it => `
+          <div class="check-row" data-check="${it.key}">
+            <div class="check-text">${it.text}</div>
+            <div class="ampel-btns">
+              <button type="button" class="ampel-btn" data-color="red" aria-label="Rot">●</button>
+              <button type="button" class="ampel-btn" data-color="yellow" aria-label="Gelb">●</button>
+              <button type="button" class="ampel-btn" data-color="green" aria-label="Grün">●</button>
+            </div>
+          </div>
+        `).join('')}
+      `).join('');
+    }
+
+    // 5. Vorgehensschritte in Schreibvorlage synchronisieren
+    const tplStepsEl = document.getElementById('tplWorkflowSteps');
+    if (tplStepsEl) {
+      tplStepsEl.innerHTML = CONTENT_REGISTRY.templateWorkflowSteps.map(s => `
+        <label class="template-check-row">
+          <span>${s.text}</span>
+          <input type="checkbox" class="track-progress" data-key="${s.key}">
+        </label>
+      `).join('');
+    }
+  }
+
+  // Synchronisiere DOM-Inhalte sofort aus der zentralen Quelle, bevor Event-Listener gebunden werden
+  syncContentFromRegistry();
+
+
   const drawer = document.getElementById('sideDrawer');
   const backdrop = document.getElementById('drawerBackdrop');
   const headerModeLabel = document.getElementById('headerModeLabel');
@@ -3305,14 +3313,7 @@
       btn.classList.toggle('active', btn.dataset.view === viewName);
     });
 
-    const labels = {
-      learn: 'Lernmodus & Checkliste',
-      exercises: 'Übungen & Bauplan',
-      resources: 'Externe Quellen',
-      story: 'Eigene Geschichte schreiben',
-      template: 'Schreibvorlage (Bauplan & Blatt)'
-    };
-    headerModeLabel.textContent = labels[viewName] || '';
+    headerModeLabel.textContent = APP_CONFIG.viewLabels[viewName] || '';
 
     closeDrawer();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3798,13 +3799,9 @@
         drawCardBlock(() => {
           drawParagraph('1. Der Bauplan für Fantasiegeschichten', 'bold 24px sans-serif', '#5b21b6');
           y += 4;
-          drawParagraph('• 1. Start (Überschrift): Macht neugierig, verrät noch nicht das Ende.', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• 2. Wo? Wann?: Magischer Ort – wie sieht es aus, was riecht, hört oder fühlt man?', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• 3. Wer?: Hauptperson / Held – Name, Aussehen und besondere Fähigkeiten.', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• 4. Welches Problem?: Was will die Hauptperson und welches Hindernis hat sie?', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• 5. Welcher Gegenspieler?: Wer ist der „Feind“, was will er und warum stört er?', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• 6. Magisches Ding?: Welcher Gegenstand hilft der Hauptperson?', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• 7. Aktion!: Spannende Stelle – wie besiegt oder überlistet der Held den Gegenspieler?', '20px sans-serif', '#1f2937', 8);
+          CONTENT_REGISTRY.bauplanSteps.forEach(s => {
+            drawParagraph(s.pdfLearn, '20px sans-serif', '#1f2937', 8);
+          });
         }, 380);
 
         drawCardBlock(() => {
@@ -3812,7 +3809,8 @@
           y += 4;
           drawParagraph('• Spannungsbogen: Textanfang -> Spannende Stelle -> Textende.', '20px sans-serif', '#1f2937', 8);
           drawParagraph('• Zeitform & Stil: 1. Vergangenheit (Präteritum), viele passende Adjektive und abwechslungsreiche Satzanfänge (Plötzlich …, Auf einmal …, Vorsichtig …) [Externe Ergänzung].', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• Ideenkiste: Figuren (Hexe, Drache, Fee, Meerjungfrau, Ritter, Elfen) • Orte (Zauberwald, Unterwasserwelt, Schloss, Mond) • Dinge (Zauberkessel, Zauberstab, Kristall, Dreizack).', '20px sans-serif', '#1f2937', 8);
+          const poolSummary = CONTENT_REGISTRY.ideenkistePools.slice(0, 3).map(p => `${p.title.replace(/^[^\s]+\s+/, '')}: ${p.items.slice(0, 6).join(', ')}`).join(' • ');
+          drawParagraph(`• Ideenkiste: ${poolSummary}.`, '20px sans-serif', '#1f2937', 8);
         }, 310);
 
         drawCardBlock(() => {
@@ -3822,26 +3820,18 @@
           drawParagraph('• Nachgestellter Redebegleitsatz: „Suchst du den verborgenen Schatz?“, fragt Aki. / „Ich liebe die Schatzsuche“, sagt Aki.', '20px sans-serif', '#1f2937', 8);
           drawParagraph('• Eingeschobener Redebegleitsatz [Externe Ergänzung]: „Komm schnell“, flüstert Mira, „der Drache wacht auf!“', '20px sans-serif', '#1f2937', 8);
           drawParagraph('• Berg-Eselsbrücke: Von unten nach oben – Anfang „unten“, Ende „oben“; Satzzeichen (. ? !) vor dem oberen Anführungszeichen.', '20px sans-serif', '#1f2937', 8);
-          drawParagraph('• Wörter für „sagen“: rufen, fragen, flüstern, antworten, erklären, jammern, murmeln, prahlen, berichten, auffordern, behaupten, schimpfen.', '20px sans-serif', '#1f2937', 8);
+          drawParagraph(`• Wörter für „sagen“: ${CONTENT_REGISTRY.wortfeldSagen.slice(0, 14).join(', ')}.`, '20px sans-serif', '#1f2937', 8);
         }, 360);
 
         drawCardBlock(() => {
           drawParagraph('4. Bewertungsbogen & Überarbeitungs-Checkliste', 'bold 24px sans-serif', '#5b21b6');
           y += 4;
-          const items = [
-            'Ich habe eine passende Überschrift und den magischen Ort genau beschrieben.',
-            'Held, Gegenspieler, Problem und magisches Ding sind klar erkennbar.',
-            'Meine Geschichte hat eine besonders spannende Stelle und ein passendes Ende.',
-            'Ich habe einen fantastischen Wortschatz und viele passende Adjektive gewählt.',
-            'Ich habe die wörtliche Rede (Rede- und Satzzeichen, abwechslungsreiche Verben) richtig eingesetzt.',
-            'Ich habe Satzanfänge abgewechselt und die Verben richtig in die 1. Vergangenheit gesetzt.'
-          ];
           const labelMap = { red: '[ROT]', yellow: '[GELB]', green: '[GRÜN]' };
-          const keys = ['c1', 'c2', 'c3', 'c5', 'c6', 'c8'];
-          items.forEach((it, idx) => {
-            const st = state.ampelStatus[keys[idx]];
+          const pdfCheckItems = CONTENT_REGISTRY.bewertungsCheckliste.flatMap(g => g.items).filter(it => it.inPdf);
+          pdfCheckItems.forEach(it => {
+            const st = state.ampelStatus[it.key];
             const prefix = st ? labelMap[st] : '[   ]';
-            drawParagraph(`${prefix}  ${it}`, '20px sans-serif', '#1f2937', 6, 30);
+            drawParagraph(`${prefix}  ${it.text}`, '20px sans-serif', '#1f2937', 6, 30);
           });
           y += 8;
           const goalVal = document.getElementById('goalInput').value.trim();
@@ -3945,15 +3935,7 @@
 
         drawCardBlock(() => {
           drawParagraph('Aufgabe 7: Mein Bauplan für Fantasiegeschichten (Eintragblatt)', 'bold 23px sans-serif', '#111827');
-          const bpFields = [
-            { label: 'Überschrift:', ex: 'Asterida und die magischen Wurzeln' },
-            { label: 'Wo? Wann? (Magischer Ort):', ex: 'In der magischen Blumenwelt (duftend, bunt, geheimnisvoll)' },
-            { label: 'Wer? (Hauptperson / Held):', ex: 'Blumenfee Asterida (kann seltene Zauberblumen züchten)' },
-            { label: 'Welches Problem?:', ex: 'Sie benötigt magische Wurzeln, doch der Moorgeist vernascht sie' },
-            { label: 'Gegenspieler?:', ex: 'Der gefräßige Moorgeist' },
-            { label: 'Magisches Ding?:', ex: 'Ein alter Zauberkessel' },
-            { label: 'Aktion! (Problemlösung):', ex: 'Zauberspruch: „Asterio, Asteria, der Duft ist da!“ – lockt den Moorgeist weg' }
-          ];
+          const bpFields = CONTENT_REGISTRY.bauplanSteps.map(s => ({ label: s.task7Label, ex: s.task7Example }));
           bpFields.forEach(f => {
             ensureSpace(75);
             drawParagraph(f.label, 'bold 20px sans-serif', '#111827');
@@ -4150,12 +4132,7 @@
       });
 
       const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
-      const filenames = {
-        blank: 'Fantasiegeschichten_Aufgaben_1_bis_25.pdf',
-        solved: 'Fantasiegeschichten_Loesungen_1_bis_25.pdf',
-        learn: 'Fantasiegeschichten_Lernuebersicht.pdf'
-      };
-      const filename = filenames[mode] || 'Fantasiegeschichten.pdf';
+      const filename = APP_CONFIG.pdfFilenames[mode] || 'Fantasiegeschichten.pdf';
 
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -4198,13 +4175,13 @@
     if (checkedVersengt) data.radios.ls_versengt = checkedVersengt.value;
 
     try {
-      localStorage.setItem('fantasiegeschichten_v1_25', JSON.stringify(data));
+      localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(data));
     } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('fantasiegeschichten_v1_25');
+      const raw = localStorage.getItem(APP_CONFIG.storageKey);
       if (!raw) {
         updateProgress();
         return;
@@ -4344,7 +4321,7 @@
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
     setSolutionsVisible(false);
-    localStorage.removeItem('fantasiegeschichten_v1_25');
+    localStorage.removeItem(APP_CONFIG.storageKey);
     updateProgress();
     closeDrawer();
     showToast('Alle Eingaben zurückgesetzt');
@@ -4679,7 +4656,9 @@
     }
   };
 
+  const EX_STATUS_HANDLERS = {};
   function getExerciseStatus(exId) {
+    if (EX_STATUS_HANDLERS[exId]) return EX_STATUS_HANDLERS[exId](exId);
     if (exId === 'ex1') {
       const checked = document.querySelector('input[name="t1"]:checked');
       if (!checked) return { state: 'open', answered: 0, total: 1, correct: 0, note: 'Noch nicht bearbeitet' };
@@ -5180,15 +5159,9 @@
       newPage();
       drawParagraph('So gehe ich vor:', 'bold 20px sans-serif', '#5b21b6', 0, 24);
       y += 2;
-      const steps = [
-        { k: 'tpl_step1', t: 'Ich fülle den Bauplan aus.' },
-        { k: 'tpl_step2', t: 'Ich sammle passende Adjektive.' },
-        { k: 'tpl_step3', t: 'Ich lese mir die Schreibgeheimnisse/Kriterien genau durch.' },
-        { k: 'tpl_step4', t: 'Ich schlage in meinem Deutsch-Merkheft und meinem Wörterbuch nach, wenn ich Fragen habe (wörtliche Rede, Präteritum, …).' }
-      ];
-      steps.forEach(s => {
-        const mark = (filled && valOf(s.k)) ? '[X]' : '[  ]';
-        drawParagraph(`${mark}  ${s.t}`, '17.5px sans-serif', '#1f2937', 6, 22);
+      CONTENT_REGISTRY.templateWorkflowSteps.forEach(s => {
+        const mark = (filled && valOf(s.key)) ? '[X]' : '[  ]';
+        drawParagraph(`${mark}  ${s.text}`, '17.5px sans-serif', '#1f2937', 6, 22);
       });
       y += 10;
 
@@ -5209,15 +5182,7 @@
         }
       }
 
-      const planRows = [
-        { label: 'Überschrift:', k: 'tpl_titel' },
-        { label: 'Wo und wann?:', k: 'tpl_wo_wann' },
-        { label: 'Wer?:', k: 'tpl_wer' },
-        { label: 'Problem?:', k: 'tpl_problem' },
-        { label: 'Gegenspieler/in?:', k: 'tpl_gegner' },
-        { label: 'Magisches Ding?:', k: 'tpl_ding' },
-        { label: 'Aktion?:', k: 'tpl_aktion' }
-      ];
+      const planRows = CONTENT_REGISTRY.bauplanSteps.map(s => ({ label: s.tplLabel, k: s.tplKey }));
       planRows.forEach(r => {
         ensureSpace(112);
         drawParagraph(r.label, 'bold 19px sans-serif', '#111827', 0, 24);
@@ -5695,9 +5660,8 @@
     }
   });
 
-  // Extend getExerciseStatus for ex11..ex15
-  const _origGetExerciseStatus = getExerciseStatus;
-  getExerciseStatus = function(exId) {
+  // Register status handlers for ex11..ex15
+  const _statusHandler11To15 = function(exId) {
     if (exId === 'ex11') {
       const idx = state.speechVar.v11 % VAR_11_SETS.length;
       const items = VAR_11_SETS[idx].items;
@@ -5793,8 +5757,9 @@
       return { state: filled === items.length ? 'done' : 'partial', answered: filled, total: items.length, correct: filled, note: `${filled} von ${items.length} ausgefüllt` };
     }
 
-    return _origGetExerciseStatus(exId);
+    return null;
   };
+  ['ex11', 'ex12', 'ex13', 'ex14', 'ex15'].forEach(id => { EX_STATUS_HANDLERS[id] = _statusHandler11To15; });
 
   // Render dynamic tasks initially and hook into save/load/reset
   renderTask11();
@@ -5892,9 +5857,7 @@
     }
   });
 
-  const _prevGetExStatus16 = getExerciseStatus;
-  getExerciseStatus = function(exId) {
-    if (exId === 'ex16') {
+  EX_STATUS_HANDLERS.ex16 = function() {
       const idx = (state.speechVar.v16 || 0) % VAR_16_SETS.length;
       const setObj = VAR_16_SETS[idx];
       const mEl = document.querySelector('[data-key="d16_mood"]');
@@ -5922,8 +5885,6 @@
         return { state: ok === 3 ? 'correct' : 'review', answered: filled, total: 3, correct: ok, note: `${ok} von 3 richtig` };
       }
       return { state: filled === 3 ? 'done' : 'partial', answered: filled, total: 3, correct: ok, note: `${filled} von 3 ausgefüllt` };
-    }
-    return _prevGetExStatus16(exId);
   };
 
   renderTask16();
@@ -6306,8 +6267,7 @@
     }
   });
 
-  const _prevGetExStatus21 = getExerciseStatus;
-  getExerciseStatus = function(exId) {
+  const _statusHandler17To21 = function(exId) {
     if (exId === 'ex17') {
       const idx = (state.speechVar.v17 || 0) % VAR_17_SETS.length;
       const setObj = VAR_17_SETS[idx];
@@ -6369,8 +6329,9 @@
       return { state: filled === items.length ? 'done' : 'partial', answered: filled, total: items.length, correct: ok, note: `${filled} von ${items.length} bearbeitet` };
     }
 
-    return _prevGetExStatus21(exId);
+    return null;
   };
+  ['ex17', 'ex18', 'ex19', 'ex20', 'ex21'].forEach(id => { EX_STATUS_HANDLERS[id] = _statusHandler17To21; });
 
   renderTask17();
   renderTask18();
@@ -6601,8 +6562,7 @@
     };
   });
 
-  const _prevGetExStatus25 = getExerciseStatus;
-  getExerciseStatus = function(exId) {
+  const _statusHandler22To25 = function(exId) {
     const match = /^ex(22|23|24|25)$/.exec(exId);
     if (match) {
       const n = Number(match[1]);
@@ -6631,8 +6591,9 @@
       if (subDone === 5) return { state: 'done', answered: 5, total: 5, correct: 5, note: '5 von 5 Unteraufgaben' };
       return { state: 'partial', answered: subDone, total: 5, correct: subDone, note: `${subDone} von 5 Unteraufgaben` };
     }
-    return _prevGetExStatus25(exId);
+    return null;
   };
+  ['ex22', 'ex23', 'ex24', 'ex25'].forEach(id => { EX_STATUS_HANDLERS[id] = _statusHandler22To25; });
 
   function renderAllStoryTasks22To25() {
     STORY_VARIANTS_22_25.forEach(renderStoryVariantTask);
