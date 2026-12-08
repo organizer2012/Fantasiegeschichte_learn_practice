@@ -78,6 +78,7 @@ jobs:
       startsWith(needs.build.outputs.head_branch, 'drive-import-'))
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       pull-requests: write
     steps:
@@ -126,3 +127,23 @@ jobs:
             --repo "$REPOSITORY" \
             --squash \
             --delete-branch
+
+          if [[ "$HEAD_BRANCH" == drive-import-* ]]; then
+            merge_sha="$(gh pr view "$pr_number" \
+              --repo "$REPOSITORY" \
+              --json mergeCommit \
+              --jq '.mergeCommit.oid')"
+            base_sha="$(gh api "repos/$REPOSITORY/commits/$merge_sha" \
+              --jq '.parents[0].sha')"
+
+            if [[ -z "$merge_sha" || "$merge_sha" == "null" || -z "$base_sha" || "$base_sha" == "null" ]]; then
+              echo "Could not determine the merged commit range for the Drive import."
+              exit 1
+            fi
+
+            gh workflow run fantasiegeschichte-docs.yml \
+              --repo "$REPOSITORY" \
+              --ref main \
+              -f "doc_base=$base_sha" \
+              -f "doc_head=$merge_sha"
+          fi
