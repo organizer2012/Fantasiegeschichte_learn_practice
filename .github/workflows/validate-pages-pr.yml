@@ -148,7 +148,7 @@ jobs:
               exit 1
             fi
 
-            gh workflow run fantasiegeschichte-docs.yml \
+            gh workflow run update-app-docs.yml \
               --repo "$REPOSITORY" \
               --ref main \
               -f "doc_base=$base_sha" \

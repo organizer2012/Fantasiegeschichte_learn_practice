@@ -1,4 +1,4 @@
-name: Keep Fantasiegeschichte documentation in sync
+name: Update app documentation
 
 on:
   # Human pushes trigger this automatically; bot merges use workflow_dispatch below.
@@ -26,7 +26,7 @@ permissions:
 
 concurrency:
   # Serialize updates so concurrent index.html changes do not race over the docs.
-  group: fantasiegeschichte-docs-main
+  group: app-docs-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
@@ -109,7 +109,7 @@ jobs:
             --title "docs: Dokumentation aktualisieren" \
             --body "README.md und CHANGELOG.md wurden anhand der Änderung an index.html aktualisiert. Der PR wird mit dem GitHub-Pages-Jekyll-Builder geprüft und nach erfolgreichem Build automatisch gemergt."
           # A GITHUB_TOKEN-created PR will not trigger validation automatically.
-          gh workflow run pages-pr-validation.yml \
+          gh workflow run validate-pages-pr.yml \
             --repo "$GITHUB_REPOSITORY" \
             --ref main \
             -f "pr_branch=$DOC_BRANCH" \
