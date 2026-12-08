@@ -1,6 +1,7 @@
 name: Keep Fantasiegeschichte documentation in sync
 
 on:
+  # Human pushes trigger this automatically; bot merges use workflow_dispatch below.
   push:
     branches:
       - main
@@ -18,11 +19,13 @@ on:
         type: string
 
 permissions:
+  # The workflow updates documentation, opens a PR, and dispatches its validation.
   actions: write
   contents: write
   pull-requests: write
 
 concurrency:
+  # Serialize updates so concurrent index.html changes do not race over the docs.
   group: fantasiegeschichte-docs-main
   cancel-in-progress: false
 
@@ -33,6 +36,7 @@ jobs:
       - name: Check out main
         uses: actions/checkout@v7
         with:
+          # The source-change patch compares two commits from the main history.
           fetch-depth: 0
 
       - name: Set up Node.js
@@ -54,6 +58,7 @@ jobs:
 
       - name: Prepare source change
         env:
+          # Push events provide their before/head SHAs; manual runs pass the merge range.
           DOC_BASE: ${{ inputs.doc_base || github.event.before }}
           DOC_HEAD: ${{ inputs.doc_head || github.sha }}
         run: |
@@ -103,6 +108,7 @@ jobs:
             --head "$DOC_BRANCH" \
             --title "docs: Dokumentation aktualisieren" \
             --body "README.md und CHANGELOG.md wurden anhand der Änderung an index.html aktualisiert. Der PR wird mit dem GitHub-Pages-Jekyll-Builder geprüft und nach erfolgreichem Build automatisch gemergt."
+          # A GITHUB_TOKEN-created PR will not trigger validation automatically.
           gh workflow run pages-pr-validation.yml \
             --repo "$GITHUB_REPOSITORY" \
             --ref main \
