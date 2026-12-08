@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.26)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.27)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1542,7 +1542,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.26</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.27</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3027,7 +3027,7 @@
 
 <script>
   const state = {
-    currentView: 'learn',
+    currentView: APP_CONFIG.defaults.initialView,
     solutionsShown: false,
     classifyAnswers: {},
     ampelStatus: {}
@@ -3037,8 +3037,38 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.26',
-    storageKey: 'fantasiegeschichten_v1_26',
+    version: 'v1.27',
+    storageKey: 'fantasiegeschichten_v1_27',
+    defaults: {
+      initialView: 'learn',
+      writePagesCount: 3,
+      speechVariations: {
+        v11: 0, v12: 0, v13: 0, v14: 0, v15: 0,
+        v16: 0, v17: 0, v18: 0, v19: 0, v20: 0, v21: 0
+      }
+    },
+    limits: {
+      totalExercises: 25,
+      autoEvalTotalPoints: 32,
+      minRewriteLength: 25,
+      minReasonLength: 8,
+      minExplanationLength: 10,
+      minMoodWordLength: 3,
+      toastDurationMs: 3200,
+      pdfRenderDelayMs: 60,
+      urlRevokeDelayMs: 5000
+    },
+    pdfLayout: {
+      a4WidthPt: 595.28,
+      a4HeightPt: 841.89,
+      canvasWidthPx: 1240,
+      canvasHeightPx: 1754,
+      marginX: 90,
+      marginTop: 95,
+      storyMarginTop: 105,
+      marginBottom: 105,
+      jpegQuality: 0.92
+    },
     pdfFilenames: {
       blank: 'Fantasiegeschichten_Aufgaben_1_bis_25.pdf',
       solved: 'Fantasiegeschichten_Loesungen_1_bis_25.pdf',
@@ -3047,14 +3077,42 @@
       templateBlank: 'Fantasiegeschichte_Schreibvorlage_3S.pdf',
       templateFilled: 'Fantasiegeschichte_Schreibvorlage_ausgefuellt_3S.pdf'
     },
-    viewLabels: {
-      learn: 'Lernmodus & Checkliste',
-      exercises: 'Übungen & Bauplan',
-      resources: 'Externe Quellen',
-      story: 'Eigene Geschichte schreiben',
-      template: 'Schreibvorlage (Bauplan & Blatt)'
+    labels: {
+      views: {
+        learn: 'Lernmodus & Checkliste',
+        exercises: 'Übungen & Bauplan',
+        resources: 'Externe Quellen',
+        story: 'Eigene Geschichte schreiben',
+        template: 'Schreibvorlage (Bauplan & Blatt)'
+      },
+      statusBadges: {
+        open: '⚪ Offen',
+        partial: '🟡 In Arbeit',
+        done: '🟢 Beantwortet',
+        correct: '✅ Richtig',
+        review: '⚠️ Prüfen'
+      },
+      filterOpenShow: '🔍 Nur offene',
+      filterOpenAll: '📋 Alle anzeigen',
+      solutionsShow: '👁️ Lösungen',
+      solutionsHide: '🙈 Verbergen',
+      defaultStoryTitle: 'Meine Fantasiegeschichte',
+      untitledStory: 'Ohne Titel',
+      emptyStoryNotice: '(Noch kein Text im Schreibfeld eingetragen.)',
+      pdfTitleLearn: 'Deutsch: Fantasiegeschichten – Lernübersicht & Bewertungsbogen',
+      pdfTitleSolved: 'Deutsch: Fantasiegeschichten – Arbeitsblatt (mit Lösungen)',
+      pdfTitleBlank: 'Deutsch: Fantasiegeschichten – Arbeitsblatt & Bauplan',
+      pdfTitleTemplateBlank: 'ICH VERFASSE EINE FANTASIEGESCHICHTE',
+      pdfTitleTemplateFilled: 'ICH VERFASSE EINE FANTASIEGESCHICHTE (Ausgefüllt)',
+      pdfFooterApp: 'Deutsch: Fantasiegeschichten – Lernen & Üben',
+      pdfFooterStory: 'Deutsch: Fantasiegeschichten – Eigene Geschichte',
+      pdfFooterTemplate: 'Schreibvorlage: Ich verfasse eine Fantasiegeschichte'
     }
   };
+
+  function createDefaultSpeechVariations() {
+    return Object.assign({}, APP_CONFIG.defaults.speechVariations);
+  }
 
   const CONTENT_REGISTRY = {
     bauplanSteps: [
@@ -3283,7 +3341,7 @@
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), APP_CONFIG.limits.toastDurationMs);
   }
 
   function openDrawer() {
@@ -3313,7 +3371,7 @@
       btn.classList.toggle('active', btn.dataset.view === viewName);
     });
 
-    headerModeLabel.textContent = APP_CONFIG.viewLabels[viewName] || '';
+    headerModeLabel.textContent = APP_CONFIG.labels.views[viewName] || '';
 
     closeDrawer();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3439,7 +3497,7 @@
       box.classList.toggle('visible', visible);
     });
     const toggleBtn = document.getElementById('toggleSolutionsBtn');
-    toggleBtn.textContent = visible ? '🙈 Verbergen' : '👁️ Lösungen';
+    toggleBtn.textContent = visible ? APP_CONFIG.labels.solutionsHide : APP_CONFIG.labels.solutionsShow;
     if (typeof refreshExerciseOverview === 'function') refreshExerciseOverview();
   }
 
@@ -3449,7 +3507,7 @@
 
   document.getElementById('evaluateBtn').addEventListener('click', () => {
     let points = 0;
-    const autoTotal = 32; // 24 (Aufgaben 1-5) + 1 (versengt) + 1 (Schaben) + 2 (Fehlerbericht.) + 4 (Richtig/Falsch)
+    const autoTotal = APP_CONFIG.limits.autoEvalTotalPoints;
 
     // Task 1
     document.querySelectorAll('input[name="t1"]').forEach(r => {
@@ -3560,8 +3618,8 @@
      DIRECT CLIENT-SIDE A4 PDF GENERATOR (ZERO PRINT DIALOG, DIRECT .PDF FILE)
      ========================================================================= */
   function buildPdfFromCanvases(canvases) {
-    const pageW = 595.28;
-    const pageH = 841.89;
+    const pageW = APP_CONFIG.pdfLayout.a4WidthPt;
+    const pageH = APP_CONFIG.pdfLayout.a4HeightPt;
     const encoder = new TextEncoder();
     const chunks = [];
     let byteOffset = 0;
@@ -3607,7 +3665,7 @@
       const contentObjId = 4 + i * 3;
       const imgObjId = 5 + i * 3;
 
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const dataUrl = canvas.toDataURL('image/jpeg', APP_CONFIG.pdfLayout.jpegQuality);
       const base64 = dataUrl.split(',')[1];
       const binaryStr = atob(base64);
       const imgBytes = new Uint8Array(binaryStr.length);
@@ -3677,11 +3735,11 @@
     showToast('PDF wird erstellt...');
 
     setTimeout(() => {
-      const W = 1240;
-      const H = 1754;
-      const marginX = 90;
-      const marginTop = 95;
-      const marginBottom = 105;
+      const W = APP_CONFIG.pdfLayout.canvasWidthPx;
+      const H = APP_CONFIG.pdfLayout.canvasHeightPx;
+      const marginX = APP_CONFIG.pdfLayout.marginX;
+      const marginTop = APP_CONFIG.pdfLayout.marginTop;
+      const marginBottom = APP_CONFIG.pdfLayout.marginBottom;
       const contentW = W - marginX * 2;
       const maxY = H - marginBottom;
 
@@ -3706,10 +3764,10 @@
         ctx.fillStyle = '#111827';
         ctx.font = 'bold 28px sans-serif';
         const title = mode === 'learn'
-          ? 'Deutsch: Fantasiegeschichten – Lernübersicht & Bewertungsbogen'
+          ? APP_CONFIG.labels.pdfTitleLearn
           : (mode === 'solved'
-              ? 'Deutsch: Fantasiegeschichten – Arbeitsblatt (mit Lösungen)'
-              : 'Deutsch: Fantasiegeschichten – Arbeitsblatt & Bauplan');
+              ? APP_CONFIG.labels.pdfTitleSolved
+              : APP_CONFIG.labels.pdfTitleBlank);
         ctx.fillText(title, marginX, y);
 
         if (mode !== 'learn') {
@@ -4141,10 +4199,10 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      setTimeout(() => URL.revokeObjectURL(url), APP_CONFIG.limits.urlRevokeDelayMs);
 
       showToast(`Download gestartet: ${filename}`);
-    }, 60);
+    }, APP_CONFIG.limits.pdfRenderDelayMs);
   }
 
   document.getElementById('pdfBlankBtn').addEventListener('click', () => generatePdfDownload('blank'));
@@ -4224,7 +4282,7 @@
         });
       }
       if (data.speechVar) {
-        state.speechVar = Object.assign({ v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 }, data.speechVar);
+        state.speechVar = Object.assign(createDefaultSpeechVariations(), data.speechVar);
       }
       if (data.task11Choices) {
         state.task11Choices = data.task11Choices;
@@ -4260,7 +4318,7 @@
       if (data.filterOpenOnly) {
         state.filterOpenOnly = true;
         const fBtn = document.getElementById('filterOpenBtn');
-        if (fBtn) { fBtn.classList.add('active'); fBtn.textContent = '📋 Alle anzeigen'; }
+        if (fBtn) { fBtn.classList.add('active'); fBtn.textContent = APP_CONFIG.labels.filterOpenAll; }
       }
       if (data.goal !== undefined) {
         document.getElementById('goalInput').value = data.goal;
@@ -4294,7 +4352,7 @@
       item.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
     });
     state.ampelStatus = {};
-    state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
+    state.speechVar = createDefaultSpeechVariations();
     state.task11Choices = {};
     state.task18VerbChoice = {};
     renderTask11();
@@ -4316,7 +4374,7 @@
     state.evaluated = false;
     document.querySelectorAll('.ex-card').forEach(c => { c.classList.remove('collapsed', 'filtered-hidden'); const t = c.querySelector('.ex-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
     const fBtnReset = document.getElementById('filterOpenBtn');
-    if (fBtnReset) { fBtnReset.classList.remove('active'); fBtnReset.textContent = '🔍 Nur offene'; }
+    if (fBtnReset) { fBtnReset.classList.remove('active'); fBtnReset.textContent = APP_CONFIG.labels.filterOpenShow; }
     document.querySelectorAll('.check-row').forEach(row => applyAmpelRow(row, null));
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
@@ -4480,8 +4538,8 @@
     previewStoryBtn.addEventListener('click', () => {
       const box = document.getElementById('storyPreviewBox');
       if (!box) return;
-      const title = (document.getElementById('stTitleInput')?.value || '').trim() || 'Meine Fantasiegeschichte';
-      const body = (document.getElementById('stFullText')?.value || '').trim() || '(Noch kein Text im Schreibfeld eingetragen.)';
+      const title = (document.getElementById('stTitleInput')?.value || '').trim() || APP_CONFIG.labels.defaultStoryTitle;
+      const body = (document.getElementById('stFullText')?.value || '').trim() || APP_CONFIG.labels.emptyStoryNotice;
       document.getElementById('storyPreviewTitle').textContent = title;
       document.getElementById('storyPreviewBody').textContent = body;
       box.classList.toggle('visible');
@@ -4492,11 +4550,11 @@
     closeDrawer();
     showToast('Geschichten-PDF wird erstellt...');
     setTimeout(() => {
-      const W = 1240;
-      const H = 1754;
-      const marginX = 90;
-      const marginTop = 105;
-      const marginBottom = 105;
+      const W = APP_CONFIG.pdfLayout.canvasWidthPx;
+      const H = APP_CONFIG.pdfLayout.canvasHeightPx;
+      const marginX = APP_CONFIG.pdfLayout.marginX;
+      const marginTop = APP_CONFIG.pdfLayout.storyMarginTop;
+      const marginBottom = APP_CONFIG.pdfLayout.marginBottom;
       const contentW = W - marginX * 2;
       const maxY = H - marginBottom;
 
@@ -4513,7 +4571,7 @@
       ctx.fillText('Meine Fantasiegeschichte', marginX, y);
       y += 42;
 
-      const storyTitle = (document.getElementById('stTitleInput')?.value || '').trim() || 'Ohne Titel';
+      const storyTitle = (document.getElementById('stTitleInput')?.value || '').trim() || APP_CONFIG.labels.untitledStory;
       ctx.fillStyle = '#111827';
       ctx.font = 'bold 34px sans-serif';
       const titleLines = wrapCanvasText(ctx, storyTitle, contentW);
@@ -4553,19 +4611,19 @@
       ctx.stroke();
       ctx.fillStyle = '#4b5563';
       ctx.font = '18px sans-serif';
-      ctx.fillText('Deutsch: Fantasiegeschichten – Eigene Geschichte', marginX, H - 44);
+      ctx.fillText(APP_CONFIG.labels.pdfFooterStory, marginX, H - 44);
 
       const blob = buildPdfFromCanvases([c]);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Meine_Fantasiegeschichte.pdf';
+      a.download = APP_CONFIG.pdfFilenames.story;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      setTimeout(() => URL.revokeObjectURL(url), APP_CONFIG.limits.urlRevokeDelayMs);
       showToast('Download gestartet: Meine_Fantasiegeschichte.pdf');
-    }, 60);
+    }, APP_CONFIG.limits.pdfRenderDelayMs);
   }
 
   const pdfStoryBtn = document.getElementById('pdfStoryBtn');
@@ -4802,7 +4860,7 @@
       const el = document.querySelector('[data-key="rev1"]');
       const len = el ? el.value.trim().length : 0;
       if (len === 0) return { state: 'open', answered: 0, total: 1, correct: 0, note: 'Noch kein Entwurf' };
-      if (len < 25) return { state: 'partial', answered: 1, total: 1, correct: 0, note: 'Begonnen (noch kurz)' };
+      if (len < APP_CONFIG.limits.minRewriteLength) return { state: 'partial', answered: 1, total: 1, correct: 0, note: 'Begonnen (noch kurz)' };
       return { state: 'done', answered: 1, total: 1, correct: 1, note: 'Überarbeitung eingetragen' };
     }
 
@@ -4839,7 +4897,7 @@
       }
       if (elC && elC.value.trim()) {
         filled++;
-        if (elC.value.trim().length >= 10) ok++;
+        if (elC.value.trim().length >= APP_CONFIG.limits.minExplanationLength) ok++;
       }
       if (filled === 0) return { state: 'open', answered: 0, total: 3, correct: 0, note: '0 von 3 Teilaufgaben' };
       if (state.evaluated) {
@@ -4927,13 +4985,7 @@
   function refreshExerciseOverview() {
     let doneCount = 0;
     let openCount = 0;
-    const badgeLabels = {
-      open: '⚪ Offen',
-      partial: '🟡 In Arbeit',
-      done: '🟢 Beantwortet',
-      correct: '✅ Richtig',
-      review: '⚠️ Prüfen'
-    };
+    const badgeLabels = APP_CONFIG.labels.statusBadges;
 
     Object.keys(EX_META).forEach(exId => {
       const st = getExerciseStatus(exId);
@@ -4963,7 +5015,7 @@
 
     const statsEl = document.getElementById('exOverviewStats');
     if (statsEl) {
-      statsEl.textContent = `${doneCount} von 25 erledigt · ${openCount} noch offen`;
+      statsEl.textContent = `${doneCount} von ${APP_CONFIG.limits.totalExercises} erledigt · ${openCount} noch offen`;
     }
   }
 
@@ -5059,7 +5111,7 @@
     filterOpenBtn.addEventListener('click', () => {
       state.filterOpenOnly = !state.filterOpenOnly;
       filterOpenBtn.classList.toggle('active', state.filterOpenOnly);
-      filterOpenBtn.textContent = state.filterOpenOnly ? '📋 Alle anzeigen' : '🔍 Nur offene';
+      filterOpenBtn.textContent = state.filterOpenOnly ? APP_CONFIG.labels.filterOpenAll : APP_CONFIG.labels.filterOpenShow;
       refreshExerciseOverview();
       saveState();
     });
@@ -5069,16 +5121,16 @@
   // =========================================================================
   // WRITING TEMPLATE ("Ich verfasse eine Fantasiegeschichte") PDF EXPORT
   // =========================================================================
-  function generateWritingTemplatePdf(filled, writePagesCount = 3) {
+  function generateWritingTemplatePdf(filled, writePagesCount = APP_CONFIG.defaults.writePagesCount) {
     closeDrawer();
     showToast('Schreibvorlage-PDF wird erstellt...');
 
     setTimeout(() => {
-      const W = 1240;
-      const H = 1754;
-      const marginX = 90;
-      const marginTop = 95;
-      const marginBottom = 105;
+      const W = APP_CONFIG.pdfLayout.canvasWidthPx;
+      const H = APP_CONFIG.pdfLayout.canvasHeightPx;
+      const marginX = APP_CONFIG.pdfLayout.marginX;
+      const marginTop = APP_CONFIG.pdfLayout.marginTop;
+      const marginBottom = APP_CONFIG.pdfLayout.marginBottom;
       const contentW = W - marginX * 2;
       const maxY = H - marginBottom;
 
@@ -5103,8 +5155,8 @@
         ctx.fillStyle = '#111827';
         ctx.font = 'bold 28px sans-serif';
         const heading = filled
-          ? 'ICH VERFASSE EINE FANTASIEGESCHICHTE (Ausgefüllt)'
-          : 'ICH VERFASSE EINE FANTASIEGESCHICHTE';
+          ? APP_CONFIG.labels.pdfTitleTemplateFilled
+          : APP_CONFIG.labels.pdfTitleTemplateBlank;
         ctx.fillText(heading, marginX, y);
         ctx.font = '20px sans-serif';
         ctx.fillStyle = '#374151';
@@ -5211,7 +5263,7 @@
       }
 
       // Schreibseiten (standardmäßig 3 Seiten): Hinweis oben über den Linien platziert, nicht im Text
-      const pagesCount = Math.max(1, Number(writePagesCount) || 3);
+      const pagesCount = Math.max(1, Number(writePagesCount) || APP_CONFIG.defaults.writePagesCount);
       const sheetTitle = filled ? (valOf('tpl_sheet_title') || valOf('tpl_titel')) : '';
       const sheetBody = filled ? valOf('tpl_sheet_body') : '';
       const bodyLinesQueue = [];
@@ -5305,8 +5357,8 @@
 
       const blob = buildPdfFromCanvases(pages.map(p => p.canvas));
       const filename = filled
-        ? 'Fantasiegeschichte_Schreibvorlage_ausgefuellt_3S.pdf'
-        : 'Fantasiegeschichte_Schreibvorlage_3S.pdf';
+        ? APP_CONFIG.pdfFilenames.templateFilled
+        : APP_CONFIG.pdfFilenames.templateBlank;
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -5314,9 +5366,9 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      setTimeout(() => URL.revokeObjectURL(url), APP_CONFIG.limits.urlRevokeDelayMs);
       showToast(`Download gestartet: ${filename}`);
-    }, 60);
+    }, APP_CONFIG.limits.pdfRenderDelayMs);
   }
 
   document.getElementById('pdfTemplateBtn')?.addEventListener('click', () => generateWritingTemplatePdf(false));
@@ -5328,7 +5380,7 @@
   // =========================================================================
   // WÖRTLICHE REDE AUFGABEN 11–15 (MIT VARIATIONS-FUNKTION)
   // =========================================================================
-  state.speechVar = { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0, v16: 0 };
+  state.speechVar = createDefaultSpeechVariations();
   state.task11Choices = {};
     state.task18VerbChoice = {};
     state.swbVariantIdx = 0;
@@ -5868,7 +5920,7 @@
       if (mEl && mEl.value.trim()) {
         filled++;
         const allowed = setObj.moodAns.split('|').map(normalize);
-        if (allowed.includes(normalize(mEl.value)) || mEl.value.trim().length >= 3) ok++;
+        if (allowed.includes(normalize(mEl.value)) || mEl.value.trim().length >= APP_CONFIG.limits.minMoodWordLength) ok++;
       }
       if (tEl && tEl.value.trim()) {
         filled++;
@@ -5952,7 +6004,7 @@
   // =========================================================================
   // AUFGABEN 17–21: VERTIEFENDE ÜBUNGSFORMEN ZUR WÖRTLICHEN REDE (VARIIERBAR)
   // =========================================================================
-  Object.assign(state.speechVar, { v17: 0, v18: 0, v19: 0, v20: 0, v21: 0 });
+  state.speechVar = Object.assign(createDefaultSpeechVariations(), state.speechVar);
   state.task18VerbChoice = {};
     state.swbVariantIdx = 0;
 
@@ -6288,7 +6340,7 @@
       const rEl = document.querySelector('[data-key="m18_reason"]');
       let filled = 0, ok = 0;
       if (chosen) { filled++; if (chosen === setObj.correctVerb) ok++; }
-      if (rEl && rEl.value.trim()) { filled++; if (rEl.value.trim().length >= 8) ok++; }
+      if (rEl && rEl.value.trim()) { filled++; if (rEl.value.trim().length >= APP_CONFIG.limits.minReasonLength) ok++; }
       if (filled === 0) return { state: 'open', answered: 0, total: 2, correct: 0, note: '0 von 2 Teilen' };
       if (state.evaluated) return { state: ok === 2 ? 'correct' : 'review', answered: filled, total: 2, correct: ok, note: `${ok} von 2 richtig` };
       return { state: filled === 2 ? 'done' : 'partial', answered: filled, total: 2, correct: ok, note: `${filled} von 2 bearbeitet` };
@@ -6298,7 +6350,7 @@
       const el = document.querySelector('[data-key="d19_rewrite"]');
       const len = el ? el.value.trim().length : 0;
       if (len === 0) return { state: 'open', answered: 0, total: 1, correct: 0, note: 'Noch kein Dialog' };
-      if (len < 25) return { state: 'partial', answered: 1, total: 1, correct: 0, note: 'Begonnen (noch kurz)' };
+      if (len < APP_CONFIG.limits.minRewriteLength) return { state: 'partial', answered: 1, total: 1, correct: 0, note: 'Begonnen (noch kurz)' };
       return { state: 'done', answered: 1, total: 1, correct: 1, note: 'Dialog überarbeitet' };
     }
 
