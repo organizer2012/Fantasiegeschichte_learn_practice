@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.27)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.28)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1542,7 +1542,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.27</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.28</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3026,19 +3026,12 @@
   </footer>
 
 <script>
-  const state = {
-    currentView: APP_CONFIG.defaults.initialView,
-    solutionsShown: false,
-    classifyAnswers: {},
-    ampelStatus: {}
-  };
-
   // =========================================================================
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.27',
-    storageKey: 'fantasiegeschichten_v1_27',
+    version: 'v1.28',
+    storageKey: 'fantasiegeschichten_v1_28',
     defaults: {
       initialView: 'learn',
       writePagesCount: 3,
@@ -3113,6 +3106,13 @@
   function createDefaultSpeechVariations() {
     return Object.assign({}, APP_CONFIG.defaults.speechVariations);
   }
+
+  const state = {
+    currentView: APP_CONFIG.defaults.initialView,
+    solutionsShown: false,
+    classifyAnswers: {},
+    ampelStatus: {}
+  };
 
   const CONTENT_REGISTRY = {
     bauplanSteps: [
@@ -6651,9 +6651,13 @@
     STORY_VARIANTS_22_25.forEach(renderStoryVariantTask);
   }
 
-  renderAllStoryTasks22To25();
-
+  try {
+    renderAllStoryTasks22To25();
     loadState();
+  } catch (err) {
+    console.error('Initialisierungsfehler:', err);
+    if (typeof updateProgress === 'function') updateProgress();
+  }
 </script>
 </body>
 </html>
