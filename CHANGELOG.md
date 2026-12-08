@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.26 — Abgestimmte Lern- und PDF-Materialien
+
+- Der Bauplan, die Ideenkiste, das Wortfeld „sagen“ und die Überarbeitungs-Checkliste sind in Lernübersicht, Schreibvorlage und den passenden PDFs aufeinander abgestimmt.
+
 ## v1.25 — Verständlichere Hinweise zu den Aufgaben
 
 - Die vier Fantasiegeschichten-Aufgaben enthalten konkretere Tipps und Eingabehinweise, damit die Teilaufgaben leichter bearbeitet werden können.
