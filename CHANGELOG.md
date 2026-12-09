@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.30 — Kompaktere Themenfilter
+
+- Die Themenblöcke der Übungsübersicht lassen sich jetzt über ein kompaktes Dropdown auswählen.
+
 ## v1.29 — Themenfilter für Aufgaben
 
 - Die Übungsübersicht lässt sich nach Bauplan und Ideen, wörtlicher Rede, Präteritum und Lektüre sowie Geschichten filtern.
