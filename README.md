@@ -23,6 +23,8 @@ Wenn eine Änderung an `index.html` auf `main` landet, aktualisiert der Workflow
 
 Der Workflow verwendet das Repository-Secret `COPILOT_GITHUB_TOKEN` zur Anmeldung bei Copilot CLI. Der Token muss Copilot Requests erlauben. Für Branch und Pull Request verwendet der Workflow das GitHub-Actions-Token mit den nötigen Repository-Berechtigungen. Fehlt das Secret oder ist der Token ungültig, schlägt der Workflow mit einer Fehlermeldung fehl.
 
+Die Workflow-Implementierungen werden als wiederverwendbare Workflows aus `organizer2012/app-workflow-templates` aufgerufen. Damit GitHub sie laden kann, muss dieses Repository unter **Settings > Actions > General > Access** den Zugriff für `Fantasiegeschichte_learn_practice` erlauben. Das Secret `COPILOT_GITHUB_TOKEN` bleibt in den Actions-Secrets dieses Consumer-Repositories gespeichert und wird an den Dokumentationsworkflow weitergegeben.
+
 ### Manuelle Anweisung
 
 ```text
