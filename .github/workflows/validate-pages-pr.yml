@@ -1,6 +1,7 @@
 name: Validate Pages build
 
 on:
+  # The reusable workflow validates the exact head commit and owns the gated merge job.
   pull_request_target:
     branches:
       - main
@@ -23,134 +24,24 @@ on:
         required: true
         type: string
 
-# Build untrusted PR content with read-only access; grant write access only to the gated merge job.
+# The reusable workflow scopes write permissions to its gated merge job.
 permissions:
-  contents: read
-  pull-requests: read
+  actions: write
+  contents: write
+  pull-requests: write
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    outputs:
-      head_branch: ${{ steps.pr.outputs.head_branch }}
-      head_sha: ${{ steps.pr.outputs.head_sha }}
-    steps:
-      - name: Select pull request commit
-        id: pr
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_BRANCH: ${{ inputs.pr_branch }}
-          PR_SHA: ${{ inputs.pr_sha }}
-          EVENT_PR_BRANCH: ${{ github.event.pull_request.head.ref }}
-          EVENT_PR_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          if [[ "$EVENT_NAME" == "pull_request_target" ]]; then
-            # Use the exact PR head; otherwise use the branch and SHA supplied as dispatch inputs.
-            echo "head_branch=$EVENT_PR_BRANCH" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$EVENT_PR_SHA" >> "$GITHUB_OUTPUT"
-          else
-            echo "head_branch=$PR_BRANCH" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$PR_SHA" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Check out the exact pull request commit
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ steps.pr.outputs.head_sha }}
-          persist-credentials: false
-
-      - name: Build with the GitHub Pages Jekyll builder
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: .
-          destination: ./_site
-        env:
-          JEKYLL_ENV: production
-
-  merge:
-    needs: build
-    # Merge only after a successful build, and only for the generated branch namespaces below.
-    if: >-
-      needs.build.result == 'success' &&
-      ((github.event_name == 'pull_request_target' &&
-      github.event.pull_request.head.repo.full_name == github.repository) ||
-      github.event_name == 'workflow_dispatch') &&
-      (startsWith(needs.build.outputs.head_branch, 'docs/auto-update-') ||
-      startsWith(needs.build.outputs.head_branch, 'drive-import-'))
-    runs-on: ubuntu-latest
-    permissions:
-      # Write access is isolated here; actions: write allows dispatching docs after Drive imports.
-      actions: write
-      contents: write
-      pull-requests: write
-    steps:
-      - name: Merge the exact validated pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          HEAD_BRANCH: ${{ needs.build.outputs.head_branch }}
-          HEAD_SHA: ${{ needs.build.outputs.head_sha }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          # Match the validated branch and SHA to an open PR from this repository.
-          pr_number="$(gh pr list \
-            --repo "$REPOSITORY" \
-            --state open \
-            --base main \
-            --head "$HEAD_BRANCH" \
-            --limit 100 \
-            --json number,headRefName,headRefOid,headRepository \
-            | jq -r --arg branch "$HEAD_BRANCH" \
-              --arg sha "$HEAD_SHA" \
-              --arg repo "$REPOSITORY" \
-              '.[] | select(.headRefName == $branch and .headRefOid == $sha and .headRepository.nameWithOwner == $repo) | .number' \
-            | head -n 1)"
-
-          if [[ -z "$pr_number" ]]; then
-            echo "No open same-repository PR matches the validated commit."
-            exit 1
-          fi
-
-          changed_files="$(gh pr view "$pr_number" \
-            --repo "$REPOSITORY" \
-            --json files \
-            --jq '.files[].path')"
-
-          # Refuse to merge if the PR contains files outside its branch-specific allowlist.
-          while IFS= read -r path; do
-            case "$HEAD_BRANCH:$path" in
-              docs/auto-update-*:"README.md" | docs/auto-update-*:"CHANGELOG.md" | drive-import-*:"index.html")
-                ;;
-              *)
-                echo "Refusing to merge unexpected changed file: $path"
-                exit 1
-                ;;
-            esac
-          done <<< "$changed_files"
-
-          gh pr merge "$pr_number" \
-            --repo "$REPOSITORY" \
-            --squash \
-            --delete-branch
-
-          if [[ "$HEAD_BRANCH" == drive-import-* ]]; then
-            # GITHUB_TOKEN merges suppress push-triggered workflows, so dispatch docs explicitly.
-            merge_sha="$(gh pr view "$pr_number" \
-              --repo "$REPOSITORY" \
-              --json mergeCommit \
-              --jq '.mergeCommit.oid')"
-            base_sha="$(gh api "repos/$REPOSITORY/commits/$merge_sha" \
-              --jq '.parents[0].sha')"
-
-            if [[ -z "$merge_sha" || "$merge_sha" == "null" || -z "$base_sha" || "$base_sha" == "null" ]]; then
-              echo "Could not determine the merged commit range for the Drive import."
-              exit 1
-            fi
-
-            gh workflow run update-app-docs.yml \
-              --repo "$REPOSITORY" \
-              --ref main \
-              -f "doc_base=$base_sha" \
-              -f "doc_head=$merge_sha"
-          fi
+  validate-pages:
+    uses: organizer2012/app-workflow-templates/.github/workflows/validate-pages-pr.yml@main
+    with:
+      pr_branch: ${{ inputs.pr_branch || github.event.pull_request.head.ref }}
+      pr_sha: ${{ inputs.pr_sha || github.event.pull_request.head.sha }}
+      base_branch: main
+      merge_rules: |
+        docs/auto-update-|README.md
+        docs/auto-update-|CHANGELOG.md
+        drive-import-|index.html
+      post_merge_branch_prefix: drive-import-
+      post_merge_workflow: update-app-docs.yml
+      post_merge_base_input: doc_base
+      post_merge_head_input: doc_head
