@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.29 — Themenfilter für Aufgaben
+
+- Die Übungsübersicht lässt sich nach Bauplan und Ideen, wörtlicher Rede, Präteritum und Lektüre sowie Geschichten filtern.
+
 ## v1.28 — Zuverlässigerer Start
 
 - Die Aufgaben werden beim Öffnen der Anwendung jetzt durch eine abgesicherte Initialisierung geladen.
