@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.29)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.30)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -1046,33 +1046,39 @@
   .card.ex-card.state-review { border-left-color: var(--danger); }
   .card.ex-card.filtered-hidden { display: none; }
 
-  /* Thematic Task Blocks Bar (Mobile-friendly grouping of 25 tasks) */
-  .ex-block-tabs {
+  /* Compact Thematic Task Block Dropdown (Mobile-friendly) */
+  .ex-block-row {
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    gap: 6px;
-    padding-bottom: 2px;
-    scrollbar-width: thin;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
   }
-  .ex-block-btn {
-    padding: 7px 11px;
-    border-radius: 999px;
-    border: 1.5px solid var(--border);
-    background: var(--surface-soft);
-    color: var(--text);
+  .ex-block-label {
     font-size: 0.78rem;
     font-weight: 700;
-    cursor: pointer;
-    min-height: 36px;
+    color: var(--primary-dark);
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .ex-block-btn.active {
-    background: var(--primary);
-    border-color: var(--primary-dark);
-    color: #ffffff;
+  .ex-block-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ex-block-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--primary-light);
   }
   .card.ex-card.block-hidden {
     display: none;
@@ -1575,7 +1581,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.29</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.30</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1924,12 +1930,15 @@
             <button type="button" class="mini-ctrl-btn" id="expandAllBtn">▾ Alle aufklappen</button>
           </div>
         </div>
-        <div class="ex-block-tabs" role="tablist" aria-label="Aufgaben nach Themenblock filtern">
-          <button type="button" class="ex-block-btn active" data-ex-block="all">Alle (25)</button>
-          <button type="button" class="ex-block-btn" data-ex-block="b1">Block 1 · Bauplan &amp; Ideen (1–3, 7)</button>
-          <button type="button" class="ex-block-btn" data-ex-block="b2">Block 2 · Wörtliche Rede (4, 6, 11–21)</button>
-          <button type="button" class="ex-block-btn" data-ex-block="b3">Block 3 · Präteritum &amp; Lektüre (5, 8–10)</button>
-          <button type="button" class="ex-block-btn" data-ex-block="b4">Block 4 · Geschichten (22–25)</button>
+        <div class="ex-block-row">
+          <label class="ex-block-label" for="exBlockSelect">Themenblock:</label>
+          <select class="ex-block-select" id="exBlockSelect" aria-label="Aufgaben nach Themenblock filtern">
+            <option value="all" selected>Alle (25)</option>
+            <option value="b1">Block 1 · Bauplan &amp; Ideen (1–3, 7)</option>
+            <option value="b2">Block 2 · Wörtliche Rede (4, 6, 11–21)</option>
+            <option value="b3">Block 3 · Präteritum &amp; Lektüre (5, 8–10)</option>
+            <option value="b4">Block 4 · Geschichten (22–25)</option>
+          </select>
         </div>
       </div>
 
@@ -3069,8 +3078,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.29',
-    storageKey: 'fantasiegeschichten_v1_29',
+    version: 'v1.30',
+    storageKey: 'fantasiegeschichten_v1_30',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -5158,18 +5167,18 @@
   function setTaskBlockFilter(blockId) {
     const nextBlk = blockId || 'all';
     state.taskBlockFilter = nextBlk;
-    document.querySelectorAll('.ex-block-btn[data-ex-block]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.exBlock === nextBlk);
-    });
+    const sel = document.getElementById('exBlockSelect');
+    if (sel) sel.value = nextBlk;
     refreshExerciseOverview();
   }
 
-  document.querySelectorAll('.ex-block-btn[data-ex-block]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      setTaskBlockFilter(btn.dataset.exBlock);
+  const exBlockSelect = document.getElementById('exBlockSelect');
+  if (exBlockSelect) {
+    exBlockSelect.addEventListener('change', () => {
+      setTaskBlockFilter(exBlockSelect.value);
       saveState();
     });
-  });
+  }
 
     const filterOpenBtn = document.getElementById('filterOpenBtn');
   if (filterOpenBtn) {
