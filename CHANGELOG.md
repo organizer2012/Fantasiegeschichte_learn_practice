@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.39 — Korrekte Nummerierung der Geschichtenaufgaben
+
+- Die vier Aufgaben zu Fantasiegeschichten werden jetzt durchgehend als Aufgaben 22 bis 25 nummeriert, auch in den PDF-Übersichten.
+
 ## v1.38 — Zuverlässigerer Bearbeitungsstand
 
 - Die Fortschrittsanzeige berücksichtigt jetzt alle Eingaben, Auswahlfelder und Markierungen in der Übungsansicht und zeigt einen zusammenhängenden Bearbeitungsstand.
