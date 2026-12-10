@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.31 — Profile, Lernzeit und Sicherung
+
+- Neue Lernprofile mit Namen und Avataren ermöglichen getrennte Lernstände und ein Umschalten zwischen verschiedenen Spielern.
+- Die Übung zeigt ein tägliches Aufgabenziel, erfasst aktive Lernzeit in einer tagesgenauen Historie und erlaubt das Markieren von Aufgaben zum erneuten Üben.
+- Profile, Lernstände und Einstellungen lassen sich als JSON-Datei sichern und wieder laden.
+- Der Geschichtenbereich prüft, ob Überschrift, Bauplan, Gesamttext und wörtliche Rede vorhanden sind.
+
 ## v1.30 — Kompaktere Themenfilter
 
 - Die Themenblöcke der Übungsübersicht lassen sich jetzt über ein kompaktes Dropdown auswählen.
