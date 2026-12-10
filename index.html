@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.30)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.31)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -243,6 +243,179 @@
     padding: 2px 7px;
     border-radius: 999px;
     font-weight: 700;
+  }
+
+
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.31) */
+  .profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--secondary-light);
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 32px;
+  }
+  .timer-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+  }
+  .timer-status-badge.active {
+    background: var(--success-light);
+    color: #166534;
+    border-color: #86efac;
+  }
+  .timer-status-badge.paused {
+    background: var(--warn-light);
+    color: #854d0e;
+    border-color: #fde047;
+  }
+  .daily-goal-box {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .daily-goal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .daily-goal-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #e9d5ff;
+    overflow: hidden;
+  }
+  .daily-goal-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.25s ease;
+  }
+  .profile-row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    margin-bottom: 8px;
+  }
+  .profile-row-card.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .profile-select-btn {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    padding: 0;
+  }
+  .profile-row-name {
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+  .profile-row-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .profile-inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .profile-text-input {
+    flex: 1 1 150px;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  .history-detail-box {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 0.88rem;
+  }
+  .history-day-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    margin-bottom: 6px;
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  .history-day-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    font-weight: 700;
+  }
+  .review-flag-btn {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 30px;
+  }
+  .review-flag-btn.flagged {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: #92400e;
+  }
+  .studio-check-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    font-size: 0.88rem;
   }
 
   /* Toast Notification */
@@ -1571,7 +1744,10 @@
         <div class="header-subtitle" id="headerModeLabel">Lernmodus & Checkliste</div>
       </div>
     </div>
-    <div class="progress-pill" id="progressPill">0 / 57</div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <button type="button" class="profile-pill" id="headerProfileBtn" title="Profil &amp; Historie öffnen">🦊 Kind 1</button>
+      <div class="progress-pill" id="progressPill">0 / 57</div>
+    </div>
   </header>
   <div class="progress-track">
     <div class="progress-fill" id="progressFill"></div>
@@ -1581,7 +1757,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.30</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.31</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1606,6 +1782,10 @@
         <button type="button" class="drawer-nav-item" data-view="resources">
           <span>🌐 Lern- & Übungslinks</span>
           <span class="badge-ext">Extern</span>
+        </button>
+        <button type="button" class="drawer-nav-item" data-view="profile">
+          <span>👤 Profile, Timer &amp; Backup</span>
+          <span>›</span>
         </button>
       </div>
 
@@ -1647,6 +1827,18 @@
             <span>.pdf</span>
           </button>
         </div>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">Datensicherung (.json)</div>
+        <button type="button" class="drawer-nav-item" id="drawerExportJsonBtn">
+          <span>💾 Backup speichern</span>
+          <span>.json</span>
+        </button>
+        <button type="button" class="drawer-nav-item" id="drawerImportJsonBtn">
+          <span>📂 Backup laden</span>
+          <span>.json</span>
+        </button>
       </div>
 
       <div>
@@ -1922,10 +2114,20 @@
 
       <!-- Exercise Overview & Collapse/Filter Bar -->
       <div class="ex-overview-bar" id="exOverviewBar">
+        <div class="daily-goal-box" id="dailyGoalBox">
+          <div class="daily-goal-head">
+            <span id="dailyGoalLabel">🎯 Tagesziel: 0 / 3 Aufgaben heute</span>
+            <span class="timer-status-badge paused" id="activeSolveTimerBadge">⏸️ Pause · 00:00</span>
+          </div>
+          <div class="daily-goal-track">
+            <div class="daily-goal-fill" id="dailyGoalFill"></div>
+          </div>
+        </div>
         <div class="ex-overview-top">
           <span class="ex-status-summary" id="exOverviewStats">0 von 25 Aufgaben bearbeitet</span>
           <div class="ex-controls-row">
             <button type="button" class="mini-ctrl-btn" id="filterOpenBtn">🔍 Nur offene</button>
+            <button type="button" class="mini-ctrl-btn" id="filterReviewBtn">⭐ Nochmal üben</button>
             <button type="button" class="mini-ctrl-btn" id="collapseAllBtn">▴ Alle zuklappen</button>
             <button type="button" class="mini-ctrl-btn" id="expandAllBtn">▾ Alle aufklappen</button>
           </div>
@@ -1951,6 +2153,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex1">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex1">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex1" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -1989,6 +2192,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex2">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex2">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex2" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2021,6 +2225,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex3">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex3">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex3" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2098,6 +2303,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex4">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex4">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex4" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2155,6 +2361,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex5">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex5">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex5" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2190,6 +2397,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex6">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex6">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex6" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2216,6 +2424,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex7">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex7">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex7" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2303,6 +2512,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex8">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex8">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex8" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2354,6 +2564,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex9">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex9">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex9" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2379,6 +2590,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex10">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex10">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex10" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2432,6 +2644,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex11">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex11">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex11" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2455,6 +2668,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex12">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex12">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex12" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2502,6 +2716,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex13">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex13">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex13" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2525,6 +2740,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex14">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex14">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex14" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2548,6 +2764,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex15">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex15">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex15" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2571,6 +2788,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex16">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex16">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex16" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2595,6 +2813,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex17">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex17">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex17" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2618,6 +2837,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex18">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex18">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex18" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2641,6 +2861,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex19">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex19">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex19" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2664,6 +2885,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex20">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex20">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex20" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2687,6 +2909,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex21">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex21">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex21" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2711,6 +2934,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex22">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex22">0 von 5 Unteraufgaben</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex22" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2725,6 +2949,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex23">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex23">0 von 5 Unteraufgaben</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex23" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2739,6 +2964,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex24">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex24">0 von 5 Unteraufgaben</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex24" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2753,6 +2979,7 @@
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex25">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex25">0 von 5 Unteraufgaben</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex25" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
@@ -2889,6 +3116,10 @@
         <button type="button" class="btn btn-outline" id="assemblePlanBtn" style="width:100%;">
           ✨ Bauplan-Teile unten in den Gesamttext zusammensetzen
         </button>
+        <button type="button" class="btn btn-outline" id="checkStoryCompletenessBtn" style="width:100%;margin-top:8px;">
+          🔎 Bauplan &amp; wörtliche Rede im Text prüfen
+        </button>
+        <div class="studio-check-banner" id="studioCompletenessBox" style="display:none;"></div>
       </div>
 
       <!-- Step B: Schreibfeld & Wörtliche-Rede-Helfer -->
@@ -3018,6 +3249,66 @@
 
     </section>
 
+
+    <!-- VIEW 6: PROFILE, ACTIVE TIMER, DAILY HISTORY & JSON BACKUP -->
+    <section id="view-profile" class="view-section">
+      <div class="card">
+        <div class="step-pill">Spieler-Profile &amp; Leistungsvorschau</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h2 class="card-title" id="activeProfileHeading">👤 Aktives Profil</h2>
+          <span class="timer-status-badge paused" id="profileTimerBadge">⏸️ Pause · 00:00</span>
+        </div>
+        <p style="margin:6px 0 10px;font-size:0.9rem;color:var(--text-muted);">
+          Wechsle zwischen Profilen, lege neue Profile an oder verwalte deinen Lernstand. Die aktive Zeit läuft nur, wenn du im Übungs-, Geschichten- oder Vorlagenbereich sichtbar und aktiv bist.
+        </p>
+
+        <div id="profileListContainer"></div>
+
+        <div class="profile-inline-form">
+          <input type="text" class="profile-text-input" id="newProfileNameInput" placeholder="Neuer Profilname (z. B. Leonie)">
+          <select class="ex-block-select" id="newProfileAvatarSelect" style="max-width:110px;" aria-label="Avatar wählen">
+            <option value="🦊" selected>🦊 Fuchs</option>
+            <option value="🦄">🦄 Einhorn</option>
+            <option value="🐉">🐉 Drache</option>
+            <option value="🦉">🦉 Eule</option>
+            <option value="🧙">🧙 Zauberer</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="createProfileBtn" style="flex:0 0 auto;height:38px;font-size:0.86rem;">+ Profil anlegen</button>
+        </div>
+
+        <div class="profile-inline-form" style="margin-top:10px;">
+          <input type="text" class="profile-text-input" id="renameProfileInput" placeholder="Aktives Profil umbenennen...">
+          <button type="button" class="btn btn-outline" id="renameProfileBtn" style="flex:0 0 auto;height:38px;font-size:0.86rem;">✏️ Umbenennen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-pill">Tagesgenaue Historie (YYYY-MM-DD)</div>
+        <h2 class="card-title">📅 Nutzungszeit &amp; Tagesübersicht</h2>
+        <div class="profile-inline-form" style="align-items:center;">
+          <input type="date" class="profile-text-input" id="historyDatePicker" aria-label="Datum auswählen">
+          <button type="button" class="btn btn-outline" id="historyTodayBtn" style="flex:0 0 auto;height:38px;font-size:0.86rem;">Heute</button>
+        </div>
+        <div class="history-detail-box" id="historyDayDetail"></div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">Erfasste Tage (zum Ansehen antippen):</div>
+        <div id="historyDayList"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-pill">Geräte-Sicherung</div>
+        <h2 class="card-title">💾 JSON-Backup (Export &amp; Import)</h2>
+        <p style="margin:6px 0 10px;font-size:0.9rem;color:var(--text-muted);">
+          Sichere alle Profile, Lernstände, Tages-Historien und Einstellungen als <code>.json</code>-Datei auf deinem Gerät oder lade ein vorhandenes Backup zurück.
+        </p>
+        <div class="profile-inline-form">
+          <button type="button" class="btn btn-secondary" id="exportJsonBackupBtn" style="height:42px;font-size:0.9rem;">💾 Backup speichern (.json)</button>
+          <button type="button" class="btn btn-outline" id="importJsonBackupBtn" style="height:42px;font-size:0.9rem;">📂 Backup laden (.json)</button>
+        </div>
+        <div id="backupStatusInfo" style="margin-top:8px;font-size:0.82rem;color:var(--text-muted);"></div>
+        <input type="file" id="jsonBackupFileInput" accept=".json,application/json" style="display:none;">
+      </div>
+    </section>
+
   </main>
 
   <!-- Toast feedback -->
@@ -3071,6 +3362,16 @@
         ✏️ Zu den Übungen
       </button>
     </div>
+
+    <!-- Footer for Profile View -->
+    <div class="footer-group" id="footer-profile">
+      <button type="button" class="btn btn-outline" id="backFromProfileBtn">
+        ← Zurück zu Übungen
+      </button>
+      <button type="button" class="btn btn-secondary" id="footerExportJsonBtn">
+        💾 JSON-Backup
+      </button>
+    </div>
   </footer>
 
 <script>
@@ -3078,8 +3379,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.30',
-    storageKey: 'fantasiegeschichten_v1_30',
+    version: 'v1.31',
+    storageKey: 'fantasiegeschichten_v1_31',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -4430,6 +4731,10 @@
     document.querySelectorAll('.ex-card').forEach(c => { c.classList.remove('collapsed', 'filtered-hidden'); const t = c.querySelector('.ex-card-toggle'); if (t) t.setAttribute('aria-expanded', 'true'); });
     const fBtnReset = document.getElementById('filterOpenBtn');
     if (fBtnReset) { fBtnReset.classList.remove('active'); fBtnReset.textContent = APP_CONFIG.labels.filterOpenShow; }
+    const rBtnReset = document.getElementById('filterReviewBtn');
+    if (rBtnReset) rBtnReset.classList.remove('active');
+    state.filterReviewOnly = false;
+    state.reviewFlags = {};
     document.querySelectorAll('.check-row').forEach(row => applyAmpelRow(row, null));
     document.getElementById('goalInput').value = '';
     document.getElementById('evalSummary').classList.remove('visible');
@@ -6725,9 +7030,725 @@
     STORY_VARIANTS_22_25.forEach(renderStoryVariantTask);
   }
 
+
+  // =========================================================================
+  // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
+  // =========================================================================
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_31';
+  const LEGACY_STORAGE_KEYS = [
+    'fantasiegeschichten_v1_31',
+    'fantasiegeschichten_v1_30',
+    'fantasiegeschichten_v1_29',
+    'fantasiegeschichten_v1_28'
+  ];
+  const ACTIVE_SOLVE_VIEWS = new Set(['exercises', 'story', 'template']);
+  const INACTIVITY_LIMIT_MS = 60000;
+  const DAILY_GOAL_TARGET = 3;
+
+  let lastInteractionAt = Date.now();
+  let selectedHistoryDate = getTodayStr();
+  let profileStore = {
+    activeId: 'p_default',
+    profiles: {}
+  };
+
+  state.reviewFlags = state.reviewFlags || {};
+  state.filterReviewOnly = Boolean(state.filterReviewOnly);
+
+  function getTodayStr() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatDurationSec(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const rem = s % 60;
+    if (hrs > 0) {
+      return `${hrs}:${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+    return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function createEmptySnapshot() {
+    return {
+      inputs: {},
+      radios: {},
+      classify: {},
+      ampel: {},
+      speechVar: createDefaultSpeechVariations(),
+      task11Choices: {},
+      task18VerbChoice: {},
+      collapsed: {},
+      collapsedLearn: {},
+      filterOpenOnly: false,
+      filterReviewOnly: false,
+      reviewFlags: {},
+      taskBlockFilter: APP_CONFIG.defaults.taskBlockFilter,
+      goal: ''
+    };
+  }
+
+  function makeProfileEntry(id, name, avatar, snapshot) {
+    const today = getTodayStr();
+    const p = {
+      id,
+      name: String(name || 'Kind 1').trim() || 'Kind 1',
+      avatar: avatar || '🦊',
+      totalSeconds: 0,
+      history: {},
+      snapshot: snapshot || createEmptySnapshot()
+    };
+    p.history[today] = { date: today, seconds: 0, solvedTasks: 0, interactions: 0 };
+    return p;
+  }
+
+  function ensureProfileDayEntry(prof, dateStr) {
+    if (!prof) return null;
+    if (!prof.history || typeof prof.history !== 'object') prof.history = {};
+    const key = dateStr || getTodayStr();
+    if (!prof.history[key]) {
+      prof.history[key] = { date: key, seconds: 0, solvedTasks: 0, interactions: 0 };
+    }
+    return prof.history[key];
+  }
+
+  function countCompletedExercisesFromSnapshot(snap) {
+    if (!snap) return 0;
+    let done = 0;
+    for (let i = 1; i <= 25; i++) {
+      const exId = 'ex' + i;
+      if (EX_STATUS_HANDLERS[exId]) {
+        const st = EX_STATUS_HANDLERS[exId](exId);
+        if (st && (st.state === 'done' || st.state === 'correct')) done++;
+      } else {
+        const st = getExerciseStatus(exId);
+        if (st && (st.state === 'done' || st.state === 'correct')) done++;
+      }
+    }
+    return done;
+  }
+
+  function captureCurrentSnapshot() {
+    const snap = createEmptySnapshot();
+    document.querySelectorAll('.track-progress').forEach(el => {
+      if (el.dataset.key) {
+        snap.inputs[el.dataset.key] = el.type === 'checkbox' ? Boolean(el.checked) : el.value;
+      }
+    });
+    const checkedT1 = document.querySelector('input[name="t1"]:checked');
+    if (checkedT1) snap.radios.t1 = checkedT1.value;
+    const checkedVersengt = document.querySelector('input[name="ls_versengt"]:checked');
+    if (checkedVersengt) snap.radios.ls_versengt = checkedVersengt.value;
+
+    snap.classify = Object.assign({}, state.classifyAnswers);
+    snap.ampel = Object.assign({}, state.ampelStatus);
+    snap.speechVar = Object.assign(createDefaultSpeechVariations(), state.speechVar);
+    snap.task11Choices = Object.assign({}, state.task11Choices);
+    snap.task18VerbChoice = Object.assign({}, state.task18VerbChoice);
+    snap.collapsed = Object.assign({}, state.collapsedCards);
+    snap.collapsedLearn = Object.assign({}, state.collapsedLearnCards);
+    snap.filterOpenOnly = Boolean(state.filterOpenOnly);
+    snap.filterReviewOnly = Boolean(state.filterReviewOnly);
+    snap.reviewFlags = Object.assign({}, state.reviewFlags);
+    snap.taskBlockFilter = state.taskBlockFilter || APP_CONFIG.defaults.taskBlockFilter;
+    const goalEl = document.getElementById('goalInput');
+    snap.goal = goalEl ? goalEl.value : '';
+    return snap;
+  }
+
+  function applySnapshotToDOM(snap) {
+    const s = Object.assign(createEmptySnapshot(), snap || {});
+    document.querySelectorAll('.track-progress').forEach(el => {
+      const k = el.dataset.key;
+      if (!k) return;
+      if (s.inputs && s.inputs[k] !== undefined) {
+        if (el.type === 'checkbox') el.checked = Boolean(s.inputs[k]);
+        else el.value = s.inputs[k];
+      } else {
+        if (el.type === 'checkbox') el.checked = false;
+        else el.value = '';
+      }
+      el.style.borderBottomColor = '';
+      el.style.borderColor = '';
+      el.style.background = '';
+    });
+
+    document.querySelectorAll('input[type="radio"]').forEach(r => {
+      r.checked = false;
+      r.closest('.choice-option')?.classList.remove('selected', 'correct', 'incorrect');
+    });
+    if (s.radios && s.radios.t1) {
+      const r1 = document.querySelector(`input[name="t1"][value="${s.radios.t1}"]`);
+      if (r1) { r1.checked = true; r1.closest('.choice-option')?.classList.add('selected'); }
+    }
+    if (s.radios && s.radios.ls_versengt) {
+      const r2 = document.querySelector(`input[name="ls_versengt"][value="${s.radios.ls_versengt}"]`);
+      if (r2) { r2.checked = true; r2.closest('.choice-option')?.classList.add('selected'); }
+    }
+
+    state.classifyAnswers = Object.assign({}, s.classify);
+    document.querySelectorAll('.classify-item').forEach(item => {
+      item.classList.remove('correct', 'incorrect');
+      item.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      const chosen = state.classifyAnswers[item.dataset.ckey];
+      if (chosen) {
+        const activeBtn = item.querySelector(`.seg-btn[data-val="${chosen}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+      }
+    });
+
+    state.speechVar = Object.assign(createDefaultSpeechVariations(), s.speechVar);
+    state.task11Choices = Object.assign({}, s.task11Choices);
+    state.task18VerbChoice = Object.assign({}, s.task18VerbChoice);
+    renderTask11();
+    renderTask12();
+    renderTask13();
+    renderTask14();
+    renderTask15();
+    renderTask16();
+    renderTask17();
+    renderTask18();
+    renderTask19();
+    renderTask20();
+    renderTask21();
+    renderAllStoryTasks22To25();
+
+    // Re-apply saved input values after dynamic re-render
+    document.querySelectorAll('.track-progress').forEach(el => {
+      const k = el.dataset.key;
+      if (k && s.inputs && s.inputs[k] !== undefined) {
+        if (el.type === 'checkbox') el.checked = Boolean(s.inputs[k]);
+        else el.value = s.inputs[k];
+      }
+    });
+
+    state.ampelStatus = Object.assign({}, s.ampel);
+    document.querySelectorAll('.check-row').forEach(row => {
+      applyAmpelRow(row, state.ampelStatus[row.dataset.check] || null);
+    });
+
+    state.collapsedCards = Object.assign({}, s.collapsed);
+    document.querySelectorAll('.ex-card').forEach(card => {
+      const id = card.dataset.exId;
+      if (id) setCardCollapsed(id, Boolean(state.collapsedCards[id]));
+    });
+
+    state.collapsedLearnCards = Object.assign({}, s.collapsedLearn);
+    document.querySelectorAll('.learn-card').forEach(card => {
+      const id = card.dataset.lcId;
+      if (id) setLearnCardCollapsed(id, Boolean(state.collapsedLearnCards[id]));
+    });
+
+    state.filterOpenOnly = Boolean(s.filterOpenOnly);
+    const fBtn = document.getElementById('filterOpenBtn');
+    if (fBtn) {
+      fBtn.classList.toggle('active', state.filterOpenOnly);
+      fBtn.textContent = state.filterOpenOnly ? APP_CONFIG.labels.filterOpenAll : APP_CONFIG.labels.filterOpenShow;
+    }
+
+    state.filterReviewOnly = Boolean(s.filterReviewOnly);
+    const revFilterBtn = document.getElementById('filterReviewBtn');
+    if (revFilterBtn) revFilterBtn.classList.toggle('active', state.filterReviewOnly);
+
+    state.reviewFlags = Object.assign({}, s.reviewFlags);
+    refreshReviewFlagButtons();
+
+    setTaskBlockFilter(s.taskBlockFilter || APP_CONFIG.defaults.taskBlockFilter);
+    const goalEl = document.getElementById('goalInput');
+    if (goalEl) goalEl.value = s.goal || '';
+
+    updateStoryStats();
+    updateProgress();
+  }
+
+  function getActiveProfile() {
+    if (!profileStore.profiles || typeof profileStore.profiles !== 'object') {
+      profileStore.profiles = {};
+    }
+    if (!profileStore.activeId || !profileStore.profiles[profileStore.activeId]) {
+      const firstId = Object.keys(profileStore.profiles)[0] || 'p_default';
+      if (!profileStore.profiles[firstId]) {
+        profileStore.profiles[firstId] = makeProfileEntry(firstId, 'Kind 1', '🦊', createEmptySnapshot());
+      }
+      profileStore.activeId = firstId;
+    }
+    const active = profileStore.profiles[profileStore.activeId];
+    ensureProfileDayEntry(active, getTodayStr());
+    return active;
+  }
+
+  function persistProfileStore() {
+    try {
+      const active = getActiveProfile();
+      active.snapshot = captureCurrentSnapshot();
+      ensureProfileDayEntry(active, getTodayStr());
+      localStorage.setItem(PROFILE_STORE_KEY, JSON.stringify(profileStore));
+    } catch (e) {
+      // Fallback when storage quota or sandbox blocks writes
+    }
+  }
+
+  function initProfileStoreFromStorage() {
+    try {
+      const rawStore = localStorage.getItem(PROFILE_STORE_KEY);
+      if (rawStore) {
+        const parsed = JSON.parse(rawStore);
+        if (parsed && parsed.profiles && typeof parsed.profiles === 'object') {
+          profileStore.activeId = parsed.activeId || Object.keys(parsed.profiles)[0] || 'p_default';
+          profileStore.profiles = parsed.profiles;
+          const active = getActiveProfile();
+          applySnapshotToDOM(active.snapshot);
+          renderProfileView();
+          return;
+        }
+      }
+    } catch (e) {}
+
+    // Migrate legacy single-user localStorage if present
+    let migratedSnap = null;
+    for (const k of LEGACY_STORAGE_KEYS) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          migratedSnap = JSON.parse(raw);
+          break;
+        }
+      } catch (e) {}
+    }
+
+    const initialProf = makeProfileEntry('p_default', 'Kind 1', '🦊', migratedSnap || createEmptySnapshot());
+    profileStore = {
+      activeId: 'p_default',
+      profiles: { p_default: initialProf }
+    };
+    applySnapshotToDOM(initialProf.snapshot);
+    persistProfileStore();
+    renderProfileView();
+  }
+
+  function switchToProfile(profileId) {
+    if (!profileStore.profiles[profileId]) return;
+    persistProfileStore();
+    profileStore.activeId = profileId;
+    const nextProf = getActiveProfile();
+    selectedHistoryDate = getTodayStr();
+    applySnapshotToDOM(nextProf.snapshot);
+    persistProfileStore();
+    renderProfileView();
+    showToast(`Profil aktiv: ${nextProf.avatar} ${nextProf.name}`);
+  }
+
+  function handleCreateProfile() {
+    const nameInp = document.getElementById('newProfileNameInput');
+    const avSel = document.getElementById('newProfileAvatarSelect');
+    const rawName = (nameInp ? nameInp.value : '').trim();
+    const avatar = avSel ? avSel.value : '🦊';
+    const nextIdx = Object.keys(profileStore.profiles).length + 1;
+    const name = rawName || `Kind ${nextIdx}`;
+    const id = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+
+    persistProfileStore();
+    const freshProf = makeProfileEntry(id, name, avatar, createEmptySnapshot());
+    profileStore.profiles[id] = freshProf;
+    profileStore.activeId = id;
+    if (nameInp) nameInp.value = '';
+    selectedHistoryDate = getTodayStr();
+    applySnapshotToDOM(freshProf.snapshot);
+    persistProfileStore();
+    renderProfileView();
+    showToast(`Profil „${name}“ angelegt`);
+  }
+
+  function handleRenameActiveProfile() {
+    const inp = document.getElementById('renameProfileInput');
+    const nextName = (inp ? inp.value : '').trim();
+    if (!nextName) {
+      showToast('Bitte einen Namen eingeben');
+      return;
+    }
+    const active = getActiveProfile();
+    active.name = nextName;
+    persistProfileStore();
+    renderProfileView();
+    showToast(`Profil umbenannt in „${nextName}“`);
+  }
+
+  function handleDeleteProfile(profileId) {
+    const ids = Object.keys(profileStore.profiles);
+    if (ids.length <= 1) {
+      showToast('Mindestens ein Profil muss erhalten bleiben');
+      return;
+    }
+    if (!profileStore.profiles[profileId]) return;
+    const wasActive = profileStore.activeId === profileId;
+    delete profileStore.profiles[profileId];
+    if (wasActive) {
+      profileStore.activeId = Object.keys(profileStore.profiles)[0];
+      const nextProf = getActiveProfile();
+      applySnapshotToDOM(nextProf.snapshot);
+    }
+    persistProfileStore();
+    renderProfileView();
+    showToast('Profil gelöscht');
+  }
+
+  function markUserInteraction() {
+    lastInteractionAt = Date.now();
+    const active = getActiveProfile();
+    const dayRec = ensureProfileDayEntry(active, getTodayStr());
+    if (dayRec) dayRec.interactions = (dayRec.interactions || 0) + 1;
+    updateSolveTimerBadge();
+  }
+
+  function isActivelySolving() {
+    if (typeof document !== 'undefined' && document.hidden) return false;
+    if (!ACTIVE_SOLVE_VIEWS.has(state.currentView)) return false;
+    if (typeof drawer !== 'undefined' && drawer && drawer.classList.contains('open')) return false;
+    if ((Date.now() - lastInteractionAt) > INACTIVITY_LIMIT_MS) return false;
+    return true;
+  }
+
+  function updateSolveTimerBadge() {
+    const active = getActiveProfile();
+    const solving = isActivelySolving();
+    const timeText = formatDurationSec(active.totalSeconds || 0);
+    const label = solving ? `⏱️ Aktiv · ${timeText}` : `⏸️ Pause · ${timeText}`;
+
+    ['activeSolveTimerBadge', 'profileTimerBadge'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = label;
+      el.classList.toggle('active', solving);
+      el.classList.toggle('paused', !solving);
+    });
+
+    const hBtn = document.getElementById('headerProfileBtn');
+    if (hBtn) {
+      hBtn.textContent = `${active.avatar} ${active.name}`;
+    }
+  }
+
+  function refreshDailyGoalUI() {
+    const active = getActiveProfile();
+    const todayRec = ensureProfileDayEntry(active, getTodayStr());
+    const doneToday = Math.min(DAILY_GOAL_TARGET, todayRec ? (todayRec.solvedTasks || 0) : 0);
+    const pct = Math.round((doneToday / DAILY_GOAL_TARGET) * 100);
+    const lbl = document.getElementById('dailyGoalLabel');
+    const fill = document.getElementById('dailyGoalFill');
+    if (lbl) {
+      lbl.textContent = doneToday >= DAILY_GOAL_TARGET
+        ? `🎯 Tagesziel erreicht (${doneToday}/${DAILY_GOAL_TARGET}) · ${active.name}`
+        : `🎯 Tagesziel: ${doneToday} / ${DAILY_GOAL_TARGET} Aufgaben heute`;
+    }
+    if (fill) fill.style.width = `${pct}%`;
+  }
+
+  function renderProfileView() {
+    const active = getActiveProfile();
+    const heading = document.getElementById('activeProfileHeading');
+    if (heading) heading.textContent = `👤 Aktives Profil: ${active.avatar} ${active.name}`;
+
+    const renameInp = document.getElementById('renameProfileInput');
+    if (renameInp && document.activeElement !== renameInp) renameInp.value = active.name;
+
+    const listEl = document.getElementById('profileListContainer');
+    if (listEl) {
+      const entries = Object.entries(profileStore.profiles);
+      const canDelete = entries.length > 1;
+      listEl.innerHTML = entries.map(([id, p]) => {
+        const isAct = id === profileStore.activeId;
+        const doneTasks = isAct
+          ? countCompletedExercisesFromSnapshot(captureCurrentSnapshot())
+          : countCompletedExercisesFromSnapshot(p.snapshot);
+        const isSel = isAct ? isActivelySolving() : false;
+        return `
+          <div class="profile-row-card ${isAct ? 'active' : ''}">
+            <button type="button" class="profile-select-btn" data-switch-prof="${id}">
+              <div class="profile-row-name">${p.avatar || '🦊'} ${p.name} ${isAct ? '• Aktiv' : ''}</div>
+              <div class="profile-row-meta">✅ ${doneTasks}/25 Aufgaben · ⏱️ ${formatDurationSec(p.totalSeconds || 0)} · ${isSel ? 'Aktiv' : 'Bereit'}</div>
+            </button>
+            ${canDelete ? `<button type="button" class="mini-ctrl-btn" data-del-prof="${id}" aria-label="Profil löschen">🗑️</button>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-switch-prof]').forEach(btn => {
+        btn.addEventListener('click', () => switchToProfile(btn.dataset.switchProf));
+      });
+      listEl.querySelectorAll('[data-del-prof]').forEach(btn => {
+        btn.addEventListener('click', () => handleDeleteProfile(btn.dataset.delProf));
+      });
+    }
+
+    renderHistorySection(active);
+    updateSolveTimerBadge();
+    refreshDailyGoalUI();
+  }
+
+  function renderHistorySection(activeProf) {
+    const prof = activeProf || getActiveProfile();
+    const picker = document.getElementById('historyDatePicker');
+    const detail = document.getElementById('historyDayDetail');
+    const listBox = document.getElementById('historyDayList');
+    if (!picker || !detail || !listBox) return;
+
+    if (!selectedHistoryDate) selectedHistoryDate = getTodayStr();
+    picker.value = selectedHistoryDate;
+
+    const hist = prof.history || {};
+    const rec = hist[selectedHistoryDate] || { date: selectedHistoryDate, seconds: 0, solvedTasks: 0, interactions: 0 };
+    const totalWeekSec = Object.values(hist).reduce((acc, item) => acc + (Number(item.seconds) || 0), 0);
+
+    detail.innerHTML = `
+      <div>📆 Tag: <strong>${selectedHistoryDate}</strong> (${prof.avatar} ${prof.name})</div>
+      <div style="margin-top:4px;">⏱️ Aktive Zeit: <strong>${formatDurationSec(rec.seconds || 0)}</strong> · ✅ Erledigte Aufgaben: <strong>${rec.solvedTasks || 0}</strong></div>
+      <div style="margin-top:2px;font-size:0.8rem;color:var(--text-muted);">Gesamte erfasste Zeit im Profil: <strong>${formatDurationSec(totalWeekSec)}</strong></div>
+    `;
+
+    const dates = Object.keys(hist).sort().reverse();
+    if (!dates.length) {
+      listBox.innerHTML = '<div style="font-size:0.82rem;color:var(--text-muted);">Noch keine Tageseinträge vorhanden.</div>';
+      return;
+    }
+
+    listBox.innerHTML = dates.map(dStr => {
+      const item = hist[dStr];
+      const isSel = dStr === selectedHistoryDate;
+      return `
+        <div class="history-day-item ${isSel ? 'selected' : ''}" data-hdate="${dStr}">
+          <span>📅 ${dStr}</span>
+          <span>⏱️ ${formatDurationSec(item.seconds || 0)} · ✅ ${item.solvedTasks || 0}</span>
+        </div>
+      `;
+    }).join('');
+
+    listBox.querySelectorAll('[data-hdate]').forEach(row => {
+      row.addEventListener('click', () => {
+        selectedHistoryDate = row.dataset.hdate;
+        renderHistorySection(prof);
+      });
+    });
+  }
+
+  function exportJsonBackup() {
+    persistProfileStore();
+    const payload = {
+      app: 'Fantasiegeschichten – Lernen & Üben',
+      version: APP_CONFIG.version,
+      exportedAt: new Date().toISOString(),
+      store: profileStore
+    };
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const filename = `fantasiegeschichten-${APP_CONFIG.version}-backup-${getTodayStr()}.json`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), APP_CONFIG.limits.urlRevokeDelayMs);
+    const infoEl = document.getElementById('backupStatusInfo');
+    if (infoEl) infoEl.textContent = `Letztes Backup exportiert: ${filename}`;
+    closeDrawer();
+    showToast(`Backup gespeichert: ${filename}`);
+  }
+
+  function handleJsonBackupFileChange(evt) {
+    const file = evt.target && evt.target.files && evt.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        const incomingStore = (parsed && parsed.store && parsed.store.profiles)
+          ? parsed.store
+          : ((parsed && parsed.profiles) ? parsed : null);
+        if (!incomingStore || !incomingStore.profiles || typeof incomingStore.profiles !== 'object') {
+          showToast('Ungültiges Backup-Format');
+          return;
+        }
+        const mergedProfiles = Object.assign({}, profileStore.profiles);
+        Object.entries(incomingStore.profiles).forEach(([pid, pdata]) => {
+          if (pdata && typeof pdata === 'object') {
+            mergedProfiles[pid] = Object.assign(
+              makeProfileEntry(pid, pdata.name || 'Spieler', pdata.avatar || '🦊', createEmptySnapshot()),
+              pdata
+            );
+          }
+        });
+        const nextActiveId = mergedProfiles[incomingStore.activeId]
+          ? incomingStore.activeId
+          : Object.keys(mergedProfiles)[0];
+        profileStore = {
+          activeId: nextActiveId,
+          profiles: mergedProfiles
+        };
+        const active = getActiveProfile();
+        applySnapshotToDOM(active.snapshot);
+        persistProfileStore();
+        renderProfileView();
+        const infoEl = document.getElementById('backupStatusInfo');
+        if (infoEl) infoEl.textContent = `Backup geladen (${Object.keys(mergedProfiles).length} Profile aktiv).`;
+        showToast('JSON-Backup erfolgreich geladen');
+      } catch (err) {
+        showToast('Backup konnte nicht gelesen werden');
+      } finally {
+        evt.target.value = '';
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function refreshReviewFlagButtons() {
+    document.querySelectorAll('.review-flag-btn[data-rev-ex]').forEach(btn => {
+      const exId = btn.dataset.revEx;
+      const flagged = Boolean(state.reviewFlags && state.reviewFlags[exId]);
+      btn.classList.toggle('flagged', flagged);
+      btn.textContent = flagged ? '★ Nochmal üben' : '☆ Nochmal üben';
+    });
+  }
+
+  document.querySelectorAll('.review-flag-btn[data-rev-ex]').forEach(btn => {
+    btn.addEventListener('click', (evt) => {
+      evt.stopPropagation();
+      const exId = btn.dataset.revEx;
+      state.reviewFlags[exId] = !state.reviewFlags[exId];
+      refreshReviewFlagButtons();
+      refreshExerciseOverview();
+      persistProfileStore();
+      saveState();
+    });
+  });
+
+  document.getElementById('filterReviewBtn')?.addEventListener('click', () => {
+    state.filterReviewOnly = !state.filterReviewOnly;
+    document.getElementById('filterReviewBtn')?.classList.toggle('active', state.filterReviewOnly);
+    refreshExerciseOverview();
+    persistProfileStore();
+    saveState();
+  });
+
+  // Hook into `refreshExerciseOverview` to record daily completed tasks & apply review filter
+  const _origRefreshExerciseOverview = refreshExerciseOverview;
+  refreshExerciseOverview = function() {
+    _origRefreshExerciseOverview();
+    let doneCount = 0;
+    Object.keys(EX_META).forEach(exId => {
+      const st = getExerciseStatus(exId);
+      const card = document.getElementById('card-' + exId);
+      if (st.state === 'done' || st.state === 'correct') doneCount++;
+      if (card && state.filterReviewOnly && !state.reviewFlags[exId]) {
+        card.classList.add('filtered-hidden');
+      }
+    });
+    const active = getActiveProfile();
+    const todayRec = ensureProfileDayEntry(active, getTodayStr());
+    if (todayRec) {
+      todayRec.solvedTasks = Math.max(todayRec.solvedTasks || 0, doneCount);
+    }
+    refreshDailyGoalUI();
+  };
+
+  // Story completeness check in Story Studio
+  document.getElementById('checkStoryCompletenessBtn')?.addEventListener('click', () => {
+    const box = document.getElementById('studioCompletenessBox');
+    if (!box) return;
+    const title = (document.getElementById('stTitleInput')?.value || '').trim();
+    const start = (document.getElementById('stStartInput')?.value || '').trim();
+    const mid = (document.getElementById('stMidInput')?.value || '').trim();
+    const end = (document.getElementById('stEndInput')?.value || '').trim();
+    const full = (document.getElementById('stFullText')?.value || '').trim();
+    const hasQuotes = /[„"]/.test(full) && /[“"]/.test(full);
+
+    const missing = [];
+    if (!title) missing.push('Überschrift');
+    if (!start) missing.push('1. Textanfang (Ort & Held)');
+    if (!mid) missing.push('2. Spannende Stelle (Problem, Gegner & Aktion)');
+    if (!end) missing.push('3. Textende (Lösung)');
+    if (!full) missing.push('Gesamttext im Schreibfeld');
+    else if (!hasQuotes) missing.push('Wörtliche Rede mit Anführungszeichen („…“)');
+
+    box.style.display = 'block';
+    if (!missing.length) {
+      box.innerHTML = '✅ <strong>Alles vollständig!</strong> Überschrift, Bauplan-Teile, Gesamttext und wörtliche Rede sind vorhanden.';
+    } else {
+      box.innerHTML = `💡 <strong>Noch ergänzen:</strong> ${missing.join(' · ')}.`;
+    }
+  });
+
+  // Bind Profile, History & Backup controls
+  document.getElementById('headerProfileBtn')?.addEventListener('click', () => switchView('profile'));
+  document.getElementById('backFromProfileBtn')?.addEventListener('click', () => switchView('exercises'));
+  document.getElementById('createProfileBtn')?.addEventListener('click', handleCreateProfile);
+  document.getElementById('renameProfileBtn')?.addEventListener('click', handleRenameActiveProfile);
+  document.getElementById('historyTodayBtn')?.addEventListener('click', () => {
+    selectedHistoryDate = getTodayStr();
+    renderHistorySection();
+  });
+  document.getElementById('historyDatePicker')?.addEventListener('change', (e) => {
+    if (e.target.value) {
+      selectedHistoryDate = e.target.value;
+      renderHistorySection();
+    }
+  });
+  document.getElementById('exportJsonBackupBtn')?.addEventListener('click', exportJsonBackup);
+  document.getElementById('footerExportJsonBtn')?.addEventListener('click', exportJsonBackup);
+  document.getElementById('drawerExportJsonBtn')?.addEventListener('click', exportJsonBackup);
+  document.getElementById('importJsonBackupBtn')?.addEventListener('click', () => {
+    document.getElementById('jsonBackupFileInput')?.click();
+  });
+  document.getElementById('drawerImportJsonBtn')?.addEventListener('click', () => {
+    closeDrawer();
+    document.getElementById('jsonBackupFileInput')?.click();
+  });
+  document.getElementById('jsonBackupFileInput')?.addEventListener('change', handleJsonBackupFileChange);
+
+  // Track user interactions & run 1s active solve timer
+  ['pointerdown', 'keydown', 'input', 'touchstart'].forEach(evtName => {
+    document.addEventListener(evtName, markUserInteraction, { passive: true });
+  });
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      updateSolveTimerBadge();
+      persistProfileStore();
+    });
+  }
+
+  setInterval(() => {
+    if (isActivelySolving()) {
+      const active = getActiveProfile();
+      active.totalSeconds = (Number(active.totalSeconds) || 0) + 1;
+      const dayRec = ensureProfileDayEntry(active, getTodayStr());
+      if (dayRec) {
+        dayRec.seconds = (Number(dayRec.seconds) || 0) + 1;
+      }
+      persistProfileStore();
+      if (state.currentView === 'profile') {
+        renderHistorySection(active);
+      }
+    }
+    updateSolveTimerBadge();
+  }, 1000);
+
+  // Keep profileStore synced whenever saveState() is called
+  const _origSaveState = saveState;
+  saveState = function() {
+    _origSaveState();
+    if (typeof persistProfileStore === 'function') {
+      persistProfileStore();
+    }
+  };
+
   try {
     renderAllStoryTasks22To25();
-    loadState();
+    initProfileStoreFromStorage();
   } catch (err) {
     console.error('Initialisierungsfehler:', err);
     if (typeof updateProgress === 'function') updateProgress();
