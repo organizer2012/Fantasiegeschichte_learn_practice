@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.33 — Übersichtlichere Aufgabenbedienung
+
+- Die Übungsübersicht bietet einen gemeinsamen Umschalter zum Ein- und Ausklappen aller sichtbaren Aufgaben.
+- Die Themenblockauswahl verwendet kürzere, klarere Bezeichnungen.
+
 ## v1.32 — Mobile Ansicht und bessere Bedienbarkeit
 
 - Die Darstellung passt Header, Profil, Fortschritt und tägliches Ziel auf schmalen Bildschirmen kompakter an.
