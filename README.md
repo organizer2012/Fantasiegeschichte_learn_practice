@@ -13,6 +13,7 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 - Vier Aufgabenvarianten zu Fantasiegeschichten: Figuren beschreiben, Adjektive ergänzen, wörtliche Rede üben, Bauplan ausfüllen und eine eigene Meinung formulieren; mit Musterlösungen, Fortschrittsanzeige und konkreten Tipps zu den Teilaufgaben
 - Thematisch gruppierte PDF-Downloads für Übungen und Lösungen, Lernmaterial, eigene Geschichte und Schreibvorlagen
 - Weiterführende Lern- und Übungsangebote, filterbar nach Schreib- und Grammatikportalen, Schreibwerkstätten sowie Wörterbüchern
+- Mobil optimierte Darstellung mit kompakter Kopfleiste, angepasstem Fußbereich und Bedienung zum Ein- und Ausklappen von Aufgaben per Eingabetaste oder Leertaste
 - Speichert Eingaben lokal im Browser; die Anwendung benötigt kein Konto
 
 ## Verwenden

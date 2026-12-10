@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.32 — Mobile Ansicht und bessere Bedienbarkeit
+
+- Die Darstellung passt Header, Profil, Fortschritt und tägliches Ziel auf schmalen Bildschirmen kompakter an.
+- Aufgaben lassen sich mit Eingabetaste oder Leertaste ein- und ausklappen.
+
 ## v1.31 — Profile, Lernzeit und Sicherung
 
 - Neue Lernprofile mit Namen und Avataren ermöglichen getrennte Lernstände und ein Umschalten zwischen verschiedenen Spielern.
