@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.35)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.36)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.35) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.36) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1870,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.35</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.36</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3492,8 +3492,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.35',
-    storageKey: 'fantasiegeschichten_v1_35',
+    version: 'v1.36',
+    storageKey: 'fantasiegeschichten_v1_36',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -5616,9 +5616,10 @@
       const visibleCount = Array.from(wrap.querySelectorAll('.ex-card')).filter(
         c => !c.classList.contains('filtered-hidden') && !c.classList.contains('block-hidden')
       ).length;
-      wrap.classList.toggle('block-wrapper-empty', activeBlk === 'all' && visibleCount === 0);
-      if (activeBlk !== 'all') {
-        wrap.classList.toggle('block-wrapper-empty', blkId !== activeBlk);
+      if (activeBlk === 'all') {
+        wrap.classList.toggle('block-wrapper-empty', visibleCount === 0);
+      } else {
+        wrap.classList.toggle('block-wrapper-empty', blkId !== activeBlk || visibleCount === 0);
       }
     });
   }
@@ -7189,9 +7190,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_35';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_36';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_35',
+    'fantasiegeschichten_v1_36',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
@@ -7803,6 +7804,7 @@
         card.classList.add('filtered-hidden');
       }
     });
+    if (typeof syncBlockWrappersVisibility === 'function') syncBlockWrappersVisibility();
     const active = getActiveProfile();
     const todayRec = ensureProfileDayEntry(active, getTodayStr());
     if (todayRec) {
