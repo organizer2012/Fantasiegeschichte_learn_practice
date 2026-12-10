@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.40 — Übersichtlichere PDF-Übungen
+
+- Die PDF-Übungen und Lösungen ordnen die Aufgaben jetzt in klar gekennzeichnete Bereiche für Bauplan und Ideen, wörtliche Rede, Präteritum und Lektüre sowie Geschichten. Die Aufgaben werden innerhalb der Bereiche übersichtlich durchnummeriert.
+
 ## v1.39 — Korrekte Nummerierung der Geschichtenaufgaben
 
 - Die vier Aufgaben zu Fantasiegeschichten werden jetzt durchgehend als Aufgaben 22 bis 25 nummeriert, auch in den PDF-Übersichten.
