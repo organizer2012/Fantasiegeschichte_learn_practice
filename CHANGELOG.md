@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.36 — Zuverlässigere Aufgabenfilter
+
+- Beim Filtern werden nicht gewählte oder leere Themenblöcke ausgeblendet. Sichtbare Aufgaben bleiben beim Wechsel der Filter korrekt zusammenhängend.
+
 ## v1.35 — Zuverlässigere Themenblöcke
 
 - Die Aufgaben werden in allen Themenbereichen korrekt eingeordnet und bleiben beim Ein- und Ausklappen sowie beim Filtern zuverlässig zusammenhängend.
