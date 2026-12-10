@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.33)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.34)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.33) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.34) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1280,6 +1280,58 @@
   .card.ex-card.state-review { border-left-color: var(--danger); }
   .card.ex-card.filtered-hidden { display: none; }
 
+
+  /* Surrounding Block Boxes in "Alle" mode */
+  .ex-block-wrapper {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 12px 6px;
+    margin-bottom: 16px;
+  }
+  .ex-block-wrapper-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 4px 4px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ex-block-wrapper-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .ex-block-toggle-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--primary);
+    background: var(--surface);
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 34px;
+    white-space: nowrap;
+  }
+  .ex-block-toggle-btn:active {
+    background: var(--primary-light);
+  }
+  .view-section.single-block-mode .ex-block-wrapper {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 0;
+  }
+  .view-section.single-block-mode .ex-block-wrapper-header {
+    display: none;
+  }
+  .ex-block-wrapper.block-wrapper-empty {
+    display: none;
+  }
+
   /* Compact Thematic Task Block Dropdown (Mobile-friendly) */
   .ex-block-row {
     display: flex;
@@ -1818,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.33</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.34</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -2206,7 +2258,13 @@
 
 
       <!-- Task 1: Multiple Choice Bauplan & Merkmale -->
-      <div class="card ex-card state-open" data-ex-id="ex1" data-ex-block="b1" id="card-ex1">
+      
+      <div class="ex-block-wrapper" data-block-wrapper="b1" id="block-wrapper-b1">
+        <div class="ex-block-wrapper-header">
+          <h3 class="ex-block-wrapper-title">Bauplan & Ideen</h3>
+          <button type="button" class="ex-block-toggle-btn" data-toggle-block="b1">▾ Alle auf-/zuklappen</button>
+        </div>
+<div class="card ex-card state-open" data-ex-id="ex1" data-ex-block="b1" id="card-ex1">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 1: Was gehört in jede Fantasiegeschichte?</h2>
@@ -2216,6 +2274,14 @@
               <button type="button" class="review-flag-btn" data-rev-ex="ex1" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
+
+
+
+
+
+
+      </div>
+
           <span class="ex-chevron" aria-hidden="true">▾</span>
         </div>
         <div class="ex-card-body">
@@ -2356,16 +2422,48 @@
       </div>
 
       <!-- Task 4: Wörtliche Rede – Satz- und Redezeichen einsetzen -->
-      <div class="card ex-card state-open" data-ex-id="ex4" data-ex-block="b2" id="card-ex4">
+      
+      <div class="ex-block-wrapper" data-block-wrapper="b2" id="block-wrapper-b2">
+        <div class="ex-block-wrapper-header">
+          <h3 class="ex-block-wrapper-title">Wörtliche Rede</h3>
+          <button type="button" class="ex-block-toggle-btn" data-toggle-block="b2">▾ Alle auf-/zuklappen</button>
+        </div>
+<div class="card ex-card state-open" data-ex-id="ex4" data-ex-block="b2" id="card-ex4">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 4: Wörtliche Rede – Satz- und Redezeichen einsetzen</h2>
+            <h2 class="card-title">Aufgabe 1: Wörtliche Rede – Satz- und Redezeichen einsetzen</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex4">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex4">Noch nicht bearbeitet</span>
               <button type="button" class="review-flag-btn" data-rev-ex="ex4" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      </div>
+
           <span class="ex-chevron" aria-hidden="true">▾</span>
         </div>
         <div class="ex-card-body">
@@ -2414,16 +2512,30 @@
       </div>
 
       <!-- Task 5: Verben in die 1. Vergangenheit (Präteritum) setzen -->
-      <div class="card ex-card state-open" data-ex-id="ex5" data-ex-block="b3" id="card-ex5">
+      
+      <div class="ex-block-wrapper" data-block-wrapper="b3" id="block-wrapper-b3">
+        <div class="ex-block-wrapper-header">
+          <h3 class="ex-block-wrapper-title">Präteritum & Lektüre</h3>
+          <button type="button" class="ex-block-toggle-btn" data-toggle-block="b3">▾ Alle auf-/zuklappen</button>
+        </div>
+<div class="card ex-card state-open" data-ex-id="ex5" data-ex-block="b3" id="card-ex5">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 5: Verben in die 1. Vergangenheit (Präteritum) setzen</h2>
+            <h2 class="card-title">Aufgabe 1: Verben in die 1. Vergangenheit (Präteritum) setzen</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex5">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex5">Noch nicht bearbeitet</span>
               <button type="button" class="review-flag-btn" data-rev-ex="ex5" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
+
+
+
+
+
+
+      </div>
+
           <span class="ex-chevron" aria-hidden="true">▾</span>
         </div>
         <div class="ex-card-body">
@@ -2453,7 +2565,7 @@
       <div class="card ex-card state-open" data-ex-id="ex6" data-ex-block="b2" id="card-ex6">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 6: Text überarbeiten – Adjektive, Satzanfänge & Ort</h2>
+            <h2 class="card-title">Aufgabe 2: Text überarbeiten – Adjektive, Satzanfänge & Ort</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex6">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex6">Noch nicht bearbeitet</span>
@@ -2480,7 +2592,7 @@
       <div class="card ex-card state-open" data-ex-id="ex7" data-ex-block="b1" id="card-ex7">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 7: Mein Bauplan für eine eigene Fantasiegeschichte</h2>
+            <h2 class="card-title">Aufgabe 4: Mein Bauplan für eine eigene Fantasiegeschichte</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex7">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex7">Noch nicht bearbeitet</span>
@@ -2568,7 +2680,7 @@
       <div class="card ex-card state-open" data-ex-id="ex8" data-ex-block="b3" id="card-ex8">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 8: Lektüre-Snacks – Genau lesen &amp; Wortbedeutung</h2>
+            <h2 class="card-title">Aufgabe 2: Lektüre-Snacks – Genau lesen &amp; Wortbedeutung</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex8">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex8">Noch nicht bearbeitet</span>
@@ -2620,7 +2732,7 @@
       <div class="card ex-card state-open" data-ex-id="ex9" data-ex-block="b3" id="card-ex9">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 9: Fehler im Satz berichtigen</h2>
+            <h2 class="card-title">Aufgabe 3: Fehler im Satz berichtigen</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex9">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex9">Noch nicht bearbeitet</span>
@@ -2646,7 +2758,7 @@
       <div class="card ex-card state-open" data-ex-id="ex10" data-ex-block="b3" id="card-ex10">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 10: Richtig oder falsch?</h2>
+            <h2 class="card-title">Aufgabe 4: Richtig oder falsch?</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex10">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex10">Noch nicht bearbeitet</span>
@@ -2700,7 +2812,7 @@
       <div class="card ex-card state-open" data-ex-id="ex11" data-ex-block="b2" id="card-ex11">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 11: Sprechblasen – Satzzeichen &amp; Redeverb wählen</h2>
+            <h2 class="card-title">Aufgabe 3: Sprechblasen – Satzzeichen &amp; Redeverb wählen</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex11">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex11">Noch nicht bearbeitet</span>
@@ -2724,7 +2836,7 @@
       <div class="card ex-card state-open" data-ex-id="ex12" data-ex-block="b2" id="card-ex12">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 12: Fachbegriffe zur wörtlichen Rede</h2>
+            <h2 class="card-title">Aufgabe 4: Fachbegriffe zur wörtlichen Rede</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex12">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex12">Noch nicht bearbeitet</span>
@@ -2772,7 +2884,7 @@
       <div class="card ex-card state-open" data-ex-id="ex13" data-ex-block="b2" id="card-ex13">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 13: Satzzeichen und Zeichen der wörtlichen Rede einsetzen</h2>
+            <h2 class="card-title">Aufgabe 5: Satzzeichen und Zeichen der wörtlichen Rede einsetzen</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex13">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex13">Noch nicht bearbeitet</span>
@@ -2796,7 +2908,7 @@
       <div class="card ex-card state-open" data-ex-id="ex14" data-ex-block="b2" id="card-ex14">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 14: Fehler finden &amp; Sätze richtig aufschreiben</h2>
+            <h2 class="card-title">Aufgabe 6: Fehler finden &amp; Sätze richtig aufschreiben</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex14">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex14">Noch nicht bearbeitet</span>
@@ -2820,7 +2932,7 @@
       <div class="card ex-card state-open" data-ex-id="ex15" data-ex-block="b2" id="card-ex15">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 15: Wortfeld „sagen“ – Purzelwörter &amp; wörtliche Rede</h2>
+            <h2 class="card-title">Aufgabe 7: Wortfeld „sagen“ – Purzelwörter &amp; wörtliche Rede</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex15">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex15">Noch nicht bearbeitet</span>
@@ -2844,7 +2956,7 @@
       <div class="card ex-card state-open" data-ex-id="ex16" data-ex-block="b2" id="card-ex16">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 16: Dialoge, Stimmung, Zeitform, Spannung &amp; Sprechpausen</h2>
+            <h2 class="card-title">Aufgabe 8: Dialoge, Stimmung, Zeitform, Spannung &amp; Sprechpausen</h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex16">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex16">Noch nicht bearbeitet</span>
@@ -2869,7 +2981,7 @@
       <div class="card ex-card state-open" data-ex-id="ex17" data-ex-block="b2" id="card-ex17">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 17: Begleitsatz umstellen (Voran- ↔ Nachgestellt ↔ Eingeschoben) <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <h2 class="card-title">Aufgabe 9: Begleitsatz umstellen (Voran- ↔ Nachgestellt ↔ Eingeschoben) <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex17">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex17">Noch nicht bearbeitet</span>
@@ -2893,7 +3005,7 @@
       <div class="card ex-card state-open" data-ex-id="ex18" data-ex-block="b2" id="card-ex18">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 18: „sagen“ durch treffende Verben ersetzen (Stimmungs-Match) <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <h2 class="card-title">Aufgabe 10: „sagen“ durch treffende Verben ersetzen (Stimmungs-Match) <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex18">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex18">Noch nicht bearbeitet</span>
@@ -2917,7 +3029,7 @@
       <div class="card ex-card state-open" data-ex-id="ex19" data-ex-block="b2" id="card-ex19">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 19: Dialoge lebendiger gestalten („statt ‚und dann sagte er‘“) <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <h2 class="card-title">Aufgabe 11: Dialoge lebendiger gestalten („statt ‚und dann sagte er‘“) <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex19">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex19">Noch nicht bearbeitet</span>
@@ -2941,7 +3053,7 @@
       <div class="card ex-card state-open" data-ex-id="ex20" data-ex-block="b2" id="card-ex20">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 20: Zwei-Figuren-Minidialog vervollständigen <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <h2 class="card-title">Aufgabe 12: Zwei-Figuren-Minidialog vervollständigen <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex20">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex20">Noch nicht bearbeitet</span>
@@ -2965,7 +3077,7 @@
       <div class="card ex-card state-open" data-ex-id="ex21" data-ex-block="b2" id="card-ex21">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 21: Fehlersuche im Fantasie-Dialog <span class="ergaenzung-badge">Ergänzung</span></h2>
+            <h2 class="card-title">Aufgabe 13: Fehlersuche im Fantasie-Dialog <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex21">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex21">Noch nicht bearbeitet</span>
@@ -2987,16 +3099,30 @@
 
 
       <!-- Aufgaben 22–25: Geschichte untersuchen & weiterschreiben (4 Varianten als eigene Aufgaben) -->
-      <div class="card ex-card state-open" data-ex-id="ex22" data-ex-block="b4" id="card-ex22">
+      
+      <div class="ex-block-wrapper" data-block-wrapper="b4" id="block-wrapper-b4">
+        <div class="ex-block-wrapper-header">
+          <h3 class="ex-block-wrapper-title">Geschichten</h3>
+          <button type="button" class="ex-block-toggle-btn" data-toggle-block="b4">▾ Alle auf-/zuklappen</button>
+        </div>
+<div class="card ex-card state-open" data-ex-id="ex22" data-ex-block="b4" id="card-ex22">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 22: Der unbekannte Dieb <span class="ergaenzung-badge">Variante 1</span></h2>
+            <h2 class="card-title">Aufgabe 1: Der unbekannte Dieb <span class="ergaenzung-badge">Variante 1</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex22">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex22">0 von 5 Unteraufgaben</span>
               <button type="button" class="review-flag-btn" data-rev-ex="ex22" title="Aufgabe für später markieren">☆ Nochmal üben</button>
             </div>
           </div>
+
+
+
+
+
+
+      </div>
+
           <span class="ex-chevron" aria-hidden="true">▾</span>
         </div>
         <div class="ex-card-body" id="story-task-body-22"></div>
@@ -3005,7 +3131,7 @@
       <div class="card ex-card state-open" data-ex-id="ex23" data-ex-block="b4" id="card-ex23">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 23: Der verschwundene Stern <span class="ergaenzung-badge">Variante 2</span></h2>
+            <h2 class="card-title">Aufgabe 2: Der verschwundene Stern <span class="ergaenzung-badge">Variante 2</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex23">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex23">0 von 5 Unteraufgaben</span>
@@ -3020,7 +3146,7 @@
       <div class="card ex-card state-open" data-ex-id="ex24" data-ex-block="b4" id="card-ex24">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 24: Das flüsternde Baumhaus <span class="ergaenzung-badge">Variante 3</span></h2>
+            <h2 class="card-title">Aufgabe 3: Das flüsternde Baumhaus <span class="ergaenzung-badge">Variante 3</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex24">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex24">0 von 5 Unteraufgaben</span>
@@ -3035,7 +3161,7 @@
       <div class="card ex-card state-open" data-ex-id="ex25" data-ex-block="b4" id="card-ex25">
         <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
-            <h2 class="card-title">Aufgabe 25: Die geheimnisvolle Flöte <span class="ergaenzung-badge">Variante 4</span></h2>
+            <h2 class="card-title">Aufgabe 4: Die geheimnisvolle Flöte <span class="ergaenzung-badge">Variante 4</span></h2>
             <div class="ex-head-meta">
               <span class="ex-status-badge" id="badge-ex25">⚪ Offen</span>
               <span class="ex-preview-note" id="note-ex25">0 von 5 Unteraufgaben</span>
@@ -3439,8 +3565,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.33',
-    storageKey: 'fantasiegeschichten_v1_33',
+    version: 'v1.34',
+    storageKey: 'fantasiegeschichten_v1_34',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -4313,7 +4439,7 @@
 
       } else {
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 1: Was gehört in jede Fantasiegeschichte? (Kreuze an)', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Bauplan & Ideen · Aufgabe 1: Was gehört in jede Fantasiegeschichte? (Kreuze an)', 'bold 23px sans-serif', '#111827');
           y += 6;
           const opts1 = [
             'Sie besteht nur aus echten Nachrichten aus der Zeitung und schreibt alles in der Zukunft.',
@@ -4329,7 +4455,7 @@
         }, mode === 'solved' ? 330 : 260);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 2: Lückentext – Der rote Faden & Gestaltung', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Bauplan & Ideen · Aufgabe 2: Lückentext – Der rote Faden & Gestaltung', 'bold 23px sans-serif', '#111827');
           drawParagraph('Wortbank: Präteritum • Gegenspieler • magischen • Adjektive • Überschrift', 'italic 20px sans-serif', '#4b5563');
           y += 6;
           const gapText = mode === 'solved'
@@ -4339,7 +4465,7 @@
         }, 330);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 3: Bausteine dem Bauplan zuordnen (Kreuze an)', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Bauplan & Ideen · Aufgabe 3: Bausteine dem Bauplan zuordnen (Kreuze an)', 'bold 23px sans-serif', '#111827');
           y += 6;
           const rows = [
             { text: 'a) „Eine schillernde, geheimnisvolle Unterwasserwelt“', ans: 'ort' },
@@ -4360,7 +4486,7 @@
         }, 480);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 4: Wörtliche Rede – Satz- und Redezeichen einsetzen', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Wörtliche Rede · Aufgabe 1: Wörtliche Rede – Satz- und Redezeichen einsetzen', 'bold 23px sans-serif', '#111827');
           y += 4;
           const wrItems = [
             { q: 'a) Jule fragt Kannst du mir dein Lineal leihen', a: 'Jule fragt: „Kannst du mir dein Lineal leihen?“' },
@@ -4382,7 +4508,7 @@
         }, 520);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 5: Verben in die 1. Vergangenheit (Präteritum) setzen', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Präteritum & Lektüre · Aufgabe 1: Verben in die 1. Vergangenheit (Präteritum) setzen', 'bold 23px sans-serif', '#111827');
           y += 6;
           const verbText = mode === 'solved'
             ? 'Die kleine Waldfee ging (gehen) tief in den Zauberwald. Dort sah (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich sprang (springen) ein riesiger Waldtroll hinter einem Baum hervor und rief (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee hob (heben) ihren Zauberstab und sprach (sprechen) einen geheimen Zauberspruch.'
@@ -4391,7 +4517,7 @@
         }, 320);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 6: Text überarbeiten – Adjektive, Satzanfänge & Ort', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Wörtliche Rede · Aufgabe 2: Text überarbeiten – Adjektive, Satzanfänge & Ort', 'bold 23px sans-serif', '#111827');
           drawParagraph('Entwurf: „Tim ging in den Wald. Und dann sah er ein Haus. Und dann sagte eine Hexe: ‚Geh weg!‘“', 'italic 20px sans-serif', '#374151');
           drawParagraph('Überarbeite den Text (Ort genau beschreiben, Adjektive, andere Satzanfänge & Redeverb):', '20px sans-serif', '#1f2937');
           if (mode === 'solved') {
@@ -4402,7 +4528,7 @@
         }, 300);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 7: Mein Bauplan für Fantasiegeschichten (Eintragblatt)', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Bauplan & Ideen · Aufgabe 4: Mein Bauplan für Fantasiegeschichten (Eintragblatt)', 'bold 23px sans-serif', '#111827');
           const bpFields = CONTENT_REGISTRY.bauplanSteps.map(s => ({ label: s.task7Label, ex: s.task7Example }));
           bpFields.forEach(f => {
             ensureSpace(75);
@@ -4417,7 +4543,7 @@
 
         // Aufgaben 8-10 (Lektüre-Snacks)
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 8: Lektüre-Snacks – Genau lesen & Wortbedeutung', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Präteritum & Lektüre · Aufgabe 2: Lektüre-Snacks – Genau lesen & Wortbedeutung', 'bold 23px sans-serif', '#111827');
           drawParagraph('a) Welches neue Geräusch kennt Lumi noch nicht?  b) „versengtem“ im Text bedeutet: [ ] angebrannt  [ ] frisch  [ ] feucht', '20px sans-serif', '#1f2937');
           drawParagraph('c) Woher kommt das kratzende Geräusch genau?', '20px sans-serif', '#1f2937');
           if (mode === 'solved') {
@@ -4428,13 +4554,13 @@
         }, 260);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 9: Fehler im Satz berichtigen', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Präteritum & Lektüre · Aufgabe 3: Fehler im Satz berichtigen', 'bold 23px sans-serif', '#111827');
           drawParagraph('„War das überhaupt ein Tier? Oder gar einer der ____________ (statt Waldwesen), von denen ____________ (statt Kette) ihr erzählt hatte?“', '20px sans-serif', '#1f2937');
           drawSolutionNote('Lösung: 1. Waldtrolle (statt Waldwesen) – 2. Zottel (statt Kette)');
         }, 180);
 
         drawCardBlock(() => {
-          drawParagraph('Aufgabe 10: Richtig oder falsch zur Lektürestelle?', 'bold 23px sans-serif', '#111827');
+          drawParagraph('Präteritum & Lektüre · Aufgabe 4: Richtig oder falsch zur Lektürestelle?', 'bold 23px sans-serif', '#111827');
           drawParagraph('a) Lumi greift sofort eine Graugans an.   b) Das Wesen wäscht Schneckenhäuser.', '20px sans-serif', '#1f2937');
           drawParagraph('c) Das Wesen hat einen buschigen, schwarz-weiß gestreiften Schwanz.   d) Lumi hält es für einen Dachs.', '20px sans-serif', '#1f2937');
           drawSolutionNote('Lösung: a) falsch – b) richtig – c) richtig – d) falsch (sie denkt an Waldtrolle, von denen Zottel erzählt hat).');
@@ -4444,7 +4570,7 @@
         const sVar = (typeof state !== 'undefined' && state.speechVar) ? state.speechVar : { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 };
         const set11 = VAR_11_SETS[(sVar.v11 || 0) % VAR_11_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 11: Sprechblasen – Satzzeichen & Redeverb (${set11.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 3: Sprechblasen – Satzzeichen & Redeverb (${set11.badge})`, 'bold 23px sans-serif', '#111827');
           set11.items.forEach(it => {
             ensureSpace(70);
             drawParagraph(`Sprechblase: „${it.bubble.replace(/[.!?]$/, '')} …“  [ ] .   [ ] ?   [ ] !   | Verb: ____________`, '20px sans-serif', '#1f2937', 4, 30);
@@ -4456,7 +4582,7 @@
 
         const set12 = VAR_12_SETS[(sVar.v12 || 0) % VAR_12_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 12: Fachbegriffe zur wörtlichen Rede (${set12.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 4: Fachbegriffe zur wörtlichen Rede (${set12.badge})`, 'bold 23px sans-serif', '#111827');
           drawParagraph(set12.html.replace(/<[^>]+>/g, ''), 'italic 20px sans-serif', '#374151');
           drawParagraph('a) Wer und wie spricht? [ ] Redebegleitsatz  [ ] Wörtliche Rede   b) Was genau wird gesagt? [ ] Redebegleitsatz  [ ] Wörtliche Rede', '20px sans-serif', '#1f2937');
           drawParagraph('c) Merksatz: In der _________________________ erfährt der Leser, was genau jemand sagt.', '20px sans-serif', '#1f2937');
@@ -4465,7 +4591,7 @@
 
         const set13 = VAR_13_SETS[(sVar.v13 || 0) % VAR_13_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 13: Satz- und Redezeichen einsetzen (${set13.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 5: Satz- und Redezeichen einsetzen (${set13.badge})`, 'bold 23px sans-serif', '#111827');
           set13.items.forEach(it => {
             ensureSpace(75);
             drawParagraph(it.prompt, '20px sans-serif', '#1f2937', 4, 28);
@@ -4479,7 +4605,7 @@
 
         const set14 = VAR_14_SETS[(sVar.v14 || 0) % VAR_14_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 14: Fehler finden & Sätze richtig aufschreiben (${set14.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 6: Fehler finden & Sätze richtig aufschreiben (${set14.badge})`, 'bold 23px sans-serif', '#111827');
           set14.items.forEach(it => {
             ensureSpace(80);
             drawParagraph(it.wrong, '20px sans-serif', '#1f2937', 4, 28);
@@ -4493,7 +4619,7 @@
 
         const set15 = VAR_15_SETS[(sVar.v15 || 0) % VAR_15_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 15: Wortfeld „sagen“ & wörtliche Rede (${set15.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 7: Wortfeld „sagen“ & wörtliche Rede (${set15.badge})`, 'bold 23px sans-serif', '#111827');
           set15.items.forEach(it => {
             ensureSpace(75);
             const label = it.scrambled ? `Purzelwort: ${it.scrambled} -> ________________` : it.prompt;
@@ -4508,7 +4634,7 @@
 
         const set16 = VAR_16_SETS[(sVar.v16 || 0) % VAR_16_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 16: Dialoge, Stimmung, Zeitform & Sprechpausen (${set16.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 8: Dialoge, Stimmung, Zeitform & Sprechpausen (${set16.badge})`, 'bold 23px sans-serif', '#111827');
           drawParagraph(set16.moodPrompt, '20px sans-serif', '#1f2937', 4, 28);
           drawParagraph(set16.tensePrompt, '20px sans-serif', '#1f2937', 4, 28);
           drawParagraph(set16.pausePrompt, '20px sans-serif', '#1f2937', 4, 28);
@@ -4521,7 +4647,7 @@
 
         const set17 = VAR_17_SETS[(sVar.v17 || 0) % VAR_17_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 17: Begleitsatz umstellen (${set17.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 9: Begleitsatz umstellen (${set17.badge})`, 'bold 23px sans-serif', '#111827');
           drawParagraph(set17.given.replace(/<[^>]+>/g, ''), 'italic 20px sans-serif', '#374151', 4, 28);
           drawParagraph(set17.afterPrompt, '20px sans-serif', '#1f2937', 4, 28);
           if (mode === 'solved') { drawParagraph('-> ' + set17.afterAns, 'bold 19px sans-serif', '#0f766e', 16, 28); } else { drawWriteLines(1); }
@@ -4531,7 +4657,7 @@
 
         const set18 = VAR_18_SETS[(sVar.v18 || 0) % VAR_18_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 18: „sagen“ ersetzen – Stimmungs-Match (${set18.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 10: „sagen“ ersetzen – Stimmungs-Match (${set18.badge})`, 'bold 23px sans-serif', '#111827');
           drawParagraph('Szene: ' + set18.scene, '20px sans-serif', '#1f2937', 4, 28);
           drawParagraph('Auswahl: ' + set18.options.map(o => '[ ] ' + o.label).join('   ') + '   | Begründung:', '20px sans-serif', '#1f2937', 4, 28);
           if (mode === 'solved') { drawSolutionNote(`Lösung: ${set18.correctVerb} – ${set18.reasonHint}`); } else { drawWriteLines(1); }
@@ -4539,21 +4665,21 @@
 
         const set19 = VAR_19_SETS[(sVar.v19 || 0) % VAR_19_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 19: Dialoge lebendiger gestalten (${set19.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 11: Dialoge lebendiger gestalten (${set19.badge})`, 'bold 23px sans-serif', '#111827');
           drawParagraph('Trockener Dialog: ' + set19.dry, 'italic 20px sans-serif', '#374151', 4, 28);
           if (mode === 'solved') { drawSolutionNote('Beispiel: ' + set19.example); } else { drawWriteLines(2); }
         }, 260);
 
         const set20 = VAR_20_SETS[(sVar.v20 || 0) % VAR_20_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 20: Zwei-Figuren-Minidialog vervollständigen (${set20.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 12: Zwei-Figuren-Minidialog vervollständigen (${set20.badge})`, 'bold 23px sans-serif', '#111827');
           drawParagraph(set20.clues.replace(/<br>/g, ' | ').replace(/<[^>]+>/g, ''), '20px sans-serif', '#1f2937', 4, 28);
           if (mode === 'solved') { drawSolutionNote(`${set20.line1Ans} / ${set20.line2Ans}`); } else { drawWriteLines(2); }
         }, 260);
 
         const set21 = VAR_21_SETS[(sVar.v21 || 0) % VAR_21_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Aufgabe 21: Fehlersuche im Fantasie-Dialog (${set21.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 13: Fehlersuche im Fantasie-Dialog (${set21.badge})`, 'bold 23px sans-serif', '#111827');
           set21.items.forEach(it => {
             ensureSpace(75);
             drawParagraph(it.wrong, '20px sans-serif', '#1f2937', 4, 28);
@@ -4564,7 +4690,7 @@
         STORY_VARIANTS_22_25.forEach(v => {
           const n = v.taskNum;
           drawCardBlock(() => {
-            drawParagraph(`Aufgabe ${n}: ${v.heading}`, 'bold 23px sans-serif', '#111827');
+            drawParagraph(`Geschichten · Aufgabe ${n}: ${v.heading}`, 'bold 23px sans-serif', '#111827');
             drawParagraph(v.partA, '19.5px sans-serif', '#1f2937', 4, 28);
             drawParagraph(`${n}.1 ${v.q1Title}`, 'bold 19.5px sans-serif', '#111827', 4, 28);
             if (mode === 'solved') { drawSolutionNote(`${n}.1: ${v.sol1}`); } else { drawWriteLines(1); }
@@ -5436,6 +5562,7 @@
       updateContextualHintForCard(exId, st);
     });
 
+    if (typeof syncBlockWrappersVisibility === 'function') syncBlockWrappersVisibility();
     const statsEl = document.getElementById('exOverviewStats');
     if (statsEl) {
       statsEl.textContent = `${doneCount} von ${APP_CONFIG.limits.totalExercises} erledigt · ${openCount} noch offen`;
@@ -5533,12 +5660,49 @@
     });
   }
 
-  function setTaskBlockFilter(blockId) {
+
+  document.querySelectorAll('.ex-block-toggle-btn[data-toggle-block]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const blkId = btn.dataset.toggleBlock;
+      const cardsInBlk = Array.from(document.querySelectorAll(`.ex-card[data-ex-block="${blkId}"]`)).filter(
+        c => !c.classList.contains('filtered-hidden') && !c.classList.contains('block-hidden')
+      );
+      const target = cardsInBlk.length > 0 ? cardsInBlk : Array.from(document.querySelectorAll(`.ex-card[data-ex-block="${blkId}"]`));
+      const anyExpanded = target.some(c => !c.classList.contains('collapsed'));
+      const nextCollapsed = anyExpanded;
+      target.forEach(c => {
+        if (c.dataset.exId) setCardCollapsed(c.dataset.exId, nextCollapsed);
+      });
+      btn.textContent = nextCollapsed ? '▾ Alle aufklappen' : '▴ Alle zuklappen';
+      saveState();
+    });
+  });
+
+  function syncBlockWrappersVisibility() {
+    const exSection = document.getElementById('view-exercises');
+    const activeBlk = state.taskBlockFilter || 'all';
+    if (exSection) {
+      exSection.classList.toggle('single-block-mode', activeBlk !== 'all');
+    }
+    document.querySelectorAll('.ex-block-wrapper[data-block-wrapper]').forEach(wrap => {
+      const blkId = wrap.dataset.blockWrapper;
+      const visibleCount = Array.from(wrap.querySelectorAll('.ex-card')).filter(
+        c => !c.classList.contains('filtered-hidden') && !c.classList.contains('block-hidden')
+      ).length;
+      wrap.classList.toggle('block-wrapper-empty', activeBlk === 'all' && visibleCount === 0);
+      if (activeBlk !== 'all') {
+        wrap.classList.toggle('block-wrapper-empty', blkId !== activeBlk);
+      }
+    });
+  }
+
+    function setTaskBlockFilter(blockId) {
     const nextBlk = blockId || 'all';
     state.taskBlockFilter = nextBlk;
     const sel = document.getElementById('exBlockSelect');
     if (sel) sel.value = nextBlk;
     refreshExerciseOverview();
+    syncBlockWrappersVisibility();
   }
 
   const exBlockSelect = document.getElementById('exBlockSelect');
@@ -6840,7 +7004,7 @@
   // =========================================================================
   const STORY_VARIANTS_22_25 = [
     {
-      taskNum: 22,
+      taskNum: 1,
       heading: "Der unbekannte Dieb",
       partA: "Vor langer Zeit gab es zwischen zwei hohen Bergen ein bezauberndes und duftendes Blumendorf. Die Blumen leuchteten in allen Farben. In diesem Dorf wohnte eine Fee namens Elara. Sie sah wunderschön aus.",
       q1Title: "Wie sah die Fee aus? Beschreibe das Aussehen der Fee (Größe, Haare, Kleidung) und ihre Eigenschaften.",
@@ -6871,7 +7035,7 @@
       sol5: "Individuelle Begründung (z. B. weil der Zauberstab am Ende alles rettet und der Ort magisch beschrieben ist)."
     },
     {
-      taskNum: 23,
+      taskNum: 2,
       heading: "Der verschwundene Stern",
       partA: "Hoch über den Wolken lag ein glitzerndes Sternendorf. Überall funkelten kleine Lichter. Dort lebte der Sternenwächter Leo. Er wirkte freundlich und wachsam.",
       q1Title: "Wie sah der Sternenwächter aus? Beschreibe Aussehen (Umhang, Mütze, Laterne) und Eigenschaften.",
@@ -6902,7 +7066,7 @@
       sol5: "Individuelle Begründung (z. B. weil die Idee mit dem Spiegel spannend ist und das Licht gerettet wird)."
     },
     {
-      taskNum: 24,
+      taskNum: 3,
       heading: "Das flüsternde Baumhaus",
       partA: "Tief im alten Eichenwald stand ein gemütliches Baumhaus. Zwischen den Blättern pfiff leise der Wind. Dort wohnte die Waldläuferin Mira. Sie sah sportlich und fröhlich aus.",
       q1Title: "Wie sah die Waldläuferin aus? Beschreibe Aussehen (Stiefel, Rucksack, Haare) und Eigenschaften.",
@@ -6933,7 +7097,7 @@
       sol5: "Individuelle Begründung (z. B. weil der Konflikt friedlich und klug gelöst wird)."
     },
     {
-      taskNum: 25,
+      taskNum: 4,
       heading: "Die geheimnisvolle Flöte",
       partA: "Am Rand eines kristallklaren Sees lag ein kleines Fischerdorf. Das Wasser glitzerte in der Sonne. Dort lebte der Musikant Ben. Er sah freundlich und abenteuerlustig aus.",
       q1Title: "Wie sah der Musikant aus? Beschreibe Aussehen (Hemd, Hut, Flöte) und Eigenschaften.",
@@ -7098,9 +7262,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_33';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_34';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_33',
+    'fantasiegeschichten_v1_34',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
