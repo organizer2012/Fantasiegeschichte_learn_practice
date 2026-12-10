@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.38 — Zuverlässigerer Bearbeitungsstand
+
+- Die Fortschrittsanzeige berücksichtigt jetzt alle Eingaben, Auswahlfelder und Markierungen in der Übungsansicht und zeigt einen zusammenhängenden Bearbeitungsstand.
+
 ## v1.37 — Zuverlässigere Aufgabenfilter
 
 - Aufgaben lassen sich jetzt zuverlässiger nach offenem Status, Themenblock und Markierung „Nochmal üben“ filtern. Nicht passende oder leere Themenblöcke werden ausgeblendet.
