@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.37)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.38)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.37) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.38) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1870,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.37</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.38</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3492,8 +3492,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.37',
-    storageKey: 'fantasiegeschichten_v1_37',
+    version: 'v1.38',
+    storageKey: 'fantasiegeschichten_v1_38',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -3908,25 +3908,55 @@
     });
   });
 
-  function updateProgress() {
-    let answered = 0;
-    const trackEls = document.querySelectorAll('.track-progress');
-    const total = 2 + 10 + trackEls.length;
+  function getAllEditableFieldsMeta() {
+    // 1. Distinct radio groups across the app
+    const radioNames = new Set();
+    document.querySelectorAll('input[type="radio"][name]').forEach(r => {
+      if (r.name) radioNames.add(r.name);
+    });
 
-    if (document.querySelector('input[name="t1"]:checked')) answered++;
-    if (document.querySelector('input[name="ls_versengt"]:checked')) answered++;
-    answered += Object.keys(state.classifyAnswers).length;
-
-    trackEls.forEach(el => {
-      if (el.type === 'checkbox') {
-        if (el.checked) answered++;
-      } else if (el.value.trim().length > 0) {
-        answered++;
+    let radioAnswered = 0;
+    radioNames.forEach(rName => {
+      if (document.querySelector(`input[type="radio"][name="${rName}"]:checked`)) {
+        radioAnswered++;
       }
     });
 
-    progressPill.textContent = `${answered} / ${total}`;
-    progressFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    // 2. All segmented classification blocks (.classify-item[data-ckey])
+    const classifyEls = Array.from(document.querySelectorAll('.classify-item[data-ckey]'));
+    let classifyAnswered = 0;
+    classifyEls.forEach(item => {
+      const key = item.dataset.ckey;
+      if (key && state.classifyAnswers && state.classifyAnswers[key]) {
+        classifyAnswered++;
+      }
+    });
+
+    // 3. All tracked inputs/textareas/checkboxes/selects (.track-progress)
+    const trackEls = Array.from(document.querySelectorAll('.track-progress'));
+    let trackAnswered = 0;
+    trackEls.forEach(el => {
+      if (el.type === 'checkbox') {
+        if (el.checked) trackAnswered++;
+      } else if (el.tagName === 'SELECT') {
+        if (String(el.value || '').trim().length > 0) trackAnswered++;
+      } else if (String(el.value || '').trim().length > 0) {
+        trackAnswered++;
+      }
+    });
+
+    const answered = radioAnswered + classifyAnswered + trackAnswered;
+    const total = radioNames.size + classifyEls.length + trackEls.length;
+    return { answered, total };
+  }
+
+  function updateProgress() {
+    const { answered, total } = getAllEditableFieldsMeta();
+    const safeTotal = Math.max(0, total);
+    const pct = safeTotal > 0 ? Math.min(100, Math.round((answered / safeTotal) * 100)) : 0;
+
+    progressPill.textContent = `${answered} / ${safeTotal}`;
+    progressFill.style.width = `${pct}%`;
     if (typeof refreshExerciseOverview === 'function') refreshExerciseOverview();
   }
 
@@ -7195,9 +7225,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_37';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_38';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_37',
+    'fantasiegeschichten_v1_38',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
