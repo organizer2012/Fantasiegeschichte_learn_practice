@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.36)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.37)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.36) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.37) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1870,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.36</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.37</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3492,8 +3492,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.36',
-    storageKey: 'fantasiegeschichten_v1_36',
+    version: 'v1.37',
+    storageKey: 'fantasiegeschichten_v1_37',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -5459,13 +5459,17 @@
     let doneCount = 0;
     let openCount = 0;
     const badgeLabels = APP_CONFIG.labels.statusBadges;
+    const activeBlk = state.taskBlockFilter || 'all';
+    const reviewActive = Boolean(state.filterReviewOnly);
+    const revFlags = state.reviewFlags || {};
 
-    Object.keys(EX_META).forEach(exId => {
+    for (let i = 1; i <= APP_CONFIG.limits.totalExercises; i++) {
+      const exId = 'ex' + i;
       const st = getExerciseStatus(exId);
       const card = document.getElementById('card-' + exId);
       const badge = document.getElementById('badge-' + exId);
       const note = document.getElementById('note-' + exId);
-      if (!card || !badge || !note) return;
+      if (!card || !badge || !note) continue;
 
       card.classList.remove('state-open', 'state-partial', 'state-done', 'state-correct', 'state-review');
       card.classList.add('state-' + st.state);
@@ -5480,14 +5484,15 @@
         openCount++;
       }
 
-      const hideCard = state.filterOpenOnly && (st.state === 'done' || st.state === 'correct');
-      card.classList.toggle('filtered-hidden', hideCard);
-      const activeBlk = state.taskBlockFilter || 'all';
+      const hideByOpen = Boolean(state.filterOpenOnly) && (st.state === 'done' || st.state === 'correct');
+      const hideByReview = reviewActive && !revFlags[exId];
+      card.classList.toggle('filtered-hidden', hideByOpen || hideByReview);
+
       const hideByBlock = activeBlk !== 'all' && card.dataset.exBlock !== activeBlk;
       card.classList.toggle('block-hidden', hideByBlock);
 
       updateContextualHintForCard(exId, st);
-    });
+    }
 
     if (typeof syncBlockWrappersVisibility === 'function') syncBlockWrappersVisibility();
     const statsEl = document.getElementById('exOverviewStats');
@@ -7190,9 +7195,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_36';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_37';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_36',
+    'fantasiegeschichten_v1_37',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
@@ -7793,24 +7798,26 @@
 
   // Hook into `refreshExerciseOverview` to record daily completed tasks & apply review filter
   const _origRefreshExerciseOverview = refreshExerciseOverview;
+  let _inRefreshOverview = false;
   refreshExerciseOverview = function() {
-    _origRefreshExerciseOverview();
-    let doneCount = 0;
-    Object.keys(EX_META).forEach(exId => {
-      const st = getExerciseStatus(exId);
-      const card = document.getElementById('card-' + exId);
-      if (st.state === 'done' || st.state === 'correct') doneCount++;
-      if (card && state.filterReviewOnly && !state.reviewFlags[exId]) {
-        card.classList.add('filtered-hidden');
+    if (_inRefreshOverview) return;
+    _inRefreshOverview = true;
+    try {
+      _origRefreshExerciseOverview();
+      let doneCount = 0;
+      for (let i = 1; i <= APP_CONFIG.limits.totalExercises; i++) {
+        const st = getExerciseStatus('ex' + i);
+        if (st.state === 'done' || st.state === 'correct') doneCount++;
       }
-    });
-    if (typeof syncBlockWrappersVisibility === 'function') syncBlockWrappersVisibility();
-    const active = getActiveProfile();
-    const todayRec = ensureProfileDayEntry(active, getTodayStr());
-    if (todayRec) {
-      todayRec.solvedTasks = Math.max(todayRec.solvedTasks || 0, doneCount);
+      const active = getActiveProfile();
+      const todayRec = ensureProfileDayEntry(active, getTodayStr());
+      if (todayRec) {
+        todayRec.solvedTasks = Math.max(todayRec.solvedTasks || 0, doneCount);
+      }
+      refreshDailyGoalUI();
+    } finally {
+      _inRefreshOverview = false;
     }
-    refreshDailyGoalUI();
   };
 
   // Story completeness check in Story Studio
