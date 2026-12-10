@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.39)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.40)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.39) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.40) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1870,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.39</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.40</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3492,8 +3492,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.39',
-    storageKey: 'fantasiegeschichten_v1_39',
+    version: 'v1.40',
+    storageKey: 'fantasiegeschichten_v1_40',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -4287,6 +4287,18 @@
         }
       }
 
+      function drawBlockBanner(blockTitle) {
+        ensureSpace(64);
+        ctx.fillStyle = '#ede9fe';
+        ctx.fillRect(marginX, y - 4, contentW, 44);
+        ctx.fillStyle = '#5b21b6';
+        ctx.fillRect(marginX, y - 4, 8, 44);
+        ctx.font = 'bold 23px sans-serif';
+        ctx.fillStyle = '#4c1d95';
+        ctx.fillText(`Bereich: ${blockTitle}`, marginX + 20, y + 25);
+        y += 54;
+      }
+
       function drawCardBlock(drawFn, estimatedHeight) {
         ensureSpace(estimatedHeight);
         const startY = y;
@@ -4311,35 +4323,35 @@
         }
       }
 
-      function drawWriteLines(count = 3) {
-        y += 6;
+      function drawWriteLines(count = 2) {
+        y += 4;
         for (let l = 0; l < count; l++) {
-          ensureSpace(40);
+          ensureSpace(36);
           ctx.strokeStyle = '#6b7280';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(marginX + 22, y + 18);
-          ctx.lineTo(W - marginX - 22, y + 18);
+          ctx.moveTo(marginX + 22, y + 16);
+          ctx.lineTo(W - marginX - 22, y + 16);
           ctx.stroke();
-          y += 38;
+          y += 34;
         }
       }
 
       function drawSolutionNote(text) {
         if (mode !== 'solved') return;
-        ctx.font = 'bold 20px sans-serif';
+        ctx.font = 'bold 19px sans-serif';
         const lines = wrapCanvasText(ctx, text, contentW - 64);
-        const boxH = lines.length * 27 + 18;
+        const boxH = lines.length * 26 + 16;
         ensureSpace(boxH + 14);
         ctx.fillStyle = '#ccfbf1';
         ctx.fillRect(marginX + 22, y - 6, contentW - 44, boxH);
         ctx.fillStyle = '#0d9488';
         ctx.fillRect(marginX + 22, y - 6, 6, boxH);
         ctx.fillStyle = '#134e4a';
-        let sy = y + 18;
+        let sy = y + 17;
         for (const l of lines) {
           ctx.fillText(l, marginX + 38, sy);
-          sy += 27;
+          sy += 26;
         }
         y += boxH + 10;
       }
@@ -4395,9 +4407,15 @@
         }, 480);
 
       } else {
+        const sVar = (typeof state !== 'undefined' && state.speechVar) ? state.speechVar : createDefaultSpeechVariations();
+
+        // =====================================================================
+        // BEREICH 1: BAUPLAN & IDEEN (Aufgaben 1–4 aufsteigend)
+        // =====================================================================
+        drawBlockBanner('Bauplan & Ideen (Aufgaben 1–4)');
+
         drawCardBlock(() => {
-          drawParagraph('Bauplan & Ideen · Aufgabe 1: Was gehört in jede Fantasiegeschichte? (Kreuze an)', 'bold 23px sans-serif', '#111827');
-          y += 6;
+          drawParagraph('Bauplan & Ideen · Aufgabe 1: Was gehört in jede Fantasiegeschichte?', 'bold 22px sans-serif', '#111827');
           const opts1 = [
             'Sie besteht nur aus echten Nachrichten aus der Zeitung und schreibt alles in der Zukunft.',
             'Sie spielt an einem magischen Ort, hat einen Helden, ein Problem, einen Gegenspieler, ein magisches Ding und eine spannende Aktion.',
@@ -4406,260 +4424,267 @@
           ];
           opts1.forEach((opt, idx) => {
             const mark = (mode === 'solved' && idx === 1) ? '[X]' : '[  ]';
-            drawParagraph(`${mark}  ${opt}`, '20px sans-serif', '#1f2937', 10, 30);
+            drawParagraph(`${mark}  ${opt}`, '19.5px sans-serif', '#1f2937', 8, 27);
           });
-          drawSolutionNote('Lösung: Die zweite Aussage beschreibt die wichtigsten Bausteine einer Fantasiegeschichte.');
-        }, mode === 'solved' ? 330 : 260);
+          drawSolutionNote('Lösung: Die zweite Aussage ist richtig (magischer Ort, Held, Problem, Gegenspieler, magisches Ding, spannende Aktion).');
+        }, 280);
 
         drawCardBlock(() => {
-          drawParagraph('Bauplan & Ideen · Aufgabe 2: Lückentext – Der rote Faden & Gestaltung', 'bold 23px sans-serif', '#111827');
-          drawParagraph('Wortbank: Präteritum • Gegenspieler • magischen • Adjektive • Überschrift', 'italic 20px sans-serif', '#4b5563');
-          y += 6;
+          drawParagraph('Bauplan & Ideen · Aufgabe 2: Lückentext – Der rote Faden & Gestaltung', 'bold 22px sans-serif', '#111827');
+          drawParagraph('Wortbank: Präteritum • Gegenspieler • magischen • Adjektive • Überschrift', 'italic 19px sans-serif', '#4b5563', 0, 26);
           const gapText = mode === 'solved'
             ? 'Jede Fantasiegeschichte beginnt mit einer neugierig machenden Überschrift. Danach beschreiben wir den magischen Ort und stellen unsere Hauptperson vor. Für Spannung sorgt ein gefährlicher Gegenspieler, der das Vorhaben des Helden stört. Damit sich der Leser alles genau vorstellen kann, nutzen wir viele passende Adjektive und erzählen die Geschichte in der 1. Vergangenheit, dem Präteritum.'
             : 'Jede Fantasiegeschichte beginnt mit einer neugierig machenden ___________________. Danach beschreiben wir den ___________________ Ort und stellen unsere Hauptperson vor. Für Spannung sorgt ein gefährlicher ___________________, der das Vorhaben des Helden stört. Damit sich der Leser alles genau vorstellen kann, nutzen wir viele passende ___________________ und erzählen die Geschichte in der 1. Vergangenheit, dem ___________________.';
-          drawParagraph(gapText, '21px sans-serif', '#1f2937', 0, 36);
-        }, 330);
+          drawParagraph(gapText, '20px sans-serif', '#1f2937', 0, 32);
+          drawSolutionNote('Lösung: 1. Überschrift – 2. magischen – 3. Gegenspieler – 4. Adjektive – 5. Präteritum');
+        }, 280);
 
         drawCardBlock(() => {
-          drawParagraph('Bauplan & Ideen · Aufgabe 3: Bausteine dem Bauplan zuordnen (Kreuze an)', 'bold 23px sans-serif', '#111827');
-          y += 6;
+          drawParagraph('Bauplan & Ideen · Aufgabe 3: Bausteine dem Bauplan zuordnen', 'bold 22px sans-serif', '#111827');
           const rows = [
-            { text: 'a) „Eine schillernde, geheimnisvolle Unterwasserwelt“', ans: 'ort' },
-            { text: 'b) „Ein mächtiger, golden leuchtender Dreizack“', ans: 'ding' },
-            { text: 'c) „Den riesigen Waldtroll mit einem Rätsel überlisten“', ans: 'aktion' },
-            { text: 'd) „Ein tiefes, düsteres Schloss auf einem hohen Berg“', ans: 'ort' },
-            { text: 'e) „Ein alter Zauberkessel, in dem bunte Tränke blubbern“', ans: 'ding' },
-            { text: 'f) „Sich unsichtbar machen und den goldenen Schlüssel retten“', ans: 'aktion' }
+            { text: 'a) „Eine schillernde, geheimnisvolle Unterwasserwelt“', ans: 'ort', lbl: 'Magischer Ort' },
+            { text: 'b) „Ein mächtiger, golden leuchtender Dreizack“', ans: 'ding', lbl: 'Magisches Ding' },
+            { text: 'c) „Den riesigen Waldtroll mit einem Rätsel überlisten“', ans: 'aktion', lbl: 'Aktion' },
+            { text: 'd) „Ein tiefes, düsteres Schloss auf einem hohen Berg“', ans: 'ort', lbl: 'Magischer Ort' },
+            { text: 'e) „Ein alter Zauberkessel, in dem bunte Tränke blubbern“', ans: 'ding', lbl: 'Magisches Ding' },
+            { text: 'f) „Sich unsichtbar machen und den goldenen Schlüssel retten“', ans: 'aktion', lbl: 'Aktion' }
           ];
           rows.forEach(r => {
-            ensureSpace(70);
-            drawParagraph(r.text, '20px sans-serif', '#1f2937', 6, 28);
+            ensureSpace(64);
+            drawParagraph(r.text, '19.5px sans-serif', '#1f2937', 4, 26);
             const b1 = (mode === 'solved' && r.ans === 'ort') ? '[X]' : '[  ]';
             const b2 = (mode === 'solved' && r.ans === 'ding') ? '[X]' : '[  ]';
             const b3 = (mode === 'solved' && r.ans === 'aktion') ? '[X]' : '[  ]';
-            drawParagraph(`${b1} Magischer Ort     ${b2} Magisches Ding     ${b3} Aktion`, '19px sans-serif', '#374151', 24, 32);
+            drawParagraph(`${b1} Magischer Ort     ${b2} Magisches Ding     ${b3} Aktion`, '18.5px sans-serif', '#374151', 18, 28);
+          });
+          drawSolutionNote('Lösung: a) Magischer Ort – b) Magisches Ding – c) Aktion – d) Magischer Ort – e) Magisches Ding – f) Aktion');
+        }, 430);
+
+        drawCardBlock(() => {
+          drawParagraph('Bauplan & Ideen · Aufgabe 4: Mein Bauplan für eine eigene Fantasiegeschichte', 'bold 22px sans-serif', '#111827');
+          CONTENT_REGISTRY.bauplanSteps.forEach(step => {
+            ensureSpace(68);
+            drawParagraph(step.task7Label, 'bold 19.5px sans-serif', '#111827', 0, 26);
+            if (mode === 'solved') {
+              drawParagraph('Beispiel: ' + step.task7Example, '19px sans-serif', '#0f766e', 14, 26);
+            } else {
+              drawWriteLines(1);
+            }
           });
         }, 480);
 
+        // =====================================================================
+        // BEREICH 2: WÖRTLICHE REDE (Aufgaben 1–13 aufsteigend)
+        // =====================================================================
+        drawBlockBanner('Wörtliche Rede (Aufgaben 1–13)');
+
         drawCardBlock(() => {
-          drawParagraph('Wörtliche Rede · Aufgabe 1: Wörtliche Rede – Satz- und Redezeichen einsetzen', 'bold 23px sans-serif', '#111827');
-          y += 4;
+          drawParagraph('Wörtliche Rede · Aufgabe 1: Wörtliche Rede – Satz- und Redezeichen einsetzen', 'bold 22px sans-serif', '#111827');
           const wrItems = [
             { q: 'a) Jule fragt Kannst du mir dein Lineal leihen', a: 'Jule fragt: „Kannst du mir dein Lineal leihen?“' },
             { q: 'b) Er meckert Heute muss ich mein Zimmer aufräumen', a: 'Er meckert: „Heute muss ich mein Zimmer aufräumen!“' },
             { q: 'c) Lisa sagt Morgen gehen wir ins Kino', a: 'Lisa sagt: „Morgen gehen wir ins Kino.“' },
             { q: 'd) Die Frau jammert Ich habe meine Brille verloren', a: 'Die Frau jammert: „Ich habe meine Brille verloren!“' },
-            { q: 'e) Das Wetter ist heute so wunderbar sonnig sagt Aki', a: '„Das Wetter ist heute so wunderbar sonnig!“, sagt Aki.' },
-            { q: 'f) Ich liebe die Schatzsuche sagt Aki', a: '„Ich liebe die Schatzsuche“, sagt Aki.' }
+            { q: 'e) Das Wetter ist heute so wunderbar sonnig sagt Aki (nachgestellt)', a: '„Das Wetter ist heute so wunderbar sonnig!“, sagt Aki.' },
+            { q: 'f) Ich liebe die Schatzsuche sagt Aki (nachgestellt)', a: '„Ich liebe die Schatzsuche“, sagt Aki.' }
           ];
           wrItems.forEach(item => {
-            ensureSpace(85);
-            drawParagraph(item.q, '20px sans-serif', '#1f2937');
+            ensureSpace(72);
+            drawParagraph(item.q, '19.5px sans-serif', '#1f2937', 0, 26);
             if (mode === 'solved') {
-              drawParagraph('-> ' + item.a, 'bold 20px sans-serif', '#0f766e', 16, 32);
+              drawParagraph('-> ' + item.a, 'bold 19.5px sans-serif', '#0f766e', 14, 27);
             } else {
               drawWriteLines(1);
             }
           });
-        }, 520);
+        }, 450);
 
         drawCardBlock(() => {
-          drawParagraph('Präteritum & Lektüre · Aufgabe 1: Verben in die 1. Vergangenheit (Präteritum) setzen', 'bold 23px sans-serif', '#111827');
-          y += 6;
-          const verbText = mode === 'solved'
-            ? 'Die kleine Waldfee ging (gehen) tief in den Zauberwald. Dort sah (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich sprang (springen) ein riesiger Waldtroll hinter einem Baum hervor und rief (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee hob (heben) ihren Zauberstab und sprach (sprechen) einen geheimen Zauberspruch.'
-            : 'Die kleine Waldfee _____________ (gehen) tief in den Zauberwald. Dort _____________ (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich _____________ (springen) ein riesiger Waldtroll hinter einem Baum hervor und _____________ (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee _____________ (heben) ihren Zauberstab und _____________ (sprechen) einen geheimen Zauberspruch.';
-          drawParagraph(verbText, '20px sans-serif', '#1f2937', 0, 36);
-        }, 320);
-
-        drawCardBlock(() => {
-          drawParagraph('Wörtliche Rede · Aufgabe 2: Text überarbeiten – Adjektive, Satzanfänge & Ort', 'bold 23px sans-serif', '#111827');
-          drawParagraph('Entwurf: „Tim ging in den Wald. Und dann sah er ein Haus. Und dann sagte eine Hexe: ‚Geh weg!‘“', 'italic 20px sans-serif', '#374151');
-          drawParagraph('Überarbeite den Text (Ort genau beschreiben, Adjektive, andere Satzanfänge & Redeverb):', '20px sans-serif', '#1f2937');
+          drawParagraph('Wörtliche Rede · Aufgabe 2: Text überarbeiten – Adjektive, Satzanfänge & Ort', 'bold 22px sans-serif', '#111827');
+          drawParagraph('Entwurf: „Tim ging in den Wald. Und dann sah er ein Haus. Und dann sagte eine Hexe: ‚Geh weg!‘“', 'italic 19.5px sans-serif', '#374151', 0, 27);
           if (mode === 'solved') {
-            drawSolutionNote('Beispiel: „Vorsichtig schlich der mutige Tim in den düsteren, nebligen Zauberwald. Es roch nach feuchtem Moos. Plötzlich entdeckte er ein schiefes, geheimnisvolles Hexenhaus und eine schreckliche Hexe brüllte: ‚Verschwinde sofort!‘“');
+            drawSolutionNote('Beispiel: „Vorsichtig schlich der mutige Tim in den düsteren, nebligen Zauberwald. Es roch nach feuchtem Moos. Plötzlich entdeckte er ein schiefes, geheimnisvolles Hexenhaus und eine schreckliche Hexe brüllte: ‚Verschwinde sofort aus meinem Wald!‘“');
           } else {
             drawWriteLines(3);
           }
-        }, 300);
+        }, 250);
 
-        drawCardBlock(() => {
-          drawParagraph('Bauplan & Ideen · Aufgabe 4: Mein Bauplan für Fantasiegeschichten (Eintragblatt)', 'bold 23px sans-serif', '#111827');
-          const bpFields = CONTENT_REGISTRY.bauplanSteps.map(s => ({ label: s.task7Label, ex: s.task7Example }));
-          bpFields.forEach(f => {
-            ensureSpace(75);
-            drawParagraph(f.label, 'bold 20px sans-serif', '#111827');
-            if (mode === 'solved') {
-              drawParagraph('Beispiel: ' + f.ex, '20px sans-serif', '#0f766e', 16, 30);
-            } else {
-              drawWriteLines(1);
-            }
-          });
-        }, 560);
-
-        // Aufgaben 8-10 (Lektüre-Snacks)
-        drawCardBlock(() => {
-          drawParagraph('Präteritum & Lektüre · Aufgabe 2: Lektüre-Snacks – Genau lesen & Wortbedeutung', 'bold 23px sans-serif', '#111827');
-          drawParagraph('a) Welches neue Geräusch kennt Lumi noch nicht?  b) „versengtem“ im Text bedeutet: [ ] angebrannt  [ ] frisch  [ ] feucht', '20px sans-serif', '#1f2937');
-          drawParagraph('c) Woher kommt das kratzende Geräusch genau?', '20px sans-serif', '#1f2937');
-          if (mode === 'solved') {
-            drawSolutionNote('Lösung: a) Das hässliche Schaben – b) angebrannt – c) Von krallenbesetzten Pfoten, die beim Waschen der Schneckenhäuser über die Schale kratzen.');
-          } else {
-            drawWriteLines(2);
-          }
-        }, 260);
-
-        drawCardBlock(() => {
-          drawParagraph('Präteritum & Lektüre · Aufgabe 3: Fehler im Satz berichtigen', 'bold 23px sans-serif', '#111827');
-          drawParagraph('„War das überhaupt ein Tier? Oder gar einer der ____________ (statt Waldwesen), von denen ____________ (statt Kette) ihr erzählt hatte?“', '20px sans-serif', '#1f2937');
-          drawSolutionNote('Lösung: 1. Waldtrolle (statt Waldwesen) – 2. Zottel (statt Kette)');
-        }, 180);
-
-        drawCardBlock(() => {
-          drawParagraph('Präteritum & Lektüre · Aufgabe 4: Richtig oder falsch zur Lektürestelle?', 'bold 23px sans-serif', '#111827');
-          drawParagraph('a) Lumi greift sofort eine Graugans an.   b) Das Wesen wäscht Schneckenhäuser.', '20px sans-serif', '#1f2937');
-          drawParagraph('c) Das Wesen hat einen buschigen, schwarz-weiß gestreiften Schwanz.   d) Lumi hält es für einen Dachs.', '20px sans-serif', '#1f2937');
-          drawSolutionNote('Lösung: a) falsch – b) richtig – c) richtig – d) falsch (sie denkt an Waldtrolle, von denen Zottel erzählt hat).');
-        }, 210);
-
-        // Neue Wörtliche-Rede-Aufgaben 11-15 (mit aktiver Variation)
-        const sVar = (typeof state !== 'undefined' && state.speechVar) ? state.speechVar : { v11: 0, v12: 0, v13: 0, v14: 0, v15: 0 };
         const set11 = VAR_11_SETS[(sVar.v11 || 0) % VAR_11_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 3: Sprechblasen – Satzzeichen & Redeverb (${set11.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 3: Sprechblasen – Satzzeichen & Redeverb (${set11.badge})`, 'bold 22px sans-serif', '#111827');
           set11.items.forEach(it => {
-            ensureSpace(70);
-            drawParagraph(`Sprechblase: „${it.bubble.replace(/[.!?]$/, '')} …“  [ ] .   [ ] ?   [ ] !   | Verb: ____________`, '20px sans-serif', '#1f2937', 4, 30);
+            ensureSpace(64);
+            drawParagraph(`„${it.bubble.replace(/[.!?]$/, '')} …“  [ ] .   [ ] ?   [ ] !   | Verb: ____________`, '19px sans-serif', '#1f2937', 4, 27);
           });
-          if (mode === 'solved') {
-            drawSolutionNote('Lösung: ' + set11.items.map(it => `${it.punct} (${it.verbHint})`).join(' · '));
-          }
-        }, 320);
+          drawSolutionNote('Lösung: ' + set11.items.map(it => `${it.punct} (${it.verbHint})`).join(' · '));
+        }, 260);
 
         const set12 = VAR_12_SETS[(sVar.v12 || 0) % VAR_12_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 4: Fachbegriffe zur wörtlichen Rede (${set12.badge})`, 'bold 23px sans-serif', '#111827');
-          drawParagraph(set12.html.replace(/<[^>]+>/g, ''), 'italic 20px sans-serif', '#374151');
-          drawParagraph('a) Wer und wie spricht? [ ] Redebegleitsatz  [ ] Wörtliche Rede   b) Was genau wird gesagt? [ ] Redebegleitsatz  [ ] Wörtliche Rede', '20px sans-serif', '#1f2937');
-          drawParagraph('c) Merksatz: In der _________________________ erfährt der Leser, was genau jemand sagt.', '20px sans-serif', '#1f2937');
+          drawParagraph(`Wörtliche Rede · Aufgabe 4: Fachbegriffe zur wörtlichen Rede (${set12.badge})`, 'bold 22px sans-serif', '#111827');
+          drawParagraph(set12.html.replace(/<[^>]+>/g, ''), 'italic 19.5px sans-serif', '#374151', 0, 26);
+          drawParagraph('a) Wer und wie spricht? [ ] Redebegleitsatz  [ ] Wörtliche Rede   b) Was genau wird gesagt? [ ] Redebegleitsatz  [ ] Wörtliche Rede', '19px sans-serif', '#1f2937', 0, 26);
+          drawParagraph('c) Merksatz: In der _________________________ erfährt der Leser, was genau jemand sagt.', '19px sans-serif', '#1f2937', 0, 26);
           drawSolutionNote('Lösung: a) Redebegleitsatz – b) Wörtliche Rede – c) wörtlichen Rede');
-        }, 250);
+        }, 240);
 
         const set13 = VAR_13_SETS[(sVar.v13 || 0) % VAR_13_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 5: Satz- und Redezeichen einsetzen (${set13.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 5: Satzzeichen und Zeichen der wörtlichen Rede einsetzen (${set13.badge})`, 'bold 22px sans-serif', '#111827');
           set13.items.forEach(it => {
-            ensureSpace(75);
-            drawParagraph(it.prompt, '20px sans-serif', '#1f2937', 4, 28);
+            ensureSpace(68);
+            drawParagraph(it.prompt, '19.5px sans-serif', '#1f2937', 4, 26);
             if (mode === 'solved') {
-              drawParagraph('-> ' + it.ans, 'bold 20px sans-serif', '#0f766e', 16, 30);
+              drawParagraph('-> ' + it.ans, 'bold 19.5px sans-serif', '#0f766e', 14, 27);
             } else {
               drawWriteLines(1);
             }
           });
-        }, 320);
+        }, 280);
 
         const set14 = VAR_14_SETS[(sVar.v14 || 0) % VAR_14_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 6: Fehler finden & Sätze richtig aufschreiben (${set14.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 6: Fehler finden & Sätze richtig aufschreiben (${set14.badge})`, 'bold 22px sans-serif', '#111827');
           set14.items.forEach(it => {
-            ensureSpace(80);
-            drawParagraph(it.wrong, '20px sans-serif', '#1f2937', 4, 28);
+            ensureSpace(72);
+            drawParagraph(it.wrong, '19.5px sans-serif', '#1f2937', 4, 26);
             if (mode === 'solved') {
-              drawParagraph('-> ' + it.ans + ' (' + it.note + ')', 'bold 19px sans-serif', '#0f766e', 16, 28);
+              drawParagraph('-> ' + it.ans + ' (' + it.note + ')', 'bold 18.5px sans-serif', '#0f766e', 14, 26);
             } else {
               drawWriteLines(1);
             }
           });
-        }, 340);
+        }, 300);
 
         const set15 = VAR_15_SETS[(sVar.v15 || 0) % VAR_15_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 7: Wortfeld „sagen“ & wörtliche Rede (${set15.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 7: Wortfeld „sagen“ – Purzelwörter & wörtliche Rede (${set15.badge})`, 'bold 22px sans-serif', '#111827');
           set15.items.forEach(it => {
-            ensureSpace(75);
+            ensureSpace(68);
             const label = it.scrambled ? `Purzelwort: ${it.scrambled} -> ________________` : it.prompt;
-            drawParagraph(label, '20px sans-serif', '#1f2937', 4, 28);
+            drawParagraph(label, '19.5px sans-serif', '#1f2937', 4, 26);
             if (mode === 'solved') {
-              drawParagraph('-> ' + it.example, 'bold 19px sans-serif', '#0f766e', 16, 28);
+              drawParagraph('-> ' + it.example, 'bold 18.5px sans-serif', '#0f766e', 14, 26);
             } else {
               drawWriteLines(1);
             }
           });
-        }, 340);
+        }, 300);
 
         const set16 = VAR_16_SETS[(sVar.v16 || 0) % VAR_16_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 8: Dialoge, Stimmung, Zeitform & Sprechpausen (${set16.badge})`, 'bold 23px sans-serif', '#111827');
-          drawParagraph(set16.moodPrompt, '20px sans-serif', '#1f2937', 4, 28);
-          drawParagraph(set16.tensePrompt, '20px sans-serif', '#1f2937', 4, 28);
-          drawParagraph(set16.pausePrompt, '20px sans-serif', '#1f2937', 4, 28);
+          drawParagraph(`Wörtliche Rede · Aufgabe 8: Dialoge, Stimmung, Zeitform, Spannung & Sprechpausen (${set16.badge})`, 'bold 22px sans-serif', '#111827');
+          drawParagraph(set16.moodPrompt, '19px sans-serif', '#1f2937', 4, 26);
+          drawParagraph(set16.tensePrompt, '19px sans-serif', '#1f2937', 4, 26);
+          drawParagraph(set16.pausePrompt, '19px sans-serif', '#1f2937', 4, 26);
           if (mode === 'solved') {
             drawSolutionNote(`Lösung: 1) ${set16.moodHint} · 2) ${set16.tenseHint} · 3) ${set16.pauseExample}`);
           } else {
             drawWriteLines(2);
           }
-        }, 340);
+        }, 300);
 
         const set17 = VAR_17_SETS[(sVar.v17 || 0) % VAR_17_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 9: Begleitsatz umstellen (${set17.badge})`, 'bold 23px sans-serif', '#111827');
-          drawParagraph(set17.given.replace(/<[^>]+>/g, ''), 'italic 20px sans-serif', '#374151', 4, 28);
-          drawParagraph(set17.afterPrompt, '20px sans-serif', '#1f2937', 4, 28);
-          if (mode === 'solved') { drawParagraph('-> ' + set17.afterAns, 'bold 19px sans-serif', '#0f766e', 16, 28); } else { drawWriteLines(1); }
-          drawParagraph(set17.midPrompt, '20px sans-serif', '#1f2937', 4, 28);
-          if (mode === 'solved') { drawParagraph('-> ' + set17.midAns, 'bold 19px sans-serif', '#0f766e', 16, 28); } else { drawWriteLines(1); }
-        }, 340);
+          drawParagraph(`Wörtliche Rede · Aufgabe 9: Begleitsatz umstellen (${set17.badge})`, 'bold 22px sans-serif', '#111827');
+          drawParagraph(set17.given.replace(/<[^>]+>/g, ''), 'italic 19.5px sans-serif', '#374151', 4, 26);
+          drawParagraph(set17.afterPrompt, '19.5px sans-serif', '#1f2937', 4, 26);
+          if (mode === 'solved') { drawParagraph('-> ' + set17.afterAns, 'bold 19px sans-serif', '#0f766e', 14, 26); } else { drawWriteLines(1); }
+          drawParagraph(set17.midPrompt, '19.5px sans-serif', '#1f2937', 4, 26);
+          if (mode === 'solved') { drawParagraph('-> ' + set17.midAns, 'bold 19px sans-serif', '#0f766e', 14, 26); } else { drawWriteLines(1); }
+        }, 300);
 
         const set18 = VAR_18_SETS[(sVar.v18 || 0) % VAR_18_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 10: „sagen“ ersetzen – Stimmungs-Match (${set18.badge})`, 'bold 23px sans-serif', '#111827');
-          drawParagraph('Szene: ' + set18.scene, '20px sans-serif', '#1f2937', 4, 28);
-          drawParagraph('Auswahl: ' + set18.options.map(o => '[ ] ' + o.label).join('   ') + '   | Begründung:', '20px sans-serif', '#1f2937', 4, 28);
+          drawParagraph(`Wörtliche Rede · Aufgabe 10: „sagen“ durch treffende Verben ersetzen (${set18.badge})`, 'bold 22px sans-serif', '#111827');
+          drawParagraph('Szene: ' + set18.scene, '19.5px sans-serif', '#1f2937', 4, 26);
+          drawParagraph('Auswahl: ' + set18.options.map(o => '[ ] ' + o.label).join('   ') + '   | Begründung:', '19px sans-serif', '#1f2937', 4, 26);
           if (mode === 'solved') { drawSolutionNote(`Lösung: ${set18.correctVerb} – ${set18.reasonHint}`); } else { drawWriteLines(1); }
-        }, 260);
+        }, 230);
 
         const set19 = VAR_19_SETS[(sVar.v19 || 0) % VAR_19_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 11: Dialoge lebendiger gestalten (${set19.badge})`, 'bold 23px sans-serif', '#111827');
-          drawParagraph('Trockener Dialog: ' + set19.dry, 'italic 20px sans-serif', '#374151', 4, 28);
+          drawParagraph(`Wörtliche Rede · Aufgabe 11: Dialoge lebendiger gestalten (${set19.badge})`, 'bold 22px sans-serif', '#111827');
+          drawParagraph('Entwurf: ' + set19.dry, 'italic 19.5px sans-serif', '#374151', 4, 26);
           if (mode === 'solved') { drawSolutionNote('Beispiel: ' + set19.example); } else { drawWriteLines(2); }
-        }, 260);
+        }, 230);
 
         const set20 = VAR_20_SETS[(sVar.v20 || 0) % VAR_20_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 12: Zwei-Figuren-Minidialog vervollständigen (${set20.badge})`, 'bold 23px sans-serif', '#111827');
-          drawParagraph(set20.clues.replace(/<br>/g, ' | ').replace(/<[^>]+>/g, ''), '20px sans-serif', '#1f2937', 4, 28);
+          drawParagraph(`Wörtliche Rede · Aufgabe 12: Zwei-Figuren-Minidialog vervollständigen (${set20.badge})`, 'bold 22px sans-serif', '#111827');
+          drawParagraph(set20.clues.replace(/<br>/g, ' | ').replace(/<[^>]+>/g, ''), '19.5px sans-serif', '#1f2937', 4, 26);
           if (mode === 'solved') { drawSolutionNote(`${set20.line1Ans} / ${set20.line2Ans}`); } else { drawWriteLines(2); }
-        }, 260);
+        }, 230);
 
         const set21 = VAR_21_SETS[(sVar.v21 || 0) % VAR_21_SETS.length];
         drawCardBlock(() => {
-          drawParagraph(`Wörtliche Rede · Aufgabe 13: Fehlersuche im Fantasie-Dialog (${set21.badge})`, 'bold 23px sans-serif', '#111827');
+          drawParagraph(`Wörtliche Rede · Aufgabe 13: Fehlersuche im Fantasie-Dialog (${set21.badge})`, 'bold 22px sans-serif', '#111827');
           set21.items.forEach(it => {
-            ensureSpace(75);
-            drawParagraph(it.wrong, '20px sans-serif', '#1f2937', 4, 28);
-            if (mode === 'solved') { drawParagraph('-> ' + it.ans + ' (' + it.note + ')', 'bold 19px sans-serif', '#0f766e', 16, 28); } else { drawWriteLines(1); }
+            ensureSpace(70);
+            drawParagraph(it.wrong, '19.5px sans-serif', '#1f2937', 4, 26);
+            if (mode === 'solved') { drawParagraph('-> ' + it.ans + ' (' + it.note + ')', 'bold 18.5px sans-serif', '#0f766e', 14, 26); } else { drawWriteLines(1); }
           });
-        }, 340);
+        }, 300);
 
-        STORY_VARIANTS_22_25.forEach(v => {
-          const n = v.taskNum;
+        // =====================================================================
+        // BEREICH 3: PRÄTERITUM & LEKTÜRE (Aufgaben 1–4 aufsteigend)
+        // =====================================================================
+        drawBlockBanner('Präteritum & Lektüre (Aufgaben 1–4)');
+
+        drawCardBlock(() => {
+          drawParagraph('Präteritum & Lektüre · Aufgabe 1: Verben in die 1. Vergangenheit (Präteritum) setzen', 'bold 22px sans-serif', '#111827');
+          const verbText = mode === 'solved'
+            ? 'Die kleine Waldfee ging (gehen) tief in den Zauberwald. Dort sah (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich sprang (springen) ein riesiger Waldtroll hinter einem Baum hervor und rief (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee hob (heben) ihren Zauberstab und sprach (sprechen) einen geheimen Zauberspruch.'
+            : 'Die kleine Waldfee _____________ (gehen) tief in den Zauberwald. Dort _____________ (sehen) sie einen glitzernden Kristall unter einer Wurzel. Plötzlich _____________ (springen) ein riesiger Waldtroll hinter einem Baum hervor und _____________ (rufen) laut: „Das ist mein Schatz!“ Doch die schlaue Fee _____________ (heben) ihren Zauberstab und _____________ (sprechen) einen geheimen Zauberspruch.';
+          drawParagraph(verbText, '19.5px sans-serif', '#1f2937', 0, 32);
+          drawSolutionNote('Lösung: ging – sah – sprang – rief – hob – sprach');
+        }, 270);
+
+        drawCardBlock(() => {
+          drawParagraph('Präteritum & Lektüre · Aufgabe 2: Lektüre-Snacks – Genau lesen & Wortbedeutung', 'bold 22px sans-serif', '#111827');
+          drawParagraph('a) Welches neue Geräusch kennt Lumi noch nicht?  b) „versengtem“ im Text bedeutet: [ ] angebrannt  [ ] frisch  [ ] feucht', '19.5px sans-serif', '#1f2937', 0, 27);
+          drawParagraph('c) Woher kommt das kratzende Geräusch genau?', '19.5px sans-serif', '#1f2937', 0, 27);
+          if (mode === 'solved') {
+            drawSolutionNote('Lösung: a) Das hässliche Schaben – b) angebrannt – c) Von krallenbesetzten Pfoten, die beim Waschen der Schneckenhäuser über die Schale kratzen.');
+          } else {
+            drawWriteLines(2);
+          }
+        }, 230);
+
+        drawCardBlock(() => {
+          drawParagraph('Präteritum & Lektüre · Aufgabe 3: Fehler im Satz berichtigen', 'bold 22px sans-serif', '#111827');
+          drawParagraph('„War das überhaupt ein Tier? Oder gar einer der ____________ (statt Waldwesen), von denen ____________ (statt Kette) ihr erzählt hatte?“', '19.5px sans-serif', '#1f2937', 0, 28);
+          drawSolutionNote('Lösung: 1. Waldtrolle (statt Waldwesen) – 2. Zottel (statt Kette)');
+        }, 170);
+
+        drawCardBlock(() => {
+          drawParagraph('Präteritum & Lektüre · Aufgabe 4: Richtig oder falsch?', 'bold 22px sans-serif', '#111827');
+          drawParagraph('a) Lumi greift sofort eine Graugans an.   b) Das Wesen wäscht Schneckenhäuser.', '19.5px sans-serif', '#1f2937', 0, 27);
+          drawParagraph('c) Das Wesen hat einen buschigen, schwarz-weiß gestreiften Schwanz.   d) Lumi hält es für einen Dachs.', '19.5px sans-serif', '#1f2937', 0, 27);
+          drawSolutionNote('Lösung: a) falsch – b) richtig – c) richtig – d) falsch (sie denkt an Waldtrolle, von denen Zottel erzählt hat).');
+        }, 190);
+
+        // =====================================================================
+        // BEREICH 4: GESCHICHTEN (Aufgaben 1–4 aufsteigend)
+        // =====================================================================
+        drawBlockBanner('Geschichten (Aufgaben 1–4)');
+
+        STORY_VARIANTS_22_25.forEach((v, idx) => {
+          const blkTaskNum = idx + 1;
           drawCardBlock(() => {
-            drawParagraph(`Geschichten · Aufgabe ${n}: ${v.heading}`, 'bold 23px sans-serif', '#111827');
-            drawParagraph(v.partA, '19.5px sans-serif', '#1f2937', 4, 28);
-            drawParagraph(`${n}.1 ${v.q1Title}`, 'bold 19.5px sans-serif', '#111827', 4, 28);
-            if (mode === 'solved') { drawSolutionNote(`${n}.1: ${v.sol1}`); } else { drawWriteLines(1); }
-            drawParagraph(`${n}.2 Adjektive einsetzen: ${v.gapSegments.map((seg, i) => seg + (i < v.gapPlaceholders.length ? '________' : '')).join('')}`, '19.5px sans-serif', '#1f2937', 4, 28);
-            if (mode === 'solved') { drawSolutionNote(`${n}.2: ${v.sol2}`); }
-            drawParagraph(`${n}.3 ${v.partB} · ${v.speechPrompt1} / ${v.speechPrompt2}`, '19.5px sans-serif', '#1f2937', 4, 28);
-            if (mode === 'solved') { drawSolutionNote(`${n}.3: ${v.sol3}`); } else { drawWriteLines(1); }
-            drawParagraph(`${n}.4 Bauplan: ${v.partC}`, '19.5px sans-serif', '#1f2937', 4, 28);
-            if (mode === 'solved') { drawSolutionNote(`${n}.4: Ort: ${v.planSol.ort} · Held: ${v.planSol.held} · Gegner: ${v.planSol.gegner} · Problem: ${v.planSol.problem} · Ding: ${v.planSol.ding} · Aktion: ${v.planSol.aktion}`); } else { drawWriteLines(1); }
-            drawParagraph(`${n}.5 Die Geschichte ist interessant, weil …`, '19.5px sans-serif', '#1f2937', 4, 28);
-            if (mode === 'solved') { drawSolutionNote(`${n}.5: ${v.sol5}`); } else { drawWriteLines(1); }
-          }, 420);
+            drawParagraph(`Geschichten · Aufgabe ${blkTaskNum}: ${v.heading}`, 'bold 22px sans-serif', '#111827', 0, 28);
+            drawParagraph(v.partA, '19px sans-serif', '#1f2937', 4, 26);
+            drawParagraph(`${blkTaskNum}.1 ${v.q1Title}`, 'bold 19px sans-serif', '#111827', 4, 26);
+            if (mode === 'solved') { drawSolutionNote(`${blkTaskNum}.1: ${v.sol1}`); } else { drawWriteLines(1); }
+            drawParagraph(`${blkTaskNum}.2 Adjektive einsetzen: ${v.gapSegments.map((seg, i) => seg + (i < v.gapPlaceholders.length ? '________' : '')).join('')}`, '19px sans-serif', '#1f2937', 4, 26);
+            if (mode === 'solved') { drawSolutionNote(`${blkTaskNum}.2: ${v.sol2}`); }
+            drawParagraph(`${blkTaskNum}.3 ${v.partB} · ${v.speechPrompt1} / ${v.speechPrompt2}`, '19px sans-serif', '#1f2937', 4, 26);
+            if (mode === 'solved') { drawSolutionNote(`${blkTaskNum}.3: ${v.sol3}`); } else { drawWriteLines(1); }
+            drawParagraph(`${blkTaskNum}.4 Bauplan: ${v.partC}`, '19px sans-serif', '#1f2937', 4, 26);
+            if (mode === 'solved') { drawSolutionNote(`${blkTaskNum}.4: Ort: ${v.planSol.ort} · Held: ${v.planSol.held} · Gegner: ${v.planSol.gegner} · Problem: ${v.planSol.problem} · Ding: ${v.planSol.ding} · Aktion: ${v.planSol.aktion}`); } else { drawWriteLines(1); }
+            drawParagraph(`${blkTaskNum}.5 Die Geschichte ist interessant, weil …`, '19px sans-serif', '#1f2937', 4, 26);
+            if (mode === 'solved') { drawSolutionNote(`${blkTaskNum}.5: ${v.sol5}`); } else { drawWriteLines(1); }
+          }, 390);
         });
       }
 
@@ -7225,9 +7250,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_39';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_40';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_39',
+    'fantasiegeschichten_v1_40',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
