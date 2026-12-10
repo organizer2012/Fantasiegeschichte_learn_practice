@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.34 — Übersichtlichere Themenblöcke
+
+- In der Gesamtansicht werden die Aufgaben in klar umrandeten Themenblöcken dargestellt. Jeder Themenblock besitzt einen eigenen Umschalter zum Ein- und Ausklappen seiner Aufgaben.
+- Aufgaben werden innerhalb der Themenblöcke neu durchnummeriert. Die PDF-Übungen zeigen die Themenzuordnung zusätzlich in den Überschriften.
+
 ## v1.33 — Übersichtlichere Aufgabenbedienung
 
 - Die Übungsübersicht bietet einen gemeinsamen Umschalter zum Ein- und Ausklappen aller sichtbaren Aufgaben.
