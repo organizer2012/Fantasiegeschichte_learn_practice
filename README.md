@@ -5,9 +5,11 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 ## Funktionen
 
 - Lernübersichten zu Geschichtenaufbau, Spannungsbogen, Wortschatz, wörtlicher Rede, Dialogen und Textüberarbeitung mit Überarbeitungs-Checkliste; Lernkarten lassen sich einzeln oder gesammelt ein- und ausklappen
-- 25 interaktive Übungen zu Fantasiegeschichten und wörtlicher Rede, darunter Dialoge, passende Redeverben und Satzzeichen; über ein Dropdown thematisch in Bauplan und Ideen, wörtliche Rede, Präteritum und Lektüre sowie Geschichten filterbar, mit Lösungen, variierenden Beispielen und Fortschrittsanzeige
-- Bauplan und Schreibbereich für eine eigene Fantasiegeschichte mit Vorschau
+- 25 interaktive Übungen zu Fantasiegeschichten und wörtlicher Rede, darunter Dialoge, passende Redeverben und Satzzeichen; über ein Dropdown thematisch in Bauplan und Ideen, wörtlicher Rede, Präteritum und Lektüre sowie Geschichten filterbar, mit Lösungen, variierenden Beispielen und Fortschrittsanzeige; Aufgaben lassen sich als „Nochmal üben“ markieren und danach gezielt filtern
+- Bauplan und Schreibbereich für eine eigene Fantasiegeschichte mit Vorschau sowie Prüfhilfe, ob Überschrift, Bauplan, Gesamttext und wörtliche Rede ergänzt wurden
 - Schreibvorlage zum strukturierten Verfassen einer Geschichte
+- Mehrere lokale Lernprofile mit Namen und Avataren, aktive Lernzeit, tagesgenauer Lernhistorie und ein tägliches Aufgabenziel
+- JSON-Backups zum Speichern und Laden aller Profile, Lernstände, Tages-Historien und Einstellungen
 - Vier Aufgabenvarianten zu Fantasiegeschichten: Figuren beschreiben, Adjektive ergänzen, wörtliche Rede üben, Bauplan ausfüllen und eine eigene Meinung formulieren; mit Musterlösungen, Fortschrittsanzeige und konkreten Tipps zu den Teilaufgaben
 - Thematisch gruppierte PDF-Downloads für Übungen und Lösungen, Lernmaterial, eigene Geschichte und Schreibvorlagen
 - Weiterführende Lern- und Übungsangebote, filterbar nach Schreib- und Grammatikportalen, Schreibwerkstätten sowie Wörterbüchern
@@ -15,7 +17,7 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 
 ## Verwenden
 
-Öffne `index.html` in einem aktuellen Browser. Die Anwendung besteht aus einer einzelnen HTML-Datei; Installation und Build-Schritte sind nicht erforderlich. Gespeicherte Eingaben bleiben im lokalen Browserspeicher dieses Geräts und werden nicht mit anderen Geräten synchronisiert. Beim Wechsel auf eine neue App-Version werden vorhandene Eingaben nicht automatisch übernommen.
+Öffne `index.html` in einem aktuellen Browser. Die Anwendung besteht aus einer einzelnen HTML-Datei; Installation und Build-Schritte sind nicht erforderlich. Gespeicherte Eingaben und Lernprofile bleiben im lokalen Browserspeicher dieses Geräts und werden nicht mit anderen Geräten synchronisiert. Mit JSON-Backups lassen sich Profile und Lernstände auf dasselbe oder ein anderes Gerät übertragen. Beim Wechsel auf die neue Profilversion werden vorhandene Eingaben aus früheren Browserständen übernommen.
 
 ## Dokumentation aktuell halten
 
