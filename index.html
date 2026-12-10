@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.31)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.32)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.31) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.32) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -416,6 +416,67 @@
     background: var(--surface-soft);
     border: 1.5px solid var(--border);
     font-size: 0.88rem;
+  }
+
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 420px) {
+    .app-header {
+      padding: 0 8px;
+      gap: 6px;
+    }
+    .header-left {
+      gap: 7px;
+    }
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+    }
+    .header-title {
+      font-size: 0.9rem;
+    }
+    .header-subtitle {
+      font-size: 0.7rem;
+    }
+    .profile-pill {
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      max-width: 84px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .progress-pill {
+      padding: 4px 7px;
+      font-size: 0.72rem;
+    }
+    .daily-goal-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+  }
+  .app-footer {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+  }
+  body {
+    padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px) + 22px);
   }
 
   /* Toast Notification */
@@ -1744,7 +1805,7 @@
         <div class="header-subtitle" id="headerModeLabel">Lernmodus & Checkliste</div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+    <div class="header-right-group">
       <button type="button" class="profile-pill" id="headerProfileBtn" title="Profil &amp; Historie öffnen">🦊 Kind 1</button>
       <div class="progress-pill" id="progressPill">0 / 57</div>
     </div>
@@ -1757,7 +1818,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.31</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.32</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -2147,7 +2208,7 @@
 
       <!-- Task 1: Multiple Choice Bauplan & Merkmale -->
       <div class="card ex-card state-open" data-ex-id="ex1" data-ex-block="b1" id="card-ex1">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 1: Was gehört in jede Fantasiegeschichte?</h2>
             <div class="ex-head-meta">
@@ -2157,7 +2218,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Tippe die passende Aussage an (genau eine Antwort ist richtig):</p>
         <div class="choice-list" id="t1Options">
@@ -2186,7 +2247,7 @@
 
       <!-- Task 2: Lückentext zum Bauplan & Roten Faden -->
       <div class="card ex-card state-open" data-ex-id="ex2" data-ex-block="b1" id="card-ex2">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 2: Lückentext – Der rote Faden & Gestaltung</h2>
             <div class="ex-head-meta">
@@ -2196,7 +2257,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.9rem;color:var(--text-muted);">Wortbank: <em>Präteritum • Gegenspieler • magischen • Adjektive • Überschrift</em></p>
         <div class="gap-sentence">
@@ -2219,7 +2280,7 @@
 
       <!-- Task 3: Bausteine aus der Ideenkiste zuordnen -->
       <div class="card ex-card state-open" data-ex-id="ex3" data-ex-block="b1" id="card-ex3">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 3: Bausteine dem Bauplan zuordnen</h2>
             <div class="ex-head-meta">
@@ -2229,7 +2290,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Ordne jeden Baustein der passenden Kategorie aus dem Bauplan zu:</p>
 
@@ -2297,7 +2358,7 @@
 
       <!-- Task 4: Wörtliche Rede – Satz- und Redezeichen einsetzen -->
       <div class="card ex-card state-open" data-ex-id="ex4" data-ex-block="b2" id="card-ex4">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 4: Wörtliche Rede – Satz- und Redezeichen einsetzen</h2>
             <div class="ex-head-meta">
@@ -2307,7 +2368,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <div class="tip-box">
           <strong>Merke:</strong><br>
@@ -2355,7 +2416,7 @@
 
       <!-- Task 5: Verben in die 1. Vergangenheit (Präteritum) setzen -->
       <div class="card ex-card state-open" data-ex-id="ex5" data-ex-block="b3" id="card-ex5">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 5: Verben in die 1. Vergangenheit (Präteritum) setzen</h2>
             <div class="ex-head-meta">
@@ -2365,7 +2426,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Beim Überarbeiten prüfst du, ob alle Verben in der <strong>1. Vergangenheit</strong> stehen. Setze die eingeklammerten Verben richtig ein:</p>
         <div class="gap-sentence">
@@ -2391,7 +2452,7 @@
 
       <!-- Task 6: Text lebendig überarbeiten -->
       <div class="card ex-card state-open" data-ex-id="ex6" data-ex-block="b2" id="card-ex6">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 6: Text überarbeiten – Adjektive, Satzanfänge & Ort</h2>
             <div class="ex-head-meta">
@@ -2401,7 +2462,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <div class="scenario-box">
           <strong>Schwacher Entwurf:</strong><br>
@@ -2418,7 +2479,7 @@
 
       <!-- Task 7: Mein Bauplan für Fantasiegeschichten (Eintragblatt) -->
       <div class="card ex-card state-open" data-ex-id="ex7" data-ex-block="b1" id="card-ex7">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 7: Mein Bauplan für eine eigene Fantasiegeschichte</h2>
             <div class="ex-head-meta">
@@ -2428,7 +2489,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Plane hier deine eigene Fantasiegeschichte wie auf dem Eintragblatt (inkl. Beispiel-Inspiration von <em>Asterida</em>):</p>
 
@@ -2506,7 +2567,7 @@
 
       <!-- Task 8: Lektüre-Snacks – Geräusche, Wortbedeutung & Fehler finden -->
       <div class="card ex-card state-open" data-ex-id="ex8" data-ex-block="b3" id="card-ex8">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 8: Lektüre-Snacks – Genau lesen &amp; Wortbedeutung</h2>
             <div class="ex-head-meta">
@@ -2516,7 +2577,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <div class="scenario-box">
           <strong>Textauszug (Lektüre-Snacks „Funklerwald“):</strong><br>
@@ -2558,7 +2619,7 @@
 
       <!-- Task 9: Fehler im Satz berichtigen (Lektüre-Snacks Aufgabe 4) -->
       <div class="card ex-card state-open" data-ex-id="ex9" data-ex-block="b3" id="card-ex9">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 9: Fehler im Satz berichtigen</h2>
             <div class="ex-head-meta">
@@ -2568,7 +2629,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Im folgenden Satz stecken zwei Fehler. Vergleiche mit dem Textauszug oben und schreibe die beiden richtigen Wörter in die Lücken:</p>
         <div class="gap-sentence">
@@ -2584,7 +2645,7 @@
 
       <!-- Task 10: Richtig oder falsch zur Lektürestelle (Lektüre-Snacks Aufgabe 7) -->
       <div class="card ex-card state-open" data-ex-id="ex10" data-ex-block="b3" id="card-ex10">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 10: Richtig oder falsch?</h2>
             <div class="ex-head-meta">
@@ -2594,7 +2655,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
         <p style="margin-top:0;font-size:0.93rem;">Entscheide anhand des Textes, ob die Aussagen richtig oder falsch sind:</p>
 
@@ -2638,7 +2699,7 @@
 
       <!-- Task 11: Sprechblasen, Satzzeichen & Redeverben ("sagen" ersetzen) -->
       <div class="card ex-card state-open" data-ex-id="ex11" data-ex-block="b2" id="card-ex11">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 11: Sprechblasen – Satzzeichen &amp; Redeverb wählen</h2>
             <div class="ex-head-meta">
@@ -2648,7 +2709,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var11Badge">Set A · Winter &amp; Spiel</span>
@@ -2662,7 +2723,7 @@
 
       <!-- Task 12: Fachbegriffe zur wörtlichen Rede zuordnen -->
       <div class="card ex-card state-open" data-ex-id="ex12" data-ex-block="b2" id="card-ex12">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 12: Fachbegriffe zur wörtlichen Rede</h2>
             <div class="ex-head-meta">
@@ -2672,7 +2733,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var12Badge">Satzbeispiel 1 · „Tom prahlt…“</span>
@@ -2710,7 +2771,7 @@
 
       <!-- Task 13: Satz- und Redezeichen in Sätzen einsetzen (variierbar) -->
       <div class="card ex-card state-open" data-ex-id="ex13" data-ex-block="b2" id="card-ex13">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 13: Satzzeichen und Zeichen der wörtlichen Rede einsetzen</h2>
             <div class="ex-head-meta">
@@ -2720,7 +2781,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var13Badge">Satzgruppe 1 · Mama, Ludwig &amp; Finja</span>
@@ -2734,7 +2795,7 @@
 
       <!-- Task 14: Fehler in Sätzen mit wörtlicher Rede finden & korrigieren (variierbar) -->
       <div class="card ex-card state-open" data-ex-id="ex14" data-ex-block="b2" id="card-ex14">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 14: Fehler finden &amp; Sätze richtig aufschreiben</h2>
             <div class="ex-head-meta">
@@ -2744,7 +2805,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var14Badge">Fehler-Set 1 · Ben, Frieda &amp; Kevin</span>
@@ -2758,7 +2819,7 @@
 
       <!-- Task 15: Purzelwörter & Passende Redeverben / „Übersetzen“ in wörtliche Rede (variierbar) -->
       <div class="card ex-card state-open" data-ex-id="ex15" data-ex-block="b2" id="card-ex15">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 15: Wortfeld „sagen“ – Purzelwörter &amp; wörtliche Rede</h2>
             <div class="ex-head-meta">
@@ -2768,7 +2829,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var15Badge">Runde 1 · Purzelwörter &amp; „sagen“</span>
@@ -2782,7 +2843,7 @@
 
       <!-- Task 16: Dialoge, Regie/Stimmung, Zeitform, Spannung & Sprechpausen (Punkt 1) -->
       <div class="card ex-card state-open" data-ex-id="ex16" data-ex-block="b2" id="card-ex16">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 16: Dialoge, Stimmung, Zeitform, Spannung &amp; Sprechpausen</h2>
             <div class="ex-head-meta">
@@ -2792,7 +2853,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var16Badge">Dialog-Szenario 1 · Geheimnisvolles Tor</span>
@@ -2807,7 +2868,7 @@
 
       <!-- Task 17: Begleitsatz umstellen (Voran- <-> Nachgestellt <-> Eingeschoben) -->
       <div class="card ex-card state-open" data-ex-id="ex17" data-ex-block="b2" id="card-ex17">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 17: Begleitsatz umstellen (Voran- ↔ Nachgestellt ↔ Eingeschoben) <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
@@ -2817,7 +2878,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var17Badge">Satz-Set 1 · Geheimer Schlüssel</span>
@@ -2831,7 +2892,7 @@
 
       <!-- Task 18: „sagen“ durch treffende Verben ersetzen (Stimmungs-Match) -->
       <div class="card ex-card state-open" data-ex-id="ex18" data-ex-block="b2" id="card-ex18">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 18: „sagen“ durch treffende Verben ersetzen (Stimmungs-Match) <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
@@ -2841,7 +2902,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var18Badge">Szene 1 · Geheimer Eingang</span>
@@ -2855,7 +2916,7 @@
 
       <!-- Task 19: Dialoge lebendiger gestalten („statt ‚und dann sagte er‘“) -->
       <div class="card ex-card state-open" data-ex-id="ex19" data-ex-block="b2" id="card-ex19">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 19: Dialoge lebendiger gestalten („statt ‚und dann sagte er‘“) <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
@@ -2865,7 +2926,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var19Badge">Dialog 1 · Zaubertrank-Küche</span>
@@ -2879,7 +2940,7 @@
 
       <!-- Task 20: Zwei-Figuren-Minidialog vervollständigen -->
       <div class="card ex-card state-open" data-ex-id="ex20" data-ex-block="b2" id="card-ex20">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 20: Zwei-Figuren-Minidialog vervollständigen <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
@@ -2889,7 +2950,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var20Badge">Minidialog 1 · Waldfee &amp; Waldtroll</span>
@@ -2903,7 +2964,7 @@
 
       <!-- Task 21: Fehlersuche im Fantasie-Dialog -->
       <div class="card ex-card state-open" data-ex-id="ex21" data-ex-block="b2" id="card-ex21">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 21: Fehlersuche im Fantasie-Dialog <span class="ergaenzung-badge">Ergänzung</span></h2>
             <div class="ex-head-meta">
@@ -2913,7 +2974,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body">
           <div class="var-toolbar">
             <span class="var-badge" id="var21Badge">Stolperfallen-Set 1 · Drachenhöhle</span>
@@ -2928,7 +2989,7 @@
 
       <!-- Aufgaben 22–25: Geschichte untersuchen & weiterschreiben (4 Varianten als eigene Aufgaben) -->
       <div class="card ex-card state-open" data-ex-id="ex22" data-ex-block="b4" id="card-ex22">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 22: Der unbekannte Dieb <span class="ergaenzung-badge">Variante 1</span></h2>
             <div class="ex-head-meta">
@@ -2938,12 +2999,12 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body" id="story-task-body-22"></div>
       </div>
 
       <div class="card ex-card state-open" data-ex-id="ex23" data-ex-block="b4" id="card-ex23">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 23: Der verschwundene Stern <span class="ergaenzung-badge">Variante 2</span></h2>
             <div class="ex-head-meta">
@@ -2953,12 +3014,12 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body" id="story-task-body-23"></div>
       </div>
 
       <div class="card ex-card state-open" data-ex-id="ex24" data-ex-block="b4" id="card-ex24">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 24: Das flüsternde Baumhaus <span class="ergaenzung-badge">Variante 3</span></h2>
             <div class="ex-head-meta">
@@ -2968,12 +3029,12 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body" id="story-task-body-24"></div>
       </div>
 
       <div class="card ex-card state-open" data-ex-id="ex25" data-ex-block="b4" id="card-ex25">
-        <button type="button" class="ex-card-toggle" aria-expanded="true">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
           <div class="ex-head-main">
             <h2 class="card-title">Aufgabe 25: Die geheimnisvolle Flöte <span class="ergaenzung-badge">Variante 4</span></h2>
             <div class="ex-head-meta">
@@ -2983,7 +3044,7 @@
             </div>
           </div>
           <span class="ex-chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
         <div class="ex-card-body" id="story-task-body-25"></div>
       </div>
 
@@ -3379,8 +3440,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.31',
-    storageKey: 'fantasiegeschichten_v1_31',
+    version: 'v1.32',
+    storageKey: 'fantasiegeschichten_v1_32',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -5444,6 +5505,14 @@
         setCardCollapsed(exId, next);
         saveState();
       });
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const next = !card.classList.contains('collapsed');
+          setCardCollapsed(exId, next);
+          saveState();
+        }
+      });
     }
   });
 
@@ -7034,9 +7103,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_31';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_32';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_31',
+    'fantasiegeschichten_v1_32',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
