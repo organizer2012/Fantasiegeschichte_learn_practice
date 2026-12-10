@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.40)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.41)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.40) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.41) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1870,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.40</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.41</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3492,8 +3492,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.40',
-    storageKey: 'fantasiegeschichten_v1_40',
+    version: 'v1.41',
+    storageKey: 'fantasiegeschichten_v1_41',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -4287,7 +4287,18 @@
         }
       }
 
+      let currentPageHasContent = false;
+      const _origDrawCardBlock = drawCardBlock;
+      drawCardBlock = function(drawFn, estimatedHeight) {
+        currentPageHasContent = true;
+        _origDrawCardBlock(drawFn, estimatedHeight);
+      };
+
       function drawBlockBanner(blockTitle) {
+        if (currentPageHasContent) {
+          newPage();
+          currentPageHasContent = false;
+        }
         ensureSpace(64);
         ctx.fillStyle = '#ede9fe';
         ctx.fillRect(marginX, y - 4, contentW, 44);
@@ -7250,9 +7261,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_40';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_41';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_40',
+    'fantasiegeschichten_v1_41',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
