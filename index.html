@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.38)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.39)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.38) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.39) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1870,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.38</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.39</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -3492,8 +3492,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.38',
-    storageKey: 'fantasiegeschichten_v1_38',
+    version: 'v1.39',
+    storageKey: 'fantasiegeschichten_v1_39',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -6967,7 +6967,7 @@
   // =========================================================================
   const STORY_VARIANTS_22_25 = [
     {
-      taskNum: 1,
+      taskNum: 22,
       heading: "Der unbekannte Dieb",
       partA: "Vor langer Zeit gab es zwischen zwei hohen Bergen ein bezauberndes und duftendes Blumendorf. Die Blumen leuchteten in allen Farben. In diesem Dorf wohnte eine Fee namens Elara. Sie sah wunderschön aus.",
       q1Title: "Wie sah die Fee aus? Beschreibe das Aussehen der Fee (Größe, Haare, Kleidung) und ihre Eigenschaften.",
@@ -6998,7 +6998,7 @@
       sol5: "Individuelle Begründung (z. B. weil der Zauberstab am Ende alles rettet und der Ort magisch beschrieben ist)."
     },
     {
-      taskNum: 2,
+      taskNum: 23,
       heading: "Der verschwundene Stern",
       partA: "Hoch über den Wolken lag ein glitzerndes Sternendorf. Überall funkelten kleine Lichter. Dort lebte der Sternenwächter Leo. Er wirkte freundlich und wachsam.",
       q1Title: "Wie sah der Sternenwächter aus? Beschreibe Aussehen (Umhang, Mütze, Laterne) und Eigenschaften.",
@@ -7029,7 +7029,7 @@
       sol5: "Individuelle Begründung (z. B. weil die Idee mit dem Spiegel spannend ist und das Licht gerettet wird)."
     },
     {
-      taskNum: 3,
+      taskNum: 24,
       heading: "Das flüsternde Baumhaus",
       partA: "Tief im alten Eichenwald stand ein gemütliches Baumhaus. Zwischen den Blättern pfiff leise der Wind. Dort wohnte die Waldläuferin Mira. Sie sah sportlich und fröhlich aus.",
       q1Title: "Wie sah die Waldläuferin aus? Beschreibe Aussehen (Stiefel, Rucksack, Haare) und Eigenschaften.",
@@ -7060,7 +7060,7 @@
       sol5: "Individuelle Begründung (z. B. weil der Konflikt friedlich und klug gelöst wird)."
     },
     {
-      taskNum: 4,
+      taskNum: 25,
       heading: "Die geheimnisvolle Flöte",
       partA: "Am Rand eines kristallklaren Sees lag ein kleines Fischerdorf. Das Wasser glitzerte in der Sonne. Dort lebte der Musikant Ben. Er sah freundlich und abenteuerlustig aus.",
       q1Title: "Wie sah der Musikant aus? Beschreibe Aussehen (Hemd, Hut, Flöte) und Eigenschaften.",
@@ -7225,9 +7225,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_38';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_39';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_38',
+    'fantasiegeschichten_v1_39',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
