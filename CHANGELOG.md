@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.41 — Übersichtlichere PDF-Bereiche
+
+- Die Bereiche der PDF-Übungen beginnen jetzt auf einer eigenen Seite mit einer klaren Überschrift. So bleiben die Themenbereiche übersichtlicher voneinander getrennt.
+
 ## v1.40 — Übersichtlichere PDF-Übungen
 
 - Die PDF-Übungen und Lösungen ordnen die Aufgaben jetzt in klar gekennzeichnete Bereiche für Bauplan und Ideen, wörtliche Rede, Präteritum und Lektüre sowie Geschichten. Die Aufgaben werden innerhalb der Bereiche übersichtlich durchnummeriert.

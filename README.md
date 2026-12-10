@@ -11,7 +11,7 @@ Eine browserbasierte Lern- und Übungsanwendung zum Planen, Schreiben und Übera
 - Mehrere lokale Lernprofile mit Namen und Avataren, aktive Lernzeit, tagesgenauer Lernhistorie und ein tägliches Aufgabenziel
 - JSON-Backups zum Speichern und Laden aller Profile, Lernstände, Tages-Historien und Einstellungen
 - Vier Aufgabenvarianten zu Fantasiegeschichten: Figuren beschreiben, Adjektive ergänzen, wörtliche Rede üben, Bauplan ausfüllen und eine eigene Meinung formulieren; mit Musterlösungen, Fortschrittsanzeige und konkreten Tipps zu den Teilaufgaben
-- Thematisch gruppierte PDF-Downloads für Übungen und Lösungen, Lernmaterial, eigene Geschichte und Schreibvorlagen; die Übungs-PDFs zeigen Bereiche für Bauplan und Ideen, wörtliche Rede, Präteritum und Lektüre sowie Geschichten mit Bereichsüberschriften und durchgehender Nummerierung innerhalb der Bereiche
+- Thematisch gruppierte PDF-Downloads für Übungen und Lösungen, Lernmaterial, eigene Geschichte und Schreibvorlagen; die Übungs-PDFs zeigen Bereiche für Bauplan und Ideen, wörtliche Rede, Präteritum und Lektüre sowie Geschichten mit eigener Seite, Bereichsüberschrift und durchgehender Nummerierung innerhalb der Bereiche
 - Weiterführende Lern- und Übungsangebote, filterbar nach Schreib- und Grammatikportalen, Schreibwerkstätten sowie Wörterbüchern
 - Mobil optimierte Darstellung mit kompakter Kopfleiste, angepasstem Fußbereich und Bedienung zum Ein- und Ausklappen von Aufgaben per Eingabetaste oder Leertaste
 - Speichert Eingaben lokal im Browser; die Anwendung benötigt kein Konto
