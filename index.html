@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.32)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.33)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.32) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.33) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1818,7 +1818,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.32</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.33</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -2189,18 +2189,17 @@
           <div class="ex-controls-row">
             <button type="button" class="mini-ctrl-btn" id="filterOpenBtn">🔍 Nur offene</button>
             <button type="button" class="mini-ctrl-btn" id="filterReviewBtn">⭐ Nochmal üben</button>
-            <button type="button" class="mini-ctrl-btn" id="collapseAllBtn">▴ Alle zuklappen</button>
-            <button type="button" class="mini-ctrl-btn" id="expandAllBtn">▾ Alle aufklappen</button>
+            <button type="button" class="mini-ctrl-btn" id="toggleAllCardsBtn">▾ Alle auf-/zuklappen</button>
           </div>
         </div>
         <div class="ex-block-row">
           <label class="ex-block-label" for="exBlockSelect">Themenblock:</label>
           <select class="ex-block-select" id="exBlockSelect" aria-label="Aufgaben nach Themenblock filtern">
             <option value="all" selected>Alle (25)</option>
-            <option value="b1">Block 1 · Bauplan &amp; Ideen (1–3, 7)</option>
-            <option value="b2">Block 2 · Wörtliche Rede (4, 6, 11–21)</option>
-            <option value="b3">Block 3 · Präteritum &amp; Lektüre (5, 8–10)</option>
-            <option value="b4">Block 4 · Geschichten (22–25)</option>
+            <option value="b1">Bauplan &amp; Ideen</option>
+            <option value="b2">Wörtliche Rede</option>
+            <option value="b3">Präteritum &amp; Lektüre</option>
+            <option value="b4">Geschichten</option>
           </select>
         </div>
       </div>
@@ -3440,8 +3439,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.32',
-    storageKey: 'fantasiegeschichten_v1_32',
+    version: 'v1.33',
+    storageKey: 'fantasiegeschichten_v1_33',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -5516,24 +5515,20 @@
     }
   });
 
-  const collapseAllBtn = document.getElementById('collapseAllBtn');
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', () => {
-      document.querySelectorAll('.ex-card').forEach(card => {
+  const toggleAllCardsBtn = document.getElementById('toggleAllCardsBtn');
+  if (toggleAllCardsBtn) {
+    toggleAllCardsBtn.addEventListener('click', () => {
+      const visibleCards = Array.from(document.querySelectorAll('.ex-card')).filter(
+        c => !c.classList.contains('filtered-hidden') && !c.classList.contains('block-hidden')
+      );
+      const targetList = visibleCards.length > 0 ? visibleCards : Array.from(document.querySelectorAll('.ex-card'));
+      const anyExpanded = targetList.some(c => !c.classList.contains('collapsed'));
+      const nextCollapsed = anyExpanded;
+      targetList.forEach(card => {
         const exId = card.dataset.exId;
-        if (exId) setCardCollapsed(exId, true);
+        if (exId) setCardCollapsed(exId, nextCollapsed);
       });
-      saveState();
-    });
-  }
-
-  const expandAllBtn = document.getElementById('expandAllBtn');
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', () => {
-      document.querySelectorAll('.ex-card').forEach(card => {
-        const exId = card.dataset.exId;
-        if (exId) setCardCollapsed(exId, false);
-      });
+      toggleAllCardsBtn.textContent = nextCollapsed ? '▾ Alle aufklappen' : '▴ Alle zuklappen';
       saveState();
     });
   }
@@ -7103,9 +7098,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_32';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_33';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_32',
+    'fantasiegeschichten_v1_33',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
