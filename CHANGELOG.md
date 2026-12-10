@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.37 — Zuverlässigere Aufgabenfilter
+
+- Aufgaben lassen sich jetzt zuverlässiger nach offenem Status, Themenblock und Markierung „Nochmal üben“ filtern. Nicht passende oder leere Themenblöcke werden ausgeblendet.
+- Der Bearbeitungsstand und das tägliche Aufgabenziel werden bei allen 25 Aufgaben zusammenhängend aktualisiert.
+
 ## v1.36 — Zuverlässigere Aufgabenfilter
 
 - Beim Filtern werden nicht gewählte oder leere Themenblöcke ausgeblendet. Sichtbare Aufgaben bleiben beim Wechsel der Filter korrekt zusammenhängend.
