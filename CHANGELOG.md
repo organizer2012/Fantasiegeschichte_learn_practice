@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.35 — Zuverlässigere Themenblöcke
+
+- Die Aufgaben werden in allen Themenbereichen korrekt eingeordnet und bleiben beim Ein- und Ausklappen sowie beim Filtern zuverlässig zusammenhängend.
+
 ## v1.34 — Übersichtlichere Themenblöcke
 
 - In der Gesamtansicht werden die Aufgaben in klar umrandeten Themenblöcken dargestellt. Jeder Themenblock besitzt einen eigenen Umschalter zum Ein- und Ausklappen seiner Aufgaben.
