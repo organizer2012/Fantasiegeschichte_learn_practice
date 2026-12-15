@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.42 — Neue Übungen und Lerninhalte
+
+- Das Angebot umfasst jetzt 28 Aufgaben. Neu sind eine Übung zum Zuordnen von Textstreifen und Bauplanpunkten der Geschichte „Der Zauberberg“, eine Übung zu abwechslungsreichen Satzanfängen sowie eine Übung zum Buchcover und zu den Figuren der Klassenlektüre „Funklerwald“.
+- Die Lernübersicht enthält jetzt eine Merkhilfe für Satzanfänge und eine Übersicht der Buchcover-Teile und Figuren aus „Funklerwald“. Die PDF-Übersichten und -Übungsblätter beziehen alle 28 Aufgaben ein.
+
 ## v1.41 — Übersichtlichere PDF-Bereiche
 
 - Die Bereiche der PDF-Übungen beginnen jetzt auf einer eigenen Seite mit einer klaren Überschrift. So bleiben die Themenbereiche übersichtlicher voneinander getrennt.
