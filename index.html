@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Fantasiegeschichten – Lernen & Üben (v1.41)</title>
+<title>Fantasiegeschichten – Lernen & Üben (v1.42)</title>
 <style>
   :root {
     --bg: #f8f6fc;
@@ -246,7 +246,7 @@
   }
 
 
-  /* Profile, Active Timer, History, Backup & Daily Goal (v1.41) */
+  /* Profile, Active Timer, History, Backup & Daily Goal (v1.42) */
   .profile-pill {
     display: inline-flex;
     align-items: center;
@@ -1870,7 +1870,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Hauptmenü">
     <div class="drawer-header">
-      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.41</small></div>
+      <div class="drawer-brand">✨ Fantasiegeschichten <small style="font-weight:500;color:var(--text-muted)">v1.42</small></div>
       <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Menü schließen">✕</button>
     </div>
     <div class="drawer-body">
@@ -1906,7 +1906,7 @@
         <div class="drawer-section-label">PDF-Downloads (Übersicht)</div>
 
         <div class="pdf-group-card">
-          <div class="pdf-group-label">1. Übungen &amp; Lösungen (Aufg. 1–25)</div>
+          <div class="pdf-group-label">1. Übungen &amp; Lösungen (Aufg. 1–28)</div>
           <button type="button" class="drawer-nav-item" id="pdfBlankBtn">
             <span>📝 Aufgabenblatt (leer)</span>
             <span>.pdf</span>
@@ -2045,6 +2045,17 @@
           <span class="ext-inline-tag">Externe Ergänzung</span>
           <strong>Spannung erzeugen & Satzanfänge abwechseln:</strong> Vermeide es, jeden Satz mit <em>„Und dann …“</em> zu beginnen. Nutze spannende Satzanfänge wie <em>Plötzlich …, Auf einmal …, Vorsichtig …, Blitzschnell …</em> und beschreibe Gefühle (z. B. <em>Ihr Herz klopfte bis zum Hals</em>), damit der Leser mitfiebert!
         </div>
+
+        <div class="four-steps" style="margin-top:12px;">
+          <div class="step-item">
+            <strong>Verschiedene Satzanfänge (Merkhilfe „Herr Undaklau“)</strong>
+            Damit deine Sätze nicht immer mit den gleichen Wörtern beginnen (<em>„Und dann …“</em>), wähle passende Satzanfänge für jede Stelle deiner Geschichte:<br>
+            • <strong>Am Anfang der Geschichte:</strong> <em>zu Beginn, anfangs, am Anfang, zunächst, zuerst</em><br>
+            • <strong>Während der Handlung (Spannung &amp; Höhepunkt):</strong> <em>nach einiger Zeit, sogleich, auf einmal, plötzlich, daraufhin, da, danach, in diesem Augenblick, bald, anschließend, in diesem Moment, später, nun, sofort, nachdem, schon, jetzt, gleich, dann</em><br>
+            • <strong>Am Ende der Geschichte:</strong> <em>zum Schluss, endlich, am Ende, schließlich, zuletzt</em><br>
+            <em>Merksatz:</em> „Ich achte darauf, dass ich nicht immer mit dem gleichen Wort einen Satz anfange.“
+          </div>
+        </div>
         </div>
       </div>
 
@@ -2096,6 +2107,21 @@
           <div class="step-item">
             <strong>4. Genaues Lesen &amp; Wortbedeutung im Kontext</strong>
             Wörter können in einer Geschichte eine besondere Bedeutung haben: <em>„versengtem“</em> im Text bedeutet hier <strong>angebrannt</strong> (nicht *frisch* oder *feucht*). Außerdem hilft genaues Nachlesen, Fehler in Aussagen zu entdecken (z. B. <em>Waldwesen</em> → <em>Waldtrolle</em>; <em>Kette</em> → <em>Zottel</em>).
+          </div>
+          <div class="step-item">
+            <strong>5. Die Teile eines Buchcovers (Klassenlektüre „Funklerwald“)</strong>
+            Auf dem Buchcover erkennst du vier wichtige Angaben:<br>
+            • <strong>Autorin:</strong> Stefanie Taschinski<br>
+            • <strong>Titelbild:</strong> Der leuchtende Waldbaum mit den Tierfiguren<br>
+            • <strong>Titel:</strong> Funklerwald<br>
+            • <strong>Verlag:</strong> Oetinger
+          </div>
+          <div class="step-item">
+            <strong>6. Die Figuren der Geschichte („Funklerwald“)</strong>
+            • <strong>Lumi (Luchs):</strong> mutig, vertrauensvoll, mitfühlend, hilfsbereit, rücksichtsvoll<br>
+            • <strong>Borste (Wildschwein):</strong> nett, hilfsbereit, mitfühlend, verfressen, tollpatschig<br>
+            • <strong>Rissa (Fuchs):</strong> scharfsinnig, schlau, mutig, schlechte Verliererin<br>
+            • <strong>Rus (Waschbär):</strong> hilfsbereit, mutig, schlau, rücksichtsvoll
           </div>
         </div>
         </div>
@@ -2247,7 +2273,7 @@
         <div class="ex-block-row">
           <label class="ex-block-label" for="exBlockSelect">Themenblock:</label>
           <select class="ex-block-select" id="exBlockSelect" aria-label="Aufgaben nach Themenblock filtern">
-            <option value="all" selected>Alle (25)</option>
+            <option value="all" selected>Alle (28)</option>
             <option value="b1">Bauplan &amp; Ideen</option>
             <option value="b2">Wörtliche Rede</option>
             <option value="b3">Präteritum &amp; Lektüre</option>
@@ -2494,6 +2520,70 @@
           <textarea class="open-input track-progress" data-key="bp_aktion" placeholder="z. B. Sie spricht einen Zauberspruch..."></textarea>
           <div class="solution-box"><strong>Beispiel:</strong> Asterida braut einen Trank und ruft den Zauberspruch: „Asterio, Asteria, der Duft ist da!“ Damit lockt sie den Moorgeist weg und rettet die Wurzeln.</div>
         </div>
+        </div>
+      </div>
+
+<div class="card ex-card state-open" data-ex-id="ex26" data-ex-block="b1" id="card-ex26">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 5: Textstreifen &amp; Bauplan – „Der Zauberberg“</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex26">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex26">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex26" title="Aufgabe für später markieren">☆ Nochmal üben</button>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </div>
+        <div class="ex-card-body">
+          <div class="scenario-box">
+            <strong>Geschichte in 12 Abschnitten („Der Zauberberg“):</strong><br>
+            <em>(1–3)</em> Auf einem großen Zauberberg im Märchenwald wohnte Prinzessin Violetta in einem Zelt. Ihr bester Freund war ein kleines Eichhörnchen.<br>
+            <em>(4–6)</em> Die böse Wildfrau aus der Höhle des Zauberbergs schlich sich nachts ins Zelt, betäubte das Eichhörnchen mit einem Schlafmittel und riss es an sich.<br>
+            <em>(7–9)</em> Violetta rief: „Gib es mir zurück, bitte!“ Dann erinnerte sie sich an den alten Singstein ihrer Oma, rollte ihn dreimal am Boden und erzeugte eine wunderbare Zaubermusik.<br>
+            <em>(10–12)</em> Das Eichhörnchen erwachte, floh zurück zu Violetta und die Wildfrau vergaß durch die Musik alles. Ende gut, alles gut!
+          </div>
+
+          <p style="margin-top:0;font-size:0.93rem;"><strong>a) Ordne die Textstreifen dem passenden Bauplan-Punkt zu:</strong></p>
+
+          <div class="classify-item" data-ckey="zb_c1" data-answer="wer">
+            <div class="classify-sentence"><strong>1)</strong> Streifen 2–3: „Im größten Zelt wohnte die kleine Prinzessin Violetta. Violettas bester Freund war ein kleines Eichhörnchen.“</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="wer">👑 Wer? (Held)</button>
+              <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+              <button type="button" class="seg-btn" data-val="aktion">💥 Aktion!</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Wer? (Held) – Prinzessin Violetta und ihr kleines Eichhörnchen.</div>
+          </div>
+
+          <div class="classify-item" data-ckey="zb_c2" data-answer="ding">
+            <div class="classify-sentence"><strong>2)</strong> Streifen 8: „Da erinnerte sie sich plötzlich an den alten Singstein, den ihr ihre Oma geschenkt hatte …“</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="wer">👑 Wer? (Held)</button>
+              <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+              <button type="button" class="seg-btn" data-val="aktion">💥 Aktion!</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Magisches Ding – der alte Singstein (der Zaubermusik erzeugt).</div>
+          </div>
+
+          <div class="classify-item" data-ckey="zb_c3" data-answer="aktion">
+            <div class="classify-sentence"><strong>3)</strong> Streifen 9–12: „Sie rollte ihn dreimal am Boden … Durch diese Zaubermusik erwachte das Eichhörnchen und gelang die Flucht.“</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="wer">👑 Wer? (Held)</button>
+              <button type="button" class="seg-btn" data-val="ding">🪄 Magisches Ding</button>
+              <button type="button" class="seg-btn" data-val="aktion">💥 Aktion!</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Aktion! – Violetta rollt den Singstein, verzaubert die Wildfrau und rettet das Eichhörnchen.</div>
+          </div>
+
+          <p style="margin-top:12px;font-size:0.93rem;"><strong>b) Ergänze den Bauplan zu „Der Zauberberg“:</strong></p>
+          <div class="swb-plan-grid">
+            <div class="swb-plan-item"><label>Wo?:</label><textarea rows="2" class="open-input track-progress" data-key="zb_wo" style="min-height:42px;" placeholder="Wo spielt die Geschichte?"></textarea></div>
+            <div class="swb-plan-item"><label>Gegenspieler?:</label><textarea rows="2" class="open-input track-progress" data-key="zb_gegner" style="min-height:42px;" placeholder="Wer ist der Gegenspieler?"></textarea></div>
+            <div class="swb-plan-item"><label>Problem?:</label><textarea rows="2" class="open-input track-progress" data-key="zb_problem" style="min-height:42px;" placeholder="Welches Problem entsteht?"></textarea></div>
+            <div class="swb-plan-item"><label>Magisches Ding?:</label><textarea rows="2" class="open-input track-progress" data-key="zb_ding" style="min-height:42px;" placeholder="Welches magische Ding hilft?"></textarea></div>
+          </div>
+          <div class="solution-box"><strong>Lösung b):</strong> Wo?: Auf einem großen Zauberberg im Märchenwald · Gegenspieler?: Die böse Wildfrau · Problem?: Die Wildfrau stiehlt Violettas Eichhörnchen · Magisches Ding?: Der alte Singstein (mit Zaubermusik).</div>
         </div>
       </div>
       </div>
@@ -2861,6 +2951,64 @@
           <div class="solution-box" id="sol-ex21"></div>
         </div>
       </div>
+
+<div class="card ex-card state-open" data-ex-id="ex27" data-ex-block="b2" id="card-ex27">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 14: Verschiedene Satzanfänge („Herr Undaklau“ vermeiden)</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex27">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex27">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex27" title="Aufgabe für später markieren">☆ Nochmal üben</button>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </div>
+        <div class="ex-card-body">
+          <p style="margin-top:0;font-size:0.93rem;"><strong>a) Ordne jeden Satzanfang der passenden Stelle in der Geschichte zu:</strong></p>
+
+          <div class="classify-item" data-ckey="sa_c1" data-answer="anfang">
+            <div class="classify-sentence"><strong>1)</strong> „Zu Beginn … / Zunächst … / Zuerst …“</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="anfang">Am Anfang</button>
+              <button type="button" class="seg-btn" data-val="mitte">Während der Handlung</button>
+              <button type="button" class="seg-btn" data-val="ende">Am Ende</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Am Anfang der Geschichte.</div>
+          </div>
+
+          <div class="classify-item" data-ckey="sa_c2" data-answer="mitte">
+            <div class="classify-sentence"><strong>2)</strong> „Plötzlich … / In diesem Augenblick … / Sofort …“</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="anfang">Am Anfang</button>
+              <button type="button" class="seg-btn" data-val="mitte">Während der Handlung</button>
+              <button type="button" class="seg-btn" data-val="ende">Am Ende</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Während der Handlung (besonders am Höhepunkt für Spannung).</div>
+          </div>
+
+          <div class="classify-item" data-ckey="sa_c3" data-answer="ende">
+            <div class="classify-sentence"><strong>3)</strong> „Zum Schluss … / Schließlich … / Zuletzt …“</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="anfang">Am Anfang</button>
+              <button type="button" class="seg-btn" data-val="mitte">Während der Handlung</button>
+              <button type="button" class="seg-btn" data-val="ende">Am Ende</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Am Ende der Geschichte.</div>
+          </div>
+
+          <p style="margin-top:12px;font-size:0.93rem;"><strong>b) Ersetze das langweilige „Und dann …“ durch passende Satzanfänge für Anfang, Höhepunkt und Ende:</strong></p>
+          <div class="gap-sentence">
+            <textarea rows="1" class="gap-input track-progress" data-key="sa_g1" data-answer="zu beginn|am anfang|zunächst|zuerst" style="max-width:210px;min-height:38px;" placeholder="Anfang..."></textarea>
+            (Anfang) wohnte Prinzessin Violetta friedlich auf dem Zauberberg.
+            <textarea rows="1" class="gap-input track-progress" data-key="sa_g2" data-answer="plötzlich|auf einmal|in diesem augenblick|in diesem moment|sofort" style="max-width:210px;min-height:38px;" placeholder="Spannung..."></textarea>
+            (Höhepunkt) schlich sich die böse Wildfrau in das Zelt!
+            <textarea rows="1" class="gap-input track-progress" data-key="sa_g3" data-answer="zum schluss|endlich|am ende|schließlich|zuletzt" style="max-width:210px;min-height:38px;" placeholder="Ende..."></textarea>
+            (Ende) schlossen sich Violetta und das Eichhörnchen glücklich in die Arme.
+          </div>
+          <div class="solution-box"><strong>Lösung b):</strong> 1. Zu Beginn / Am Anfang / Zunächst / Zuerst – 2. Plötzlich / Auf einmal / In diesem Augenblick / Sofort – 3. Zum Schluss / Endlich / Am Ende / Schließlich / Zuletzt</div>
+        </div>
+      </div>
       </div>
 
       <div class="ex-block-wrapper" data-block-wrapper="b3" id="block-wrapper-b3">
@@ -3029,6 +3177,61 @@
           </div>
           <div class="solution-box"><strong>Lösung:</strong> Falsch – Lumi überlegt, ob es ein Tier oder einer der Waldtrolle ist, von denen Zottel erzählt hatte.</div>
         </div>
+        </div>
+      </div>
+
+<div class="card ex-card state-open" data-ex-id="ex28" data-ex-block="b3" id="card-ex28">
+        <div role="button" tabindex="0" class="ex-card-toggle" aria-expanded="true">
+          <div class="ex-head-main">
+            <h2 class="card-title">Aufgabe 5: Klassenlektüre „Funklerwald“ – Buchcover &amp; Figuren</h2>
+            <div class="ex-head-meta">
+              <span class="ex-status-badge" id="badge-ex28">⚪ Offen</span>
+              <span class="ex-preview-note" id="note-ex28">Noch nicht bearbeitet</span>
+              <button type="button" class="review-flag-btn" data-rev-ex="ex28" title="Aufgabe für später markieren">☆ Nochmal üben</button>
+            </div>
+          </div>
+          <span class="ex-chevron" aria-hidden="true">▾</span>
+        </div>
+        <div class="ex-card-body">
+          <p style="margin-top:0;font-size:0.93rem;"><strong>a) Ergänze die vier Angaben zum Buchcover von „Funklerwald“:</strong></p>
+          <div class="gap-sentence">
+            • Autorin: <textarea rows="1" class="gap-input track-progress" data-key="fw_autorin" data-answer="stefanie taschinski" style="max-width:250px;min-height:38px;" placeholder="Vor- und Nachname..."></textarea><br>
+            • Titel des Buches: <textarea rows="1" class="gap-input track-progress" data-key="fw_titel" data-answer="funklerwald" style="max-width:250px;min-height:38px;" placeholder="Buchtitel..."></textarea><br>
+            • Verlag: <textarea rows="1" class="gap-input track-progress" data-key="fw_verlag" data-answer="oetinger" style="max-width:250px;min-height:38px;" placeholder="Verlagsname..."></textarea>
+          </div>
+          <div class="solution-box"><strong>Lösung a):</strong> Autorin: Stefanie Taschinski · Titel: Funklerwald · Verlag: Oetinger (außerdem: Titelbild).</div>
+
+          <p style="margin-top:12px;font-size:0.93rem;"><strong>b) Ordne den Steckbrief der richtigen Figur aus „Funklerwald“ zu:</strong></p>
+
+          <div class="classify-item" data-ckey="fw_f1" data-answer="borste">
+            <div class="classify-sentence"><strong>1)</strong> Wildschwein · nett, hilfsbereit, mitfühlend, verfressen, tollpatschig:</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="lumi">Lumi</button>
+              <button type="button" class="seg-btn" data-val="borste">Borste</button>
+              <button type="button" class="seg-btn" data-val="rissa">Rissa</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Borste (das Wildschwein).</div>
+          </div>
+
+          <div class="classify-item" data-ckey="fw_f2" data-answer="rissa">
+            <div class="classify-sentence"><strong>2)</strong> Fuchs · scharfsinnig, schlau, mutig, schlechte Verliererin:</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="borste">Borste</button>
+              <button type="button" class="seg-btn" data-val="rissa">Rissa</button>
+              <button type="button" class="seg-btn" data-val="rus">Rus</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Rissa (der Fuchs).</div>
+          </div>
+
+          <div class="classify-item" data-ckey="fw_f3" data-answer="rus">
+            <div class="classify-sentence"><strong>3)</strong> Waschbär · hilfsbereit, mutig, schlau, rücksichtsvoll:</div>
+            <div class="seg-group three">
+              <button type="button" class="seg-btn" data-val="lumi">Lumi</button>
+              <button type="button" class="seg-btn" data-val="rissa">Rissa</button>
+              <button type="button" class="seg-btn" data-val="rus">Rus</button>
+            </div>
+            <div class="solution-box"><strong>Lösung:</strong> Rus (der Waschbär; Lumi ist der Luchs).</div>
+          </div>
         </div>
       </div>
       </div>
@@ -3492,8 +3695,8 @@
   // ZENTRALE KONFIGURATION & EINZIGE QUELLE (SINGLE SOURCE OF TRUTH)
   // =========================================================================
   const APP_CONFIG = {
-    version: 'v1.41',
-    storageKey: 'fantasiegeschichten_v1_41',
+    version: 'v1.42',
+    storageKey: 'fantasiegeschichten_v1_42',
     defaults: {
       initialView: 'learn',
       taskBlockFilter: 'all',
@@ -3504,8 +3707,8 @@
       }
     },
     limits: {
-      totalExercises: 25,
-      autoEvalTotalPoints: 32,
+      totalExercises: 28,
+      autoEvalTotalPoints: 43,
       minRewriteLength: 25,
       minReasonLength: 8,
       minExplanationLength: 10,
@@ -3526,8 +3729,8 @@
       jpegQuality: 0.92
     },
     pdfFilenames: {
-      blank: 'Fantasiegeschichten_Aufgaben_1_bis_25.pdf',
-      solved: 'Fantasiegeschichten_Loesungen_1_bis_25.pdf',
+      blank: 'Fantasiegeschichten_Aufgaben_1_bis_28.pdf',
+      solved: 'Fantasiegeschichten_Loesungen_1_bis_28.pdf',
       learn: 'Fantasiegeschichten_Lernuebersicht.pdf',
       story: 'Meine_Fantasiegeschichte.pdf',
       templateBlank: 'Fantasiegeschichte_Schreibvorlage_3S.pdf',
@@ -4385,7 +4588,15 @@
           drawParagraph('• Zeitform & Stil: 1. Vergangenheit (Präteritum), viele passende Adjektive und abwechslungsreiche Satzanfänge (Plötzlich …, Auf einmal …, Vorsichtig …) [Externe Ergänzung].', '20px sans-serif', '#1f2937', 8);
           const poolSummary = CONTENT_REGISTRY.ideenkistePools.slice(0, 3).map(p => `${p.title.replace(/^[^\s]+\s+/, '')}: ${p.items.slice(0, 6).join(', ')}`).join(' • ');
           drawParagraph(`• Ideenkiste: ${poolSummary}.`, '20px sans-serif', '#1f2937', 8);
-        }, 310);
+          drawParagraph('• Verschiedene Satzanfänge (Herr Undaklau): Anfang (zu Beginn, anfangs, zunächst, zuerst) · Handlung (plötzlich, auf einmal, in diesem Augenblick, sofort, daraufhin) · Ende (zum Schluss, endlich, am Ende, schließlich, zuletzt).', '20px sans-serif', '#1f2937', 8);
+        }, 360);
+
+        drawCardBlock(() => {
+          drawParagraph('2b. Klassenlektüre „Funklerwald“ – Buchcover & Figuren', 'bold 24px sans-serif', '#5b21b6');
+          y += 4;
+          drawParagraph('• Buchcover-Teile: Autorin (Stefanie Taschinski), Titelbild, Titel (Funklerwald), Verlag (Oetinger).', '20px sans-serif', '#1f2937', 8);
+          drawParagraph('• Figuren: Lumi (Luchs: mutig, mitfühlend, hilfsbereit), Borste (Wildschwein: nett, verfressen, tollpatschig), Rissa (Fuchs: scharfsinnig, schlau, mutig), Rus (Waschbär: hilfsbereit, schlau, rücksichtsvoll).', '20px sans-serif', '#1f2937', 8);
+        }, 260);
 
         drawCardBlock(() => {
           drawParagraph('3. Die wörtliche Rede, Satzzeichen & Wortfeld „sagen“', 'bold 24px sans-serif', '#5b21b6');
@@ -4423,7 +4634,7 @@
         // =====================================================================
         // BEREICH 1: BAUPLAN & IDEEN (Aufgaben 1–4 aufsteigend)
         // =====================================================================
-        drawBlockBanner('Bauplan & Ideen (Aufgaben 1–4)');
+        drawBlockBanner('Bauplan & Ideen (Aufgaben 1–5)');
 
         drawCardBlock(() => {
           drawParagraph('Bauplan & Ideen · Aufgabe 1: Was gehört in jede Fantasiegeschichte?', 'bold 22px sans-serif', '#111827');
@@ -4484,10 +4695,22 @@
           });
         }, 480);
 
+        drawCardBlock(() => {
+          drawParagraph('Bauplan & Ideen · Aufgabe 5: Textstreifen & Bauplan – „Der Zauberberg“', 'bold 22px sans-serif', '#111827');
+          drawParagraph('Geschichte (12 Streifen): Prinzessin Violetta wohnt mit ihrem Eichhörnchen auf dem Zauberberg. Die böse Wildfrau stiehlt das Eichhörnchen. Violetta rollt den alten Singstein ihrer Oma, verzaubert die Wildfrau mit Musik und rettet ihren Freund.', '19px sans-serif', '#374151', 0, 26);
+          drawParagraph('a) Textstreifen zuordnen: 1) Streifen 2–3 (Violetta & Eichhörnchen)  2) Streifen 8 (alter Singstein)  3) Streifen 9–12 (Singstein rollen & Flucht)', '19px sans-serif', '#1f2937', 4, 26);
+          drawParagraph('b) Bauplan ergänzen: Wo? / Gegenspieler? / Problem? / Magisches Ding?', '19px sans-serif', '#1f2937', 4, 26);
+          if (mode === 'solved') {
+            drawSolutionNote('Lösung: a) 1) Wer? (Held) – 2) Magisches Ding – 3) Aktion! · b) Wo?: Zauberberg im Märchenwald · Gegenspieler?: Böse Wildfrau · Problem?: Wildfrau stiehlt Eichhörnchen · Magisches Ding?: Alter Singstein.');
+          } else {
+            drawWriteLines(2);
+          }
+        }, 310);
+
         // =====================================================================
         // BEREICH 2: WÖRTLICHE REDE (Aufgaben 1–13 aufsteigend)
         // =====================================================================
-        drawBlockBanner('Wörtliche Rede (Aufgaben 1–13)');
+        drawBlockBanner('Wörtliche Rede (Aufgaben 1–14)');
 
         drawCardBlock(() => {
           drawParagraph('Wörtliche Rede · Aufgabe 1: Wörtliche Rede – Satz- und Redezeichen einsetzen', 'bold 22px sans-serif', '#111827');
@@ -4637,10 +4860,21 @@
           });
         }, 300);
 
+        drawCardBlock(() => {
+          drawParagraph('Wörtliche Rede · Aufgabe 14: Verschiedene Satzanfänge („Herr Undaklau“ vermeiden)', 'bold 22px sans-serif', '#111827');
+          drawParagraph('a) Zuordnen: 1) Zu Beginn / Zuerst   2) Plötzlich / In diesem Augenblick   3) Zum Schluss / Schließlich', '19px sans-serif', '#1f2937', 4, 26);
+          drawParagraph('b) Setze passende Satzanfänge ein: ____________ wohnte Violetta auf dem Zauberberg. ____________ schlich sich die Wildfrau ins Zelt! ____________ schlossen sich beide in die Arme.', '19px sans-serif', '#1f2937', 4, 26);
+          if (mode === 'solved') {
+            drawSolutionNote('Lösung: a) 1) Am Anfang – 2) Während der Handlung – 3) Am Ende · b) Zu Beginn / Zuerst – Plötzlich / Auf einmal – Zum Schluss / Endlich.');
+          } else {
+            drawWriteLines(1);
+          }
+        }, 270);
+
         // =====================================================================
         // BEREICH 3: PRÄTERITUM & LEKTÜRE (Aufgaben 1–4 aufsteigend)
         // =====================================================================
-        drawBlockBanner('Präteritum & Lektüre (Aufgaben 1–4)');
+        drawBlockBanner('Präteritum & Lektüre (Aufgaben 1–5)');
 
         drawCardBlock(() => {
           drawParagraph('Präteritum & Lektüre · Aufgabe 1: Verben in die 1. Vergangenheit (Präteritum) setzen', 'bold 22px sans-serif', '#111827');
@@ -4674,6 +4908,17 @@
           drawParagraph('c) Das Wesen hat einen buschigen, schwarz-weiß gestreiften Schwanz.   d) Lumi hält es für einen Dachs.', '19.5px sans-serif', '#1f2937', 0, 27);
           drawSolutionNote('Lösung: a) falsch – b) richtig – c) richtig – d) falsch (sie denkt an Waldtrolle, von denen Zottel erzählt hat).');
         }, 190);
+
+        drawCardBlock(() => {
+          drawParagraph('Präteritum & Lektüre · Aufgabe 5: Klassenlektüre „Funklerwald“ – Buchcover & Figuren', 'bold 22px sans-serif', '#111827');
+          drawParagraph('a) Buchcover ergänzen: Autorin: __________________   Titel: ______________   Verlag: ____________', '19px sans-serif', '#1f2937', 4, 26);
+          drawParagraph('b) Steckbrief zuordnen: 1) Wildschwein (nett, verfressen, tollpatschig)   2) Fuchs (scharfsinnig, schlau, mutig)   3) Waschbär (hilfsbereit, mutig, schlau)', '19px sans-serif', '#1f2937', 4, 26);
+          if (mode === 'solved') {
+            drawSolutionNote('Lösung: a) Autorin: Stefanie Taschinski · Titel: Funklerwald · Verlag: Oetinger · b) 1) Borste – 2) Rissa – 3) Rus (Lumi = Luchs).');
+          } else {
+            drawWriteLines(1);
+          }
+        }, 260);
 
         // =====================================================================
         // BEREICH 4: GESCHICHTEN (Aufgaben 1–4 aufsteigend)
@@ -7209,6 +7454,106 @@
     });
   }
 
+  Object.assign(EX_META, {
+    ex26: {
+      total: 7,
+      tip: 'Ordne die Textstreifen aus „Der Zauberberg“ den Bauplan-Punkten zu (Wer?, Magisches Ding, Aktion!) und ergänze Wo?, Gegenspieler, Problem und Magisches Ding.',
+      hintEmpty: 'Tipp: Wähle in a) für alle drei Textstreifen den Bauplan-Punkt und fülle in b) die vier Felder aus.',
+      hintWrong: 'Schau noch einmal in die Geschichte: Violetta & Eichhörnchen = Wer?, Singstein = Magisches Ding, Wildfrau = Gegenspieler.',
+      hintOk: 'Klasse! Textstreifen und Bauplan zu „Der Zauberberg“ sind vollständig bearbeitet.'
+    },
+    ex27: {
+      total: 6,
+      tip: 'Wähle passende Satzanfänge für Anfang (z. B. Zu Beginn), Höhepunkt (z. B. Plötzlich) und Ende (z. B. Zum Schluss).',
+      hintEmpty: 'Tipp: Ordne in a) die drei Gruppen zu und ergänze in b) abwechslungsreiche Satzanfänge.',
+      hintWrong: 'Achte darauf, welcher Satzanfang zeitlich passt: Anfang (Zuerst), Spannung (Plötzlich/Auf einmal), Schluss (Endlich/Zum Schluss).',
+      hintOk: 'Super! Mit diesen Satzanfängen vermeidest du „Herr Undaklau“.'
+    },
+    ex28: {
+      total: 6,
+      tip: 'Prüfe die Buchcover-Angaben (Stefanie Taschinski, Funklerwald, Oetinger) und die Tierarten/Eigenschaften der vier Figuren.',
+      hintEmpty: 'Tipp: Trage in a) Autorin, Titel und Verlag ein und ordne in b) Borste, Rissa und Rus zu.',
+      hintWrong: 'Vergleiche mit dem Lernblock „Lektüre-Snacks“: Lumi = Luchs, Borste = Wildschwein, Rissa = Fuchs, Rus = Waschbär.',
+      hintOk: 'Perfekt! Buchcover und Figuren der Klassenlektüre „Funklerwald“ sitzen.'
+    }
+  });
+
+  EX_STATUS_HANDLERS.ex26 = function() {
+    const cKeys = ['zb_c1', 'zb_c2', 'zb_c3'];
+    const tKeys = ['zb_wo', 'zb_gegner', 'zb_problem', 'zb_ding'];
+    let filled = 0, ok = 0;
+    cKeys.forEach(k => {
+      const chosen = state.classifyAnswers[k];
+      if (chosen) {
+        filled++;
+        const item = document.querySelector(`.classify-item[data-ckey="${k}"]`);
+        if (item && chosen === item.dataset.answer) ok++;
+      }
+    });
+    tKeys.forEach(k => {
+      const el = document.querySelector(`[data-key="${k}"]`);
+      if (el && el.value.trim().length > 0) {
+        filled++;
+        ok++;
+      }
+    });
+    if (filled === 0) return { state: 'open', answered: 0, total: 7, correct: 0, note: '0 von 7 Teilen' };
+    if (state.evaluated) return { state: ok === 7 ? 'correct' : 'review', answered: filled, total: 7, correct: ok, note: `${ok} von 7 richtig` };
+    return { state: filled === 7 ? 'done' : 'partial', answered: filled, total: 7, correct: ok, note: `${filled} von 7 bearbeitet` };
+  };
+
+  EX_STATUS_HANDLERS.ex27 = function() {
+    const cKeys = ['sa_c1', 'sa_c2', 'sa_c3'];
+    const gKeys = ['sa_g1', 'sa_g2', 'sa_g3'];
+    let filled = 0, ok = 0;
+    cKeys.forEach(k => {
+      const chosen = state.classifyAnswers[k];
+      if (chosen) {
+        filled++;
+        const item = document.querySelector(`.classify-item[data-ckey="${k}"]`);
+        if (item && chosen === item.dataset.answer) ok++;
+      }
+    });
+    gKeys.forEach(k => {
+      const el = document.querySelector(`.gap-input[data-key="${k}"]`);
+      const val = normalize(el ? el.value : '');
+      if (val) {
+        filled++;
+        const valid = (el.dataset.answer || '').split('|').map(normalize);
+        if (valid.some(v => val === v || val.includes(v))) ok++;
+      }
+    });
+    if (filled === 0) return { state: 'open', answered: 0, total: 6, correct: 0, note: '0 von 6 Teilen' };
+    if (state.evaluated) return { state: ok === 6 ? 'correct' : 'review', answered: filled, total: 6, correct: ok, note: `${ok} von 6 richtig` };
+    return { state: filled === 6 ? 'done' : 'partial', answered: filled, total: 6, correct: ok, note: `${filled} von 6 bearbeitet` };
+  };
+
+  EX_STATUS_HANDLERS.ex28 = function() {
+    const gKeys = ['fw_autorin', 'fw_titel', 'fw_verlag'];
+    const cKeys = ['fw_f1', 'fw_f2', 'fw_f3'];
+    let filled = 0, ok = 0;
+    gKeys.forEach(k => {
+      const el = document.querySelector(`.gap-input[data-key="${k}"]`);
+      const val = normalize(el ? el.value : '');
+      if (val) {
+        filled++;
+        const valid = (el.dataset.answer || '').split('|').map(normalize);
+        if (valid.some(v => val === v || val.includes(v))) ok++;
+      }
+    });
+    cKeys.forEach(k => {
+      const chosen = state.classifyAnswers[k];
+      if (chosen) {
+        filled++;
+        const item = document.querySelector(`.classify-item[data-ckey="${k}"]`);
+        if (item && chosen === item.dataset.answer) ok++;
+      }
+    });
+    if (filled === 0) return { state: 'open', answered: 0, total: 6, correct: 0, note: '0 von 6 Teilen' };
+    if (state.evaluated) return { state: ok === 6 ? 'correct' : 'review', answered: filled, total: 6, correct: ok, note: `${ok} von 6 richtig` };
+    return { state: filled === 6 ? 'done' : 'partial', answered: filled, total: 6, correct: ok, note: `${filled} von 6 bearbeitet` };
+  };
+
   STORY_VARIANTS_22_25.forEach(v => {
     const exId = `ex${v.taskNum}`;
     EX_META[exId] = {
@@ -7261,9 +7606,9 @@
   // =========================================================================
   // PROFILE, AKTIV-TIMER (`isActivelySolving`), TAGES-HISTORIE & JSON-BACKUP
   // =========================================================================
-  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_41';
+  const PROFILE_STORE_KEY = 'fantasiegeschichten_profiles_v1_42';
   const LEGACY_STORAGE_KEYS = [
-    'fantasiegeschichten_v1_41',
+    'fantasiegeschichten_v1_42',
     'fantasiegeschichten_v1_30',
     'fantasiegeschichten_v1_29',
     'fantasiegeschichten_v1_28'
@@ -7347,7 +7692,7 @@
   function countCompletedExercisesFromSnapshot(snap) {
     if (!snap) return 0;
     let done = 0;
-    for (let i = 1; i <= 25; i++) {
+    for (let i = 1; i <= APP_CONFIG.limits.totalExercises; i++) {
       const exId = 'ex' + i;
       if (EX_STATUS_HANDLERS[exId]) {
         const st = EX_STATUS_HANDLERS[exId](exId);
@@ -7697,7 +8042,7 @@
           <div class="profile-row-card ${isAct ? 'active' : ''}">
             <button type="button" class="profile-select-btn" data-switch-prof="${id}">
               <div class="profile-row-name">${p.avatar || '🦊'} ${p.name} ${isAct ? '• Aktiv' : ''}</div>
-              <div class="profile-row-meta">✅ ${doneTasks}/25 Aufgaben · ⏱️ ${formatDurationSec(p.totalSeconds || 0)} · ${isSel ? 'Aktiv' : 'Bereit'}</div>
+              <div class="profile-row-meta">✅ ${doneTasks}/28 Aufgaben · ⏱️ ${formatDurationSec(p.totalSeconds || 0)} · ${isSel ? 'Aktiv' : 'Bereit'}</div>
             </button>
             ${canDelete ? `<button type="button" class="mini-ctrl-btn" data-del-prof="${id}" aria-label="Profil löschen">🗑️</button>` : ''}
           </div>
