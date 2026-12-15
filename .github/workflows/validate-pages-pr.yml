@@ -24,15 +24,14 @@ on:
         required: true
         type: string
 
-# The reusable workflow scopes write permissions to its gated merge job.
-permissions:
-  actions: write
-  contents: write
-  pull-requests: write
-
 jobs:
   validate-pages:
     uses: organizer2012/app-workflow-templates/.github/workflows/validate-pages-pr.yml@main
+    # The reusable workflow scopes write access to its gated merge job.
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
     with:
       pr_branch: ${{ inputs.pr_branch || github.event.pull_request.head.ref }}
       pr_sha: ${{ inputs.pr_sha || github.event.pull_request.head.sha }}

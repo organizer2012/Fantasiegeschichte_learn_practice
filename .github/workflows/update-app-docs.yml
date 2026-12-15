@@ -18,14 +18,13 @@ on:
         required: true
         type: string
 
-permissions:
-  actions: write
-  contents: write
-  pull-requests: write
-
 jobs:
   update-documentation:
     uses: organizer2012/app-workflow-templates/.github/workflows/update-app-docs.yml@main
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
     with:
       doc_base: ${{ inputs.doc_base || github.event.before }}
       doc_head: ${{ inputs.doc_head || github.sha }}
